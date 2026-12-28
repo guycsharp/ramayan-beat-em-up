@@ -1,0 +1,23 @@
+{
+  "file": "res://assets/models/lakshmana.glb",
+  "scale": 1.0,
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "jump": "jump",
+    "attack_1": "attack_1",
+    "attack_2": "attack_2",
+    "attack_3": "attack_3",
+    "magic": "magic",
+    "hurt": "hurt",
+    "knocked_down": "knocked_down",
+    "get_up": "get_up",
+    "dead": "dead"
+  },
+  "stand_in": {
+    "height": 1.8,
+    "skin": "#e8b48a",
+    "cloth": "#3f8f5a",
+    "accent": "#e0b040"
+  }
+}

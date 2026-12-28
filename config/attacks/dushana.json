@@ -1,0 +1,28 @@
+{
+  "dushana_sweep": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 10,
+    "damage_type": "blunt",
+    "duration_seconds": 0.8,
+    "hit_from_seconds": 0.4,
+    "hit_to_seconds": 0.52,
+    "reach_metres": 2.0,
+    "depth_metres": 0.7,
+    "knockback_metres": 0.5,
+    "reaction": "stagger"
+  },
+  "dushana_smash": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 16,
+    "damage_type": "blunt",
+    "duration_seconds": 1.2,
+    "hit_from_seconds": 0.7,
+    "hit_to_seconds": 0.85,
+    "reach_metres": 2.2,
+    "depth_metres": 0.6,
+    "knockback_metres": 1.4,
+    "reaction": "knock_down"
+  }
+}

@@ -1,0 +1,277 @@
+"""Turns the raw paintings into the pictures the game uses.
+
+Needs numpy and pillow. From the game's folder:
+python tools/scenery_paintings/prepare.py assets/environments [PLACE ...]
+python tools/scenery_paintings/prepare.py assets/effects magic
+"""
+import os
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+RAW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "raw")
+
+
+class Place:
+    """The pictures of one place, which go into a folder of their own."""
+
+    def __init__(self, cutouts=None, strips=None, faded=(), white=(), skylines=None, walls=None,
+                 glows=None):
+        # Raw picture and the name for each separate thing in it, from left to right.
+        self.cutouts = cutouts or {}
+        # Paintings laid side by side, blended where they meet. "-" in front mirrors one.
+        # Then the width of each, and how much uneven light to take out.
+        self.strips = strips or {}
+        # Ends of these are faded, so that several can overlap in a row.
+        self.faded = faded
+        # These have white parts of their own.
+        self.white = white
+        # Like strips, for paintings with an empty sky: only the sky becomes see-through.
+        self.skylines = skylines or {}
+        # Walls painted running into the distance, made straight. The numbers are the corners of
+        # the part to use: left, right, then the top and bottom at the left and at the right.
+        self.walls = walls or {}
+        # Magic, painted on black. The darker the paint, the more see-through it becomes.
+        self.glows = glows or {}
+
+
+PLACES = {
+    "forest": Place(
+        cutouts={
+            "tree_banyan_1": ["banyan_1"], "tree_banyan_2": ["banyan_2"],
+            "tree_sal_1": ["sal_1"], "tree_sal_2": ["sal_2"],
+            "tree_young_1": ["flame_tree_1"], "tree_young_2": ["flame_tree_2"],
+            "rocks_1": ["boulder", None, None], "rocks_2": ["boulders"],
+            "plants_1": ["fern", "bush", "yellow_flowers", "pink_flowers"],
+            "far_forest_1": ["far_forest_1"], "far_forest_2": ["far_forest_2"],
+            "grass_edge_1": ["grass_1"], "grass_edge_2": ["grass_2"],
+        },
+        strips={
+            "sky": (["sky_2", "sky_1", "-sky_2", "-sky_1"], 1024, 0.0),
+            "path": (["path_2", "path_1", "-path_2", "-path_1"], 1024, 0.75),
+            "meadow": (["meadow_1", "meadow_2", "-meadow_1", "-meadow_2"], 1024, 0.6),
+        },
+        faded=("grass_1", "grass_2", "far_forest_2")),
+    "hermitage": Place(
+        cutouts={
+            "hut_hermit_1": ["hut_1"], "hut_hermit_2": ["hut_2"],
+            "hut_shelter_1": ["shelter_1"], "hut_shelter_2": ["shelter_2"],
+            "fire_altar_1": ["fire_altar"],
+            "hermitage_things_1": ["water_pots", "firewood", "fence", "holy_basil"],
+        },
+        strips={
+            "sky": (["sky_night_2", "sky_night_1", "-sky_night_1", "sky_night_1"], 1024, 0.0),
+        }),
+    "panchavati": Place(
+        cutouts={
+            "tree_pink_1": ["orchid_tree_1"], "tree_pink_2": ["orchid_tree_2"],
+            "tree_golden_1": ["golden_tree_1"], "tree_golden_2": ["golden_tree_2"],
+            "hut_rama_2": ["hut"],
+            "river_plants_1": ["reeds", "banana", "jasmine", "lotus"],
+        },
+        strips={},
+        white=("jasmine", "lotus"),
+        skylines={"river": (["river_1", "-river_1", "river_2", "-river_2"], 1536)}),
+    "war_road": Place(
+        cutouts={
+            "broken_trees_1": [None, "dead_tree_1"], "broken_trees_2": [None, "dead_tree_2"],
+            "war_banners_1": ["banner_1", "banner_2", "banner_3"],
+            "road_things_1": ["wheel", "log", "stump", "shield"],
+            "grass_dry_1": ["grass_1"], "grass_dry_2": ["grass_2"],
+        },
+        strips={
+            "sky": (["sky_dust_1", "sky_dust_2", "-sky_dust_1", "-sky_dust_2"], 1024, 0.0),
+            "path": (["path_trampled_1", "path_trampled_2", "-path_trampled_1",
+                      "-path_trampled_2"], 1024, 0.75),
+            "meadow": (["meadow_dry_1", "meadow_dry_2", "-meadow_dry_1", "-meadow_dry_2"],
+                       1024, 0.6),
+        },
+        faded=("grass_1", "grass_2"),
+        white=("shield",)),
+    "war_camp": Place(
+        cutouts={
+            "tents_1": ["tent_1", "tent_2"], "tents_2": [None, "tent_3"],
+            "watchtower_1": ["watchtower_1"], "watchtower_2": ["watchtower_2"],
+            "bonfire_1": ["bonfire"],
+            "camp_things_1": ["weapon_rack", "drum", "crates", "totem"],
+        },
+        white=("crates",),
+        strips={
+            "sky": (["sky_red_1", "sky_red_2", "-sky_red_1", "-sky_red_2"], 1024, 0.0),
+            "path": (["path_camp_1", "path_camp_2", "-path_camp_1", "-path_camp_2"], 1024, 0.75),
+        },
+        walls={"palisade": ("palisade_1", (718, 1250, 186, 516, 108, 576))}),
+    "magic": Place(glows={
+        "arrow_fire_2": "arrow_fire", "arrow_water_1": "arrow_water",
+        "arrow_wind_1": "arrow_wind", "arrow_light_1": "arrow_light",
+        "burst_fire_2": "burst_fire", "burst_water_2": "burst_water",
+        "burst_wind_2": "burst_wind", "burst_light_2": "burst_light",
+        "burst_smash_1": "burst_smash", "burst_vines_1": "burst_vines",
+        "rift_2": "rift", "falling_rock_2": "falling_rock",
+        "burst_roar_1": "burst_roar", "burst_feathers_1": "burst_feathers",
+    }),
+}
+OVERLAP = 0.16
+FADE = 0.09
+# Below 1 lifts the shadows, like a sunnier day. The sky is bright enough already.
+SUNSHINE = 0.8
+
+
+def sunlit(color):
+    """color goes from 0 to 255."""
+    bright = 255 * (color / 255) ** SUNSHINE
+    grey = bright.mean(axis=2, keepdims=True)
+    return np.clip(grey + (bright - grey) * 1.12, 0, 255)
+
+
+def fade_ends(pixels):
+    width = pixels.shape[1]
+    from_end = np.minimum(np.arange(width), np.arange(width)[::-1]) / (width * FADE)
+    result = pixels.astype(np.float32)
+    result[..., 3] *= np.clip(from_end, 0, 1)[None, :]
+    return result.astype("u1")
+
+
+def load(name):
+    image = Image.open(os.path.join(RAW, name.lstrip("-") + ".png")).convert("RGB")
+    return image.transpose(Image.FLIP_LEFT_RIGHT) if name.startswith("-") else image
+
+
+def without_white(image):
+    """White becomes see-through, and is taken out of the soft edges."""
+    color = np.asarray(image, np.float32)
+    alpha = np.clip((234 - color.min(axis=2)) / 70, 0, 1)[..., None]
+    color = np.clip((color - 255 * (1 - alpha)) / np.maximum(alpha, 0.05), 0, 255)
+    return np.dstack([sunlit(color), alpha * 255]).astype("u1")
+
+
+def without_black(image):
+    color = np.asarray(image, np.float32)
+    alpha = np.clip((color.max(axis=2) - 16) / 90, 0, 1)[..., None]
+    color = np.clip(color / np.maximum(alpha, 0.15), 0, 255)
+    return np.dstack([color, alpha * 255]).astype("u1")
+
+
+def separate(pixels, count):
+    """Splits things that stand in a row, at the emptiest column between each two."""
+    paint = pixels[..., 3].astype(np.float32).sum(axis=0)
+    used = np.flatnonzero((pixels[..., 3] > 40).sum(axis=0) > 2)
+    slot = (used[-1] - used[0]) / count
+    cuts = [0]
+    for index in range(1, count):
+        start = round(used[0] + (index - 0.45) * slot)
+        cuts.append(start + int(np.argmin(paint[start:start + round(0.9 * slot)])))
+    for start, end in zip(cuts, cuts[1:] + [pixels.shape[1]]):
+        yield trimmed(pixels[:, start:end])
+
+
+def trimmed(part):
+    columns = np.flatnonzero((part[..., 3] > 40).sum(axis=0) > 2)
+    part = part[:, max(columns[0] - 2, 0):columns[-1] + 3]
+    rows = np.flatnonzero((part[..., 3] > 40).sum(axis=1) > 2)
+    return part[max(rows[0] - 2, 0):rows[-1] + 3]
+
+
+def with_whites(part):
+    """Gives back the white inside a thing, such as white flowers. Only the outside stays empty."""
+    empty = np.pad((part[..., 3] < 128).astype("u1") * 255, 1, constant_values=255)
+    empty = Image.fromarray(empty).copy()
+    ImageDraw.floodfill(empty, (0, 0), 100)
+    inside = np.asarray(empty)[1:-1, 1:-1] != 100
+    alpha = part[..., 3:].astype(np.float32) / 255
+    on_white = part[..., :3] * alpha + 255 * (1 - alpha)
+    solid = np.dstack([on_white, np.full(inside.shape, 255)]).astype("u1")
+    return np.where(inside[..., None], solid, part)
+
+
+def even_light(color, amount):
+    """Takes out light that changes slowly from left to right, so that the joins do not show."""
+    columns = color.mean(axis=(0, 2))
+    slope = np.poly1d(np.polyfit(np.arange(len(columns)), columns, 3))(np.arange(len(columns)))
+    return color * (1 + amount * (columns.mean() / slope - 1))[None, :, None]
+
+
+def without_sky(image):
+    """Makes only the white above the scene see-through, not the white in it."""
+    color = np.asarray(image, np.float32)
+    pixels = without_white(image)
+    in_scene = np.maximum.accumulate(pixels[..., 3] > 230, axis=0)
+    solid = np.dstack([sunlit(color), np.full(color.shape[:2], 255)])
+    return np.where(in_scene[..., None], solid, pixels).astype(np.float32)
+
+
+def straight_wall(image, corners):
+    left, right, left_top, left_bottom, right_top, right_bottom = corners
+    height = right_bottom - right_top
+    width = round((right - left) * 1.6)
+    quad = [(left, left_top), (right, right_top), (right, right_bottom), (left, left_bottom)]
+    target = [(0, 0), (width, 0), (width, height), (0, height)]
+    rows, values = [], []
+    for (x, y), (from_x, from_y) in zip(target, quad):
+        rows += [[x, y, 1, 0, 0, 0, -from_x * x, -from_x * y],
+                 [0, 0, 0, x, y, 1, -from_y * x, -from_y * y]]
+        values += [from_x, from_y]
+    numbers = np.linalg.solve(np.array(rows, float), np.array(values, float))
+    return image.transform(
+        (width, height), Image.PERSPECTIVE, numbers, Image.BICUBIC, fillcolor="white")
+
+
+def strip(names, width, evenness):
+    images = []
+    for name in names:
+        image = load(name)
+        image = image.resize((width, round(image.height * width / image.width)), Image.LANCZOS)
+        color = even_light(np.asarray(image, np.float32), evenness)
+        images.append(sunlit(color) if evenness else color)
+    return joined(images)
+
+
+def skyline(names, width):
+    images = []
+    for name in names:
+        image = load(name)
+        size = (width, round(image.height * width / image.width))
+        images.append(without_sky(image.resize(size, Image.LANCZOS)))
+    return joined(images)
+
+
+def joined(images):
+    """Lays pictures of one size in a ring, each blended into the next."""
+    width = images[0].shape[1]
+    overlap = int(width * OVERLAP)
+    step = width - overlap
+    total = np.zeros((images[0].shape[0], step * len(images), images[0].shape[2]), np.float32)
+    ramp = np.ones(width, np.float32)
+    ramp[:overlap] = (np.arange(overlap) + 0.5) / overlap
+    ramp[-overlap:] = ramp[:overlap][::-1]
+    for index, image in enumerate(images):
+        columns = (np.arange(width) + index * step) % total.shape[1]
+        total[:, columns] += image * ramp[None, :, None]
+    return Image.fromarray(np.clip(total, 0, 255).astype("u1"))
+
+
+def prepare(place, folder):
+    os.makedirs(folder, exist_ok=True)
+    for raw, names in place.cutouts.items():
+        for name, part in zip(names, separate(without_white(load(raw)), len(names))):
+            if name:
+                part = with_whites(part) if name in place.white else part
+                part = fade_ends(part) if name in place.faded else part
+                Image.fromarray(part).save(os.path.join(folder, name + ".png"))
+    for name, settings in place.strips.items():
+        strip(*settings).save(os.path.join(folder, name + ".png"))
+    for name, settings in place.skylines.items():
+        skyline(*settings).save(os.path.join(folder, name + ".png"))
+    for raw, name in place.glows.items():
+        glow = trimmed(without_black(load(raw)))
+        Image.fromarray(glow).save(os.path.join(folder, name + ".png"))
+    for name, (raw, corners) in place.walls.items():
+        wall = without_white(straight_wall(load(raw), corners))
+        Image.fromarray(wall).save(os.path.join(folder, name + ".png"))
+
+
+if __name__ == "__main__":
+    output = sys.argv[1]
+    for place_name in sys.argv[2:] or [name for name in PLACES if name != "magic"]:
+        prepare(PLACES[place_name], os.path.join(output, place_name))

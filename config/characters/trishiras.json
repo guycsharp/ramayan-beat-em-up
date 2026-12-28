@@ -1,0 +1,25 @@
+{
+  "display_name": "Trishiras",
+  "team": "enemies",
+  "model": "trishiras",
+  "stats": {
+    "max_health": 105,
+    "walk_speed": 2.2,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 4,
+    "resistances": {
+      "blade": 0.15
+    }
+  },
+  "combo": [
+    "trishiras_arrow",
+    "trishiras_sweep",
+    "trishiras_sweep"
+  ],
+  "magic": [],
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.8
+  }
+}

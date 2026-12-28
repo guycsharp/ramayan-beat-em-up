@@ -1,0 +1,10 @@
+{
+  "display_name": "Agneyastra",
+  "meaning": "Agni's arrow of fire",
+  "effect": "res://assets/effects/agneyastra.tscn",
+  "animation": "magic",
+  "release_seconds": 0.9,
+  "strike_seconds": 1.7,
+  "duration_seconds": 2.0,
+  "boss_damage": 20
+}

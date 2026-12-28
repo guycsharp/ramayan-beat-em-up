@@ -1,0 +1,16 @@
+{
+  "display_name": "Road to Janasthana",
+  "story_hero": "rama",
+  "scenery": "res://assets/environments/war_road.tscn",
+  "lighting": "dusty",
+  "length_metres": 80,
+  "waves": [
+    { "at_metres": 10, "spawn": { "rakshasa_spearman": 2 } },
+    { "at_metres": 24, "spawn": { "rakshasa_spearman": 2, "rakshasa_drummer": 1 } },
+    { "at_metres": 39, "spawn": { "rakshasa_spearman": 2, "rakshasa_drummer": 1 } },
+    { "at_metres": 54, "spawn": { "rakshasa_drummer": 1, "rakshasa_spearman": 4, "rakshasa_scout": 2 }, "at_once": 4 }
+  ],
+  "bosses": [
+    { "at_metres": 71, "character": "dushana" }
+  ]
+}

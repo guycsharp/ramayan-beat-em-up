@@ -1,0 +1,41 @@
+{
+  "jatayu_claw": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 11,
+    "damage_type": "blade",
+    "duration_seconds": 0.52,
+    "hit_from_seconds": 0.18,
+    "hit_to_seconds": 0.26,
+    "reach_metres": 1.6,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.4,
+    "reaction": "stagger"
+  },
+  "jatayu_kick": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 11,
+    "damage_type": "blunt",
+    "duration_seconds": 0.46,
+    "hit_from_seconds": 0.17,
+    "hit_to_seconds": 0.29,
+    "reach_metres": 1.45,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.4,
+    "reaction": "stagger"
+  },
+  "jatayu_dive": {
+    "animation": "attack_3",
+    "delivery": "melee",
+    "damage": 18,
+    "damage_type": "blunt",
+    "duration_seconds": 0.9,
+    "hit_from_seconds": 0.47,
+    "hit_to_seconds": 0.62,
+    "reach_metres": 1.8,
+    "depth_metres": 0.8,
+    "knockback_metres": 1.5,
+    "reaction": "knock_down"
+  }
+}

@@ -1,0 +1,17 @@
+## One magic power, as described in config/magic. It fells every enemy, but never a boss.
+class_name MagicDefinition
+extends RefCounted
+
+var id: StringName
+var display_name: String
+## A short line shown under the name.
+var meaning: String
+## The scene that shows it.
+var effect: String
+var animation: StringName
+## When it begins to show, such as an arrow leaving the bow, when it strikes, and when the hero can move again.
+var release_seconds: float
+var strike_seconds: float
+var duration_seconds: float
+## 0 leaves a boss unharmed. A boss always keeps at least 1 health.
+var boss_damage: float

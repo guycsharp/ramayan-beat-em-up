@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/presentation/magic/arrow_magic.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/effects/magic/arrow_fire.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/magic/burst_fire.png" id="3"]
+
+[node name="Agneyastra" type="Node3D"]
+script = ExtResource("1")
+arrow = ExtResource("2")
+burst = ExtResource("3")
+burst_height = 3.4
+spark_color = Color(1, 0.6, 0.15, 1)
+spark_lift = 3.0

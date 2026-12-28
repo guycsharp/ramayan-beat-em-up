@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/presentation/magic/vine_magic.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/effects/magic/burst_vines.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/magic/rift.png" id="3"]
+
+[node name="OpeningEarth" type="Node3D"]
+script = ExtResource("1")
+burst = ExtResource("2")
+rift = ExtResource("3")
+burst_height = 2.9
+spark_color = Color(0.6, 1, 0.45, 1)
+spark_lift = 1.5

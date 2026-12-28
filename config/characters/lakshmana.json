@@ -1,0 +1,16 @@
+{
+  "display_name": "Lakshmana",
+  "team": "heroes",
+  "model": "lakshmana",
+  "stats": {
+    "max_health": 85,
+    "walk_speed": 3.6,
+    "jump_height": 1.4,
+    "power": 0.85,
+    "hits_to_stagger": 1,
+    "resistances": {}
+  },
+  "combo": ["lakshmana_slash_1", "lakshmana_slash_2", "lakshmana_slash_3"],
+  "magic": ["varunastra", "aindrastra"],
+  "controller": { "type": "player" }
+}

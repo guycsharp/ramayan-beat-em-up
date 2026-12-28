@@ -1,0 +1,25 @@
+{
+  "display_name": "Jambavan",
+  "team": "heroes",
+  "model": "jambavan",
+  "stats": {
+    "max_health": 150,
+    "walk_speed": 2.2,
+    "jump_height": 1.0,
+    "power": 1.25,
+    "hits_to_stagger": 1,
+    "resistances": {}
+  },
+  "combo": [
+    "jambavan_right_paw",
+    "jambavan_left_paw",
+    "jambavan_throw",
+    "jambavan_slam"
+  ],
+  "magic": [
+    "falling_rocks"
+  ],
+  "controller": {
+    "type": "player"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "display_name": "Dandaka Forest",
+  "story_hero": "rama",
+  "scenery": "res://assets/environments/forest.tscn",
+  "lighting": "day",
+  "length_metres": 74,
+  "waves": [
+    { "at_metres": 10, "spawn": { "rakshasa_grunt": 2 } },
+    { "at_metres": 24, "spawn": { "rakshasa_grunt": 1, "rakshasa_archer": 1 } },
+    { "at_metres": 38, "spawn": { "rakshasa_grunt": 3 } },
+    { "at_metres": 51, "spawn": { "rakshasa_grunt": 2, "rakshasa_archer": 1 } }
+  ],
+  "bosses": [
+    { "at_metres": 66, "character": "viradha" }
+  ]
+}

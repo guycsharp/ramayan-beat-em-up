@@ -1,0 +1,26 @@
+{
+  "display_name": "Khara",
+  "team": "enemies",
+  "model": "khara",
+  "stats": {
+    "max_health": 125,
+    "walk_speed": 2.4,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 4,
+    "resistances": {
+      "blade": 0.2
+    }
+  },
+  "combo": [
+    "khara_sweep",
+    "khara_smash",
+    "khara_sweep",
+    "khara_mace_throw"
+  ],
+  "magic": [],
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 2.2
+  }
+}

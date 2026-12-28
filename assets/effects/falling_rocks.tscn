@@ -1,0 +1,15 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/presentation/magic/rock_magic.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/effects/magic/burst_smash.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/magic/burst_roar.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/effects/magic/falling_rock.png" id="4"]
+
+[node name="FallingRocks" type="Node3D"]
+script = ExtResource("1")
+burst = ExtResource("2")
+roar = ExtResource("3")
+rock = ExtResource("4")
+burst_height = 2.2
+spark_color = Color(0.9, 0.7, 0.45, 1)
+spark_lift = -5.0

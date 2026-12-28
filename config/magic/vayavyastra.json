@@ -1,0 +1,10 @@
+{
+  "display_name": "Vayavyastra",
+  "meaning": "Vayu's arrow of wind",
+  "effect": "res://assets/effects/vayavyastra.tscn",
+  "animation": "magic",
+  "release_seconds": 0.9,
+  "strike_seconds": 1.7,
+  "duration_seconds": 2.0,
+  "boss_damage": 20
+}

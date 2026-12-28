@@ -1,0 +1,30 @@
+{
+  "subahu_sweep": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 10,
+    "damage_type": "blunt",
+    "duration_seconds": 0.95,
+    "hit_from_seconds": 0.47,
+    "hit_to_seconds": 0.62,
+    "reach_metres": 2.0,
+    "depth_metres": 0.7,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  },
+  "subahu_fire_throw": {
+    "animation": "attack_2",
+    "delivery": "projectile",
+    "damage": 10,
+    "damage_type": "fire",
+    "duration_seconds": 1.2,
+    "hit_from_seconds": 0.7,
+    "hit_to_seconds": 0.8,
+    "reach_metres": 5.0,
+    "depth_metres": 0.45,
+    "knockback_metres": 0.6,
+    "reaction": "stagger",
+    "projectile_speed": 6.0,
+    "projectile_scene": "res://assets/projectiles/fire.tscn"
+  }
+}

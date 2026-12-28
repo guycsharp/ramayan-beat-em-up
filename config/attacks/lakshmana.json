@@ -1,0 +1,41 @@
+{
+  "lakshmana_slash_1": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 8,
+    "damage_type": "blade",
+    "duration_seconds": 0.34,
+    "hit_from_seconds": 0.09,
+    "hit_to_seconds": 0.19,
+    "reach_metres": 1.4,
+    "depth_metres": 0.5,
+    "knockback_metres": 0.3,
+    "reaction": "stagger"
+  },
+  "lakshmana_slash_2": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 9,
+    "damage_type": "blade",
+    "duration_seconds": 0.34,
+    "hit_from_seconds": 0.09,
+    "hit_to_seconds": 0.19,
+    "reach_metres": 1.4,
+    "depth_metres": 0.5,
+    "knockback_metres": 0.3,
+    "reaction": "stagger"
+  },
+  "lakshmana_slash_3": {
+    "animation": "attack_3",
+    "delivery": "melee",
+    "damage": 14,
+    "damage_type": "blade",
+    "duration_seconds": 0.52,
+    "hit_from_seconds": 0.18,
+    "hit_to_seconds": 0.3,
+    "reach_metres": 1.7,
+    "depth_metres": 0.6,
+    "knockback_metres": 1.2,
+    "reaction": "knock_down"
+  }
+}

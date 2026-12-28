@@ -1,0 +1,19 @@
+{
+  "file": "res://assets/models/rakshasa_torch_thrower.glb",
+  "scale": 1.0,
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack_1": "attack_1",
+    "hurt": "hurt",
+    "knocked_down": "knocked_down",
+    "get_up": "get_up",
+    "dead": "dead"
+  },
+  "stand_in": {
+    "height": 1.8,
+    "skin": "#c9683b",
+    "cloth": "#7a2f22",
+    "accent": "#ffb23c"
+  }
+}

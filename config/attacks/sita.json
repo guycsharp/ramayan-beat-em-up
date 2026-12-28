@@ -1,0 +1,47 @@
+{
+  "sita_dagger_right": {
+    "animation": "attack_1",
+    "delivery": "projectile",
+    "damage": 7,
+    "damage_type": "blade",
+    "duration_seconds": 0.42,
+    "hit_from_seconds": 0.19,
+    "hit_to_seconds": 0.25,
+    "reach_metres": 2.4,
+    "depth_metres": 0.45,
+    "knockback_metres": 0.2,
+    "reaction": "stagger",
+    "projectile_speed": 14.0,
+    "projectile_scene": "res://assets/projectiles/dagger.tscn"
+  },
+  "sita_dagger_left": {
+    "animation": "attack_2",
+    "delivery": "projectile",
+    "damage": 7,
+    "damage_type": "blade",
+    "duration_seconds": 0.42,
+    "hit_from_seconds": 0.19,
+    "hit_to_seconds": 0.25,
+    "reach_metres": 2.4,
+    "depth_metres": 0.45,
+    "knockback_metres": 0.2,
+    "reaction": "stagger",
+    "projectile_speed": 14.0,
+    "projectile_scene": "res://assets/projectiles/dagger.tscn"
+  },
+  "sita_two_daggers": {
+    "animation": "attack_3",
+    "delivery": "projectile",
+    "damage": 12,
+    "damage_type": "blade",
+    "duration_seconds": 0.7,
+    "hit_from_seconds": 0.34,
+    "hit_to_seconds": 0.42,
+    "reach_metres": 2.4,
+    "depth_metres": 0.5,
+    "knockback_metres": 1.0,
+    "reaction": "knock_down",
+    "projectile_speed": 14.0,
+    "projectile_scene": "res://assets/projectiles/two_daggers.tscn"
+  }
+}

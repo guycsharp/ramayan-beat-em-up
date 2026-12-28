@@ -1,0 +1,45 @@
+## Shows a character from its model file.
+class_name FileBody
+extends ModelBody
+
+const LOOPING: Array[StringName] = [&"idle", &"walk"]
+const BLEND_SECONDS := 0.1
+
+var _definition: ModelDefinition
+var _player: AnimationPlayer
+
+
+func _init(definition: ModelDefinition) -> void:
+	_definition = definition
+	var scene := load(definition.file) as PackedScene
+	var model := scene.instantiate()
+	add_child(model)
+	scale = Vector3.ONE * definition.scale
+	PaintedStyle.apply_to(model, definition.hue_shift_degrees)
+	_player = _find_player(model)
+	_prepare_animations()
+
+
+func play(animation: StringName, seconds: float) -> void:
+	var in_file := _definition.animations[animation]
+	if _player == null or not _player.has_animation(in_file):
+		return
+	var speed := 1.0
+	if seconds > 0.0:
+		speed = _player.get_animation(in_file).length / seconds
+	_player.stop(true)
+	_player.play(in_file, BLEND_SECONDS, speed)
+
+
+func _find_player(model: Node) -> AnimationPlayer:
+	var players := model.find_children("*", "AnimationPlayer", true, false)
+	return players[0] as AnimationPlayer if not players.is_empty() else null
+
+
+func _prepare_animations() -> void:
+	for animation in _definition.animations:
+		var in_file := _definition.animations[animation]
+		if _player == null or not _player.has_animation(in_file):
+			push_warning("%s has no animation \"%s\"" % [_definition.file, in_file])
+		elif animation in LOOPING:
+			_player.get_animation(in_file).loop_mode = Animation.LOOP_LINEAR

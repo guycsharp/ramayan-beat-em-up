@@ -1,0 +1,58 @@
+{
+  "jambavan_right_paw": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 11,
+    "damage_type": "blunt",
+    "duration_seconds": 0.52,
+    "hit_from_seconds": 0.17,
+    "hit_to_seconds": 0.29,
+    "reach_metres": 1.5,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.5,
+    "reaction": "stagger"
+  },
+  "jambavan_left_paw": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 11,
+    "damage_type": "blunt",
+    "duration_seconds": 0.52,
+    "hit_from_seconds": 0.17,
+    "hit_to_seconds": 0.29,
+    "reach_metres": 1.5,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.5,
+    "reaction": "stagger"
+  },
+  "jambavan_throw": {
+    "animation": "grab",
+    "delivery": "grab",
+    "damage": 15,
+    "damage_type": "blunt",
+    "duration_seconds": 0.45,
+    "hit_from_seconds": 0.18,
+    "hit_to_seconds": 0.26,
+    "reach_metres": 1.4,
+    "depth_metres": 0.6,
+    "knockback_metres": 3.6,
+    "reaction": "knock_down",
+    "throw_animation": "throw",
+    "throw_seconds": 0.85,
+    "lifted_at_seconds": 0.26,
+    "release_at_seconds": 0.4
+  },
+  "jambavan_slam": {
+    "animation": "attack_3",
+    "delivery": "melee",
+    "damage": 19,
+    "damage_type": "blunt",
+    "duration_seconds": 1.1,
+    "hit_from_seconds": 0.45,
+    "hit_to_seconds": 0.55,
+    "reach_metres": 1.9,
+    "depth_metres": 0.9,
+    "knockback_metres": 1.6,
+    "reaction": "knock_down"
+  }
+}

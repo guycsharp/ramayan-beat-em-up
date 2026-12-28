@@ -1,0 +1,134 @@
+## Plays one level: the hero moves right, each encounter closes the way until it is beaten.
+class_name LevelRun
+extends Node3D
+
+signal hero_spawned(hero: Actor)
+signal boss_appeared(boss: Actor)
+signal wave_announced(title: String)
+## The part of the level the camera may show has changed. The values are its centre's limits.
+signal view_changed(left: float, right: float)
+signal path_blocked
+signal path_cleared
+signal won
+signal lost
+
+const HERO_START := Vector3(2.0, 0.0, 0.0)
+const LANE_NEAR := 1.6
+const LANE_FAR := -1.6
+## Half of what a 16:9 screen shows, less a margin that keeps characters fully in view. It is the
+## same on wider screens, so that a fight is equally hard on every phone.
+const HALF_VIEW := 4.2
+## Enemies start this far from the centre of the fight, out of sight even on a 20:9 phone.
+const ENTRY_DISTANCE := 7.8
+const ENTRY_SPACING := 1.1
+const SECONDS_BEFORE_WINNING := 1.5
+
+var _level: LevelDefinition
+var _factory: ActorFactory
+var _hero: Actor
+var _enemies: Array[Actor] = []
+## Those who come in when others have fallen.
+var _waiting: Array[StringName] = []
+var _encounter: EncounterDefinition
+var _spawned_count := 0
+var _next_encounter := 0
+var _view_left := HALF_VIEW
+var _fight_center := 0.0
+var _seconds_since_cleared := 0.0
+var _finished := false
+
+
+static func walkable_area(level: LevelDefinition) -> Rect2:
+	return Rect2(0.0, LANE_FAR, level.length_metres, LANE_NEAR - LANE_FAR)
+
+
+func _init(level: LevelDefinition, factory: ActorFactory) -> void:
+	_level = level
+	_factory = factory
+
+
+func start(hero_id: StringName) -> void:
+	_hero = _factory.spawn(hero_id, self, HERO_START)
+	_hero.finished_dying.connect(_finish.bind(lost))
+	hero_spawned.emit(_hero)
+	_open_path()
+
+
+func _physics_process(delta: float) -> void:
+	advance(delta)
+
+
+func advance(delta: float) -> void:
+	if _finished or not _hero.health.is_alive():
+		return
+	if not _enemies.is_empty():
+		return
+	if _next_encounter < _level.encounters.size():
+		if _hero.position.x >= _level.encounters[_next_encounter].at_metres:
+			_begin(_level.encounters[_next_encounter])
+	else:
+		_seconds_since_cleared += delta
+		if _seconds_since_cleared >= SECONDS_BEFORE_WINNING:
+			_finish(won)
+
+
+func _begin(encounter: EncounterDefinition) -> void:
+	_next_encounter += 1
+	_fight_center = clampf(
+		encounter.at_metres, HALF_VIEW, _level.length_metres - HALF_VIEW)
+	_view_left = _fight_center
+	_limit(_hero, _fight_center - HALF_VIEW, _fight_center + HALF_VIEW)
+	view_changed.emit(_fight_center, _fight_center)
+	path_blocked.emit()
+	if encounter.title != "":
+		wave_announced.emit(encounter.title)
+	_encounter = encounter
+	_spawned_count = 0
+	_waiting = encounter.characters.duplicate()
+	var at_once := encounter.at_once if encounter.at_once > 0 else _waiting.size()
+	for place in mini(at_once, _waiting.size()):
+		_spawn_next(place)
+
+
+## Enemies come from the right and, from the third on, every other one from the left.
+## place is how far back in the row they start, so that those who come together do not overlap.
+func _spawn_next(place: int) -> void:
+	var index := _spawned_count
+	_spawned_count += 1
+	var side := -1.0 if index >= 2 and index % 2 == 0 else 1.0
+	var x := _fight_center + side * (ENTRY_DISTANCE + place * ENTRY_SPACING)
+	var lane := LANE_FAR / 2.0 if index % 2 == 0 else LANE_NEAR / 2.0
+	var enemy := _factory.spawn(_waiting.pop_front(), self, Vector3(x, 0.0, lane))
+	enemy.is_boss = _encounter.is_boss
+	_limit(enemy, _fight_center - HALF_VIEW, _fight_center + HALF_VIEW)
+	enemy.died.connect(_on_enemy_died.bind(enemy))
+	enemy.finished_dying.connect(enemy.queue_free)
+	_enemies.append(enemy)
+	if _encounter.is_boss:
+		boss_appeared.emit(enemy)
+
+
+func _on_enemy_died(enemy: Actor) -> void:
+	_enemies.erase(enemy)
+	if not _waiting.is_empty():
+		_spawn_next(0)
+	if _enemies.is_empty():
+		_open_path()
+		if _next_encounter < _level.encounters.size():
+			path_cleared.emit()
+
+
+func _open_path() -> void:
+	_limit(_hero, _view_left - HALF_VIEW, _level.length_metres)
+	view_changed.emit(_view_left, _level.length_metres - HALF_VIEW)
+
+
+func _limit(actor: Actor, left: float, right: float) -> void:
+	actor.movement.bounds.position.x = left
+	actor.movement.bounds.size.x = right - left
+
+
+func _finish(outcome: Signal) -> void:
+	if not _finished:
+		_finished = true
+		outcome.emit()

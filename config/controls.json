@@ -1,0 +1,11 @@
+{
+  "move_left": ["A", "Left"],
+  "move_right": ["D", "Right"],
+  "move_away": ["W", "Up"],
+  "move_closer": ["S", "Down"],
+  "jump": ["Space"],
+  "attack": ["J"],
+  "magic": ["K"],
+  "confirm": ["Enter"],
+  "menu": ["Escape"]
+}

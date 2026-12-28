@@ -1,0 +1,19 @@
+{
+  "display_name": "Rakshasa",
+  "team": "enemies",
+  "model": "rakshasa_grunt",
+  "stats": {
+    "max_health": 30,
+    "walk_speed": 2.2,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 1,
+    "resistances": { "blade": 0.25 }
+  },
+  "combo": ["rakshasa_club_swing"],
+  "magic": [],
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.8
+  }
+}

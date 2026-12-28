@@ -1,0 +1,28 @@
+## Shows a projectile as an arrow.
+class_name ArrowView
+extends Node3D
+
+const LENGTH := 0.8
+
+
+func attach_to(projectile: Projectile) -> void:
+	var shaft := BoxMesh.new()
+	shaft.size = Vector3(LENGTH, 0.035, 0.035)
+	_add(shaft, Color("#8a5a3b"), 0.0)
+	var feathers := BoxMesh.new()
+	feathers.size = Vector3(0.16, 0.12, 0.03)
+	_add(feathers, Color("#f04a3a"), -LENGTH / 2.0)
+	var tip := PrismMesh.new()
+	tip.size = Vector3(0.11, 0.18, 0.04)
+	_add(tip, Color("#dfe8f0"), LENGTH / 2.0).rotation.z = -PI / 2.0
+	scale.x = projectile.direction
+	projectile.add_child(self)
+
+
+func _add(mesh: Mesh, color: Color, x: float) -> MeshInstance3D:
+	var instance := MeshInstance3D.new()
+	instance.mesh = mesh
+	instance.material_override = PaintedStyle.character(color)
+	instance.position.x = x
+	add_child(instance)
+	return instance

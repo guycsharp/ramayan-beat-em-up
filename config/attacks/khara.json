@@ -1,0 +1,43 @@
+{
+  "khara_sweep": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 11,
+    "damage_type": "blade",
+    "duration_seconds": 0.85,
+    "hit_from_seconds": 0.42,
+    "hit_to_seconds": 0.56,
+    "reach_metres": 2.1,
+    "depth_metres": 0.7,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  },
+  "khara_smash": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 16,
+    "damage_type": "blunt",
+    "duration_seconds": 1.2,
+    "hit_from_seconds": 0.7,
+    "hit_to_seconds": 0.85,
+    "reach_metres": 2.3,
+    "depth_metres": 0.6,
+    "knockback_metres": 1.4,
+    "reaction": "knock_down"
+  },
+  "khara_mace_throw": {
+    "animation": "attack_2",
+    "delivery": "projectile",
+    "damage": 13,
+    "damage_type": "blunt",
+    "duration_seconds": 1.2,
+    "hit_from_seconds": 0.7,
+    "hit_to_seconds": 0.8,
+    "reach_metres": 5.0,
+    "depth_metres": 0.45,
+    "knockback_metres": 1.0,
+    "reaction": "knock_down",
+    "projectile_speed": 7.0,
+    "projectile_scene": "res://assets/projectiles/mace.tscn"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "display_name": "Janasthana war camp",
+  "story_hero": "rama",
+  "scenery": "res://assets/environments/war_camp.tscn",
+  "lighting": "sunset",
+  "length_metres": 84,
+  "waves": [
+    { "at_metres": 10, "spawn": { "rakshasa_elite": 2 } },
+    { "at_metres": 24, "spawn": { "rakshasa_elite": 2, "rakshasa_archer": 1 } },
+    { "at_metres": 39, "spawn": { "rakshasa_drummer": 1, "rakshasa_elite": 3 }, "at_once": 3 },
+    { "at_metres": 53, "spawn": { "rakshasa_torch_thrower": 1, "rakshasa_spearman": 2, "rakshasa_elite": 3 }, "at_once": 3 }
+  ],
+  "bosses": [
+    { "at_metres": 65, "character": "trishiras" },
+    { "at_metres": 75, "character": "khara" }
+  ]
+}

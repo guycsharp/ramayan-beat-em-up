@@ -1,0 +1,16 @@
+{
+  "display_name": "Hermitage raid",
+  "story_hero": "rama",
+  "scenery": "res://assets/environments/hermitage.tscn",
+  "lighting": "night",
+  "length_metres": 74,
+  "waves": [
+    { "at_metres": 10, "spawn": { "rakshasa_grunt": 2, "rakshasa_torch_thrower": 1 } },
+    { "at_metres": 24, "spawn": { "rakshasa_torch_thrower": 2, "rakshasa_grunt": 1 } },
+    { "at_metres": 38, "spawn": { "rakshasa_torch_thrower": 1, "rakshasa_grunt": 3 }, "at_once": 3 },
+    { "at_metres": 51, "spawn": { "rakshasa_torch_thrower": 2, "rakshasa_grunt": 3 }, "at_once": 3 }
+  ],
+  "bosses": [
+    { "at_metres": 66, "character": "subahu" }
+  ]
+}

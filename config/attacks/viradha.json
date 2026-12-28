@@ -1,0 +1,28 @@
+{
+  "viradha_sweep": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 11,
+    "damage_type": "blunt",
+    "duration_seconds": 1.0,
+    "hit_from_seconds": 0.5,
+    "hit_to_seconds": 0.65,
+    "reach_metres": 2.2,
+    "depth_metres": 0.8,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  },
+  "viradha_smash": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 15,
+    "damage_type": "blunt",
+    "duration_seconds": 1.3,
+    "hit_from_seconds": 0.75,
+    "hit_to_seconds": 0.9,
+    "reach_metres": 2.4,
+    "depth_metres": 0.6,
+    "knockback_metres": 1.4,
+    "reaction": "knock_down"
+  }
+}

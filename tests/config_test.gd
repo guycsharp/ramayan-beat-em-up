@@ -1,0 +1,146 @@
+extends TestSuite
+
+const PROJECT_CONFIG := "res://config"
+const TEST_CONFIG := "user://test_config"
+
+
+func test_project_config_is_valid() -> void:
+	var result := _repository(PROJECT_CONFIG).load_all()
+	check_equal(result.errors, [] as Array[String])
+	check_equal(result.catalog.characters[&"rama"].display_name, "Rama")
+
+
+func test_changed_damage_is_loaded() -> void:
+	_copy_with("attacks/rama.json", "\"damage\": 8", "\"damage\": 21")
+	check_equal(_load_copy().catalog.attacks[&"rama_slash_1"].damage, 21.0)
+
+
+func test_misspelled_field_is_reported() -> void:
+	_copy_with("characters/rama.json", "walk_speed", "wlak_speed")
+	_check_errors([
+		"characters/rama.json: stats.walk_speed is missing",
+		"characters/rama.json: stats.wlak_speed is not a known field",
+	])
+
+
+func test_text_in_place_of_number_is_reported() -> void:
+	_copy_with("attacks/rama.json", "\"damage\": 8", "\"damage\": \"lots\"")
+	_check_errors(["attacks/rama.json: rama_slash_1.damage must be a number"])
+
+
+func test_unknown_attack_is_reported() -> void:
+	_copy_with("characters/rama.json", "rama_slash_2", "rama_slsh_2")
+	_check_errors([
+		"characters/rama.json: combo names \"rama_slsh_2\", which is not in config/attacks",
+	])
+
+
+func test_unknown_magic_is_reported() -> void:
+	_copy_with("characters/lakshmana.json", "\"varunastra\"", "\"varunstra\"")
+	_check_errors([
+		"characters/lakshmana.json: magic names \"varunstra\", which is not in config/magic",
+	])
+
+
+func test_unknown_model_is_reported() -> void:
+	_copy_with("characters/rama.json", "\"model\": \"rama\"", "\"model\": \"ram\"")
+	_check_errors(["characters/rama.json: model names \"ram\", which is not in config/models"])
+
+
+func test_unknown_controller_is_reported() -> void:
+	_copy_with("characters/rama.json", "\"player\"", "\"plyer\"")
+	_check_errors([
+		"characters/rama.json: controller.type is \"plyer\", but the choices are: player, surround_and_strike, keep_distance_and_shoot, "
+		+ "rally_allies",
+	])
+
+
+func test_unknown_reaction_is_reported() -> void:
+	_copy_with("attacks/rama.json", "knock_down", "explode")
+	_check_errors([
+		"attacks/rama.json: rama_slash_3.reaction is \"explode\", but the choices are: stagger, knock_down",
+	])
+
+
+func test_missing_enemy_setting_is_reported() -> void:
+	_copy_with("characters/rakshasa_grunt.json", ",\n    \"attack_every_seconds\": 1.8", "")
+	_check_errors(["characters/rakshasa_grunt.json: controller.attack_every_seconds is missing"])
+
+
+func test_unknown_difficulty_is_reported() -> void:
+	_copy_with("game.json", "normal", "nightmare")
+	_check_errors(["game.json: difficulty names \"nightmare\", which is not in balance.json"])
+
+
+func test_unknown_story_hero_is_reported() -> void:
+	_copy_with("levels/dandaka_forest.json", "\"story_hero\": \"rama\"", "\"story_hero\": \"ram\"")
+	_check_errors(["levels/dandaka_forest.json: story_hero names \"ram\", "
+		+ "which is not in the heroes of game.json"])
+
+
+func test_unknown_enemy_in_a_level_is_reported() -> void:
+	_copy_with("levels/dandaka_forest.json", "\"viradha\"", "\"virada\"")
+	_check_errors(["levels/dandaka_forest.json: \"virada\" is not in config/characters"])
+
+
+func test_mistake_in_a_wave_names_the_wave() -> void:
+	_copy_with("levels/dandaka_forest.json", "\"at_metres\": 24", "\"at_metres\": 240")
+	_check_errors([
+		"levels/dandaka_forest.json: waves[2].at_metres is 240.0, but must be from 0.0 to 74.0",
+	])
+
+
+func test_unknown_level_in_the_campaign_is_reported() -> void:
+	_copy_with("campaign.json", "dandaka_forest", "dandaka")
+	_check_errors(["campaign.json: levels names \"dandaka\", which is not in config/levels"])
+
+
+func test_missing_animation_is_reported() -> void:
+	_copy_with("models/rama.json", "\"attack_3\": \"attack_3\"", "\"other\": \"other\"")
+	_check_errors(["models/rama.json: animations has no \"attack_3\", which rama needs"])
+
+
+func test_hit_after_the_attack_ends_is_reported() -> void:
+	_copy_with("attacks/rama.json", "\"hit_to_seconds\": 0.34", "\"hit_to_seconds\": 3.4")
+	_check_errors([
+		"attacks/rama.json: rama_slash_3.hit_to_seconds is later than duration_seconds",
+	])
+
+
+func test_unknown_key_is_reported() -> void:
+	_copy_with("controls.json", "\"Space\"", "\"Spce\"")
+	_check_errors(["controls.json: jump names \"Spce\", which is not a key"])
+
+
+func test_broken_json_names_the_file_and_line() -> void:
+	_copy_with("balance.json", "\"minimum_damage\": 1,", "\"minimum_damage\": 1")
+	var errors := _load_copy().errors
+	check(errors.size() == 1 and errors[0].begins_with("balance.json: line 4:"), str(errors))
+
+
+func _check_errors(expected: Array[String]) -> void:
+	check_equal(_load_copy().errors, expected)
+
+
+func _load_copy() -> ConfigResult:
+	return _repository(TEST_CONFIG).load_all()
+
+
+func _repository(folder: String) -> ConfigRepository:
+	return ConfigRepository.new(folder, ControllerTypes.settings())
+
+
+## Copies the project's config and changes one piece of text in one file.
+func _copy_with(changed_file: String, before: String, after: String) -> void:
+	for folder: String in ["", "characters", "attacks", "magic", "models", "levels"]:
+		var target := TEST_CONFIG.path_join(folder)
+		DirAccess.make_dir_recursive_absolute(target)
+		for old_file in DirAccess.get_files_at(target):
+			DirAccess.remove_absolute(target.path_join(old_file))
+		for file in DirAccess.get_files_at(PROJECT_CONFIG.path_join(folder)):
+			var path := folder.path_join(file)
+			var content := FileAccess.get_file_as_string(PROJECT_CONFIG.path_join(path))
+			if path == changed_file:
+				check(content.contains(before), "%s does not contain %s" % [path, before])
+				content = content.replace(before, after)
+			FileAccess.open(TEST_CONFIG.path_join(path), FileAccess.WRITE).store_string(content)

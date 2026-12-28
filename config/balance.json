@@ -1,0 +1,29 @@
+{
+  "combat": {
+    "minimum_damage": 1,
+    "combo_window_seconds": 0.6,
+    "hit_pause_seconds": 0.06
+  },
+  "magic": {
+    "full_charge": 100,
+    "charge_at_start": 50,
+    "charge_per_hit": 2,
+    "charge_per_defeat": 20
+  },
+  "reactions": {
+    "hurt_seconds": 0.35,
+    "hero_safe_seconds": 0.8,
+    "knocked_down_seconds": 1.0,
+    "get_up_seconds": 0.5,
+    "dead_seconds": 1.8
+  },
+  "movement": {
+    "gravity": 24.0,
+    "depth_speed_factor": 0.7
+  },
+  "difficulty": {
+    "easy": { "enemy_damage": 0.7, "enemy_health": 0.8 },
+    "normal": { "enemy_damage": 1.0, "enemy_health": 1.0 },
+    "hard": { "enemy_damage": 1.4, "enemy_health": 1.3 }
+  }
+}

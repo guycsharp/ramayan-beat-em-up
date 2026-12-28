@@ -1,0 +1,41 @@
+{
+  "hanuman_sweep": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 10,
+    "damage_type": "blunt",
+    "duration_seconds": 0.66,
+    "hit_from_seconds": 0.25,
+    "hit_to_seconds": 0.37,
+    "reach_metres": 1.7,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.5,
+    "reaction": "stagger"
+  },
+  "hanuman_backhand": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 11,
+    "damage_type": "blunt",
+    "duration_seconds": 0.6,
+    "hit_from_seconds": 0.18,
+    "hit_to_seconds": 0.32,
+    "reach_metres": 1.7,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.5,
+    "reaction": "stagger"
+  },
+  "hanuman_slam": {
+    "animation": "attack_3",
+    "delivery": "melee",
+    "damage": 18,
+    "damage_type": "blunt",
+    "duration_seconds": 1.05,
+    "hit_from_seconds": 0.42,
+    "hit_to_seconds": 0.53,
+    "reach_metres": 2.1,
+    "depth_metres": 0.8,
+    "knockback_metres": 1.5,
+    "reaction": "knock_down"
+  }
+}

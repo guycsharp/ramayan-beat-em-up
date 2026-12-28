@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/presentation/magic/giant_magic.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/effects/magic/burst_smash.png" id="2"]
+
+[node name="GiantForm" type="Node3D"]
+script = ExtResource("1")
+burst = ExtResource("2")
+burst_height = 2.4
+spark_color = Color(1, 0.8, 0.35, 1)
+spark_lift = -4.0

@@ -1,0 +1,8 @@
+## Something that can show a character. Subclasses hide how it is animated.
+class_name ModelBody
+extends Node3D
+
+
+## seconds is how long the animation must take, or 0 for its natural length.
+func play(_animation: StringName, _seconds: float) -> void:
+	pass

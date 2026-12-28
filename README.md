@@ -1,0 +1,60 @@
+# Ramayan
+
+A side-scrolling fighter in 3D, built in Godot 4.8.
+
+## Play
+
+1. Install Godot 4.8 (the standard version, not .NET) from https://godotengine.org/download/windows/
+2. In Godot, choose **Import** and pick `project.godot` in this folder.
+3. Press **F5** in the editor to run the game.
+
+Move with W A S D or the arrow keys, jump with Space, attack with J, and use magic with K when the bar under the health is full. Press J repeatedly for a combo.
+
+## Change things
+
+| To change | Edit |
+| --- | --- |
+| Damage, reach and timing of a move | `config/attacks/` |
+| Magic: names, timing and what it does to a boss | `config/magic/`; how it is earned is in `config/balance.json`, and who has which magic in `config/characters/` |
+| How magic looks | Its scene in `assets/effects/` |
+| Health, speed and jump height | `config/characters/` |
+| Gravity, combo timing, knockdown time, what each difficulty does | `config/balance.json` |
+| Playable heroes and difficulty | `config/game.json` |
+| Who plays a level in story mode | `story_hero` in its file in `config/levels/` |
+| Which enemies appear in a level, and where | `config/levels/` |
+| How many enemies fight at the same time, and a title for a wave | `at_once` and `title` of a wave in `config/levels/` |
+| How a thrown torch, mace or arrow looks | Its scene in `assets/projectiles/` |
+| Which levels are played, in order | `config/campaign.json` |
+| Colour and haze of the scenery | `config/lighting.json` |
+| The paintings of a place | Its folder in `assets/environments/`, made by the two scripts in `tools/scenery_paintings/` |
+| Where the paintings stand | The place's file in `src/presentation/scenery/`, such as `war_camp_scenery.gd` |
+| Keys | `config/controls.json` |
+| The 3D model | Put `rama.glb` in `assets/models/`, or change `file` in `config/models/rama.json` |
+
+With the game window in front, F5 reloads the config files without a restart. A mistake in a file is shown on screen with the file and field to fix. A new model file needs a restart.
+
+`docs/model-requirements.md` lists what a model file must contain.
+
+## Built so far
+
+- **Levels 1 to 5:** Dandaka Forest, Hermitage raid, Panchavati, Road to Janasthana and Janasthana war camp, with Viradha, Subahu, Khara's fourteen, Dushana, Trishiras and Khara. The way forward closes during a fight and opens when it is won. Press Enter after winning or losing.
+- **Six heroes:** Rama and Lakshmana (swords, magic arrows), Hanuman (mace, giant form), Sita (thrown daggers, vines), Jambavan (paws, grabs and throws, falling rocks) and Jatayu (claws and kicks, feather storm). Their attacks are in `config/attacks/`.
+- **Two ways to play:** in story mode each level has its own hero, and in free play you choose. Escape returns to the menu.
+- **Stand-ins:** enemies without a model of their own borrow another one in a different colour. In `config/models/`, `file`, `scale` and `hue_shift_degrees` say which.
+
+More levels, sound and touch controls come next.
+
+## Code
+
+| Folder | Holds |
+| --- | --- |
+| `src/app` | Start-up and wiring |
+| `src/core` | Plain game rules and data types |
+| `src/config` | Reading and checking the config files |
+| `src/actors` | Characters and their states |
+| `src/control` | Player input and enemy AI |
+| `src/levels` | Waves, bosses, winning and losing |
+| `src/presentation` | Models, camera, scenery and on-screen text |
+| `tests` | Automated tests |
+
+Run the tests with `godot --headless --path . --script res://tests/run_tests.gd`.

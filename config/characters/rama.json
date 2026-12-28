@@ -1,0 +1,16 @@
+{
+  "display_name": "Rama",
+  "team": "heroes",
+  "model": "rama",
+  "stats": {
+    "max_health": 100,
+    "walk_speed": 3.0,
+    "jump_height": 1.4,
+    "power": 1.0,
+    "hits_to_stagger": 1,
+    "resistances": {}
+  },
+  "combo": ["rama_slash_1", "rama_slash_2", "rama_slash_3"],
+  "magic": ["agneyastra", "vayavyastra"],
+  "controller": { "type": "player" }
+}
