@@ -34,7 +34,8 @@ def animate(c, clips, props=DEFAULT_PROPS):
             clear(r, G, T, bone, pts, axis)
         if "lay" in q and q["lay"].max() > .5:
             lay(c, G, T, np.clip(q["lay"][:, 0], 0, 1))
-        swing(r, G, T, loop, c.u)
+        trail = q["trail"][:, 0] if "trail" in q and q["trail"].max() > 0 else None
+        swing(r, G, T, loop, c.u, floor=trail is None, trail=trail)
         S = {r.index[b]: np.clip(q[p][:, 0], .01, 1) for p, bs in c.props.items() if p in q for b in ([bs] if isinstance(bs, str) else bs)}
         if "held" in q and q["held"].min() < .5:
             S.update({r.index[d[0]]: np.clip(q["held"][:, 0], .01, 1) for d in c.drops})

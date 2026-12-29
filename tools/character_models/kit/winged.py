@@ -8,7 +8,7 @@ from .sculpt import smooth_normals
 from .sculptfig import limb
 
 FLAT = (30, 20, 26)  # how far each wing piece points up in the sculpt, degrees
-REST = (("wf", (0., 0., 0.)), ("ws", (0., 0., 0.)), ("wp", (0., 0., 0.)), ("wt", (0.,)))
+REST = (("wf", (0., 0., 0.)), ("ws", (0., 0., 0.)), ("wp", (0., 0., 0.)), ("wt", (0.,)), ("wl", (0., 0., 0.)), ("wls", (0., 0., 0.)))
 ROOT, ELBOW, WRIST = np.array([-.411, .303, 0]), np.array([-.212, .575, 0]), np.array([.06, .70, 0])  # joints in the wing picture
 SLOT = (0, 1600, 1280, 448)
 
@@ -48,9 +48,10 @@ def pose(c, G, T, q):
             for i in range(3):
                 b = I[f"{side}Wing{i + 1}"]
                 p = r.parent[b]
-                a = q["wf"][f, i] + k * q["wt"][f, 0]
+                hurt = k > 0  # wl, wls: the left wing alone
+                a = q["wf"][f, i] + k * q["wt"][f, 0] + hurt * q["wl"][f, i]
                 T[f, b] = T[f, p] + G[f, p] @ (r.pos[b] - r.pos[p])
-                G[f, b] = G[f, up] @ rot(0, 0, k * a) @ rot(0, k * q["ws"][f, i], 0) @ rot(q["wp"][f, 0] + q["wp"][f, 1] * i, 0, 0) @ rot(0, 0, -k * FLAT[i])
+                G[f, b] = G[f, up] @ rot(0, 0, k * a) @ rot(0, k * (q["ws"][f, i] + hurt * q["wls"][f, i]), 0) @ rot(q["wp"][f, 0] + q["wp"][f, 1] * i, 0, 0) @ rot(0, 0, -k * FLAT[i])
 
 
 # --- moves ------------------------------------------------------------------

@@ -162,8 +162,8 @@ def _solve(rig, q, n, u, grip, feet, st):
     return G, T
 
 
-def swing(rig, G, T, loop, u, floor=True):
-    """Hanging bones lag behind the body."""
+def swing(rig, G, T, loop, u, floor=True, trail=None):
+    """Hanging bones lag behind the body. trail: 0..1 per frame, a tail streams out behind a flying body."""
     n = len(G)
     rest = np.array(rig.pos)
     for s in rig.springs:
@@ -177,6 +177,9 @@ def swing(rig, G, T, loop, u, floor=True):
         for step, f in enumerate(frames):
             anchor = T[f, par] + G[f, par] @ (pts[0] - rest[par])
             goal = anchor + (pts - pts[0]) @ G[f, par].T
+            if trail is not None and s["bones"][0].startswith("Tail"):
+                line = np.outer(np.r_[0, np.cumsum(lens)], [0, .16, -1.]) + np.outer(np.sin(np.linspace(0, 5, len(pts))) * .05 * u, [0, 1., 0])
+                goal = goal * (1 - trail[f]) + (anchor + line) * trail[f]
             if cur is None:
                 cur, vel = goal.copy(), np.zeros_like(goal)
             for _ in range(2):

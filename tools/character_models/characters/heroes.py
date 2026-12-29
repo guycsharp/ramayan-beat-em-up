@@ -1,7 +1,7 @@
 """Playable heroes. Original designs based on the traditional descriptions."""
 import os
 import numpy as np
-from kit import clips
+from kit import clips, scenes
 from kit.field import rot
 from kit.mesh import tube, place, lathe
 from kit.sculpt import Sculpt, smoothstep
@@ -9,6 +9,7 @@ from kit.sculptfig import SculptFigure, BODY, limb
 from kit.cutout import Cutout
 from kit.turned import Turned, Tail
 from kit.finish import painter
+from kit.surrender import drops
 from kit.weapons import arrow
 from kit.worn import wear
 from ._rakshasa import demon, hold, retime, richer
@@ -118,7 +119,9 @@ def rama():
     # quiver on the right hip
     q = Sculpt(SRC, "quiver", (640, 448), flat=.15)
     c.attach(q, rot(-24, 0, 16), X(-.105, .255, -.045), np.array([.60, .56, .60]), "Hips")
-    return c, clips.sword_and_magic(lie=.36), _weights
+    m = clips.sword_and_magic(lie=.36)
+    st = clips.STANCE["sword"]
+    return c, dict(m, peace=scenes.peace(st, sword=.01), brahmastra=scenes.brahmastra(st)), _weights
 
 
 def _silver(c, met, pos, n):
@@ -169,7 +172,8 @@ def lakshmana():
     arrow(c, length=.95, head="#ffd84a", feather="#3b6fe0")
     q = Sculpt(c.src, "quiver", (640, 448), _bluer, flat=.15)
     c.attach(q, rot(-24, 0, 16), np.array([-.105, .255, -.045]) * H, np.array([.58, .54, .58]), "Hips")
-    return c, clips.sword_and_magic("dual", lie=.36, step=.72, attack_1=clips.twin_right, attack_2=clips.twin_left, attack_3=clips.twin_cross), weigh
+    m = clips.sword_and_magic("dual", lie=.36, step=.72, attack_1=clips.twin_right, attack_2=clips.twin_left, attack_3=clips.twin_cross)
+    return c, dict(m, peace=scenes.peace(clips.STANCE["dual"], sword=.01)), weigh
 
 
 def _bluer(c, met, pos, n):
@@ -196,7 +200,11 @@ def hanuman():
     t = Tail(path, [(0, .042 * H), (.1, .035 * H), (.70, .029 * H), (.82, .044 * H), (.90, .036 * H), (.96, .018 * H), (1, .001)], os.path.join(c.src, "fur.png"), (640, 448))
     names = c.rig.chain("Tail", "Hips", list(t.curve(np.linspace(0, 1, 7))), stiff=.20, damp=.80)
     c.attach(t, np.eye(3), np.zeros(3), np.ones(3), lambda rig: rig.along(names, t.t))
-    return c, clips.moves("club", lie=.40, jump=clips.jump, attack_1=lambda s: retime(clips.heavy_swing(s), (.30, .30)), attack_2=clips.mace_upswing, attack_3=clips.leap_slam, magic=clips.giant_smash), w
+    c.drops = drops(c)
+    c.extra = ("held", 1.), ("trail", 0.)
+    st = clips.STANCE["club"]
+    m = clips.moves("club", lie=.40, jump=clips.jump, attack_1=lambda s: retime(clips.heavy_swing(s), (.30, .30)), attack_2=clips.mace_upswing, attack_3=clips.leap_slam, magic=clips.giant_smash)
+    return c, dict(m, fly=scenes.fly(c, st), lift=scenes.lift(st), carry=scenes.carry(c, st), peace=scenes.peace(st, .05, held=.01)), w
 
 
 def _rose(c, met, pos, n):
@@ -236,7 +244,9 @@ def sita():
         c.rig.add(bone, side + "Hand", c.grip[side])
         R = c.held(side)
         c.attach(w, R, c.grip[side] - R @ [0, .17 * L, 0], [L * 1.1, L, L], bone)
-    return c, clips.moves("dagger", lie=.33, step=.70, jump=clips.jump, attack_1=clips.throw_right, attack_2=clips.throw_left, attack_3=clips.throw_both, dodge=clips.dodge, magic=clips.earth_call), weigh
+    m = clips.moves("dagger", lie=.33, step=.70, jump=clips.jump, attack_1=clips.throw_right, attack_2=clips.throw_left, attack_3=clips.throw_both, dodge=clips.dodge, magic=clips.earth_call)
+    st = clips.STANCE["dagger"]
+    return c, dict(m, peace=scenes.peace(st, .05, sword=.01, left=.01), sit=scenes.sit(st, -.56, sword=.01, left=.01)), weigh
 
 
 def _bear(c, met, pos, n):
@@ -310,4 +320,4 @@ def jatayu():
     P = c.part.P
     back = P[(np.abs(P[:, 1] - .66) < .03) & (np.abs(np.abs(P[:, 0]) - .07) < .03)][:, 2].min()
     winged.wings(c, winged.wing(c.src), np.array([.065, .665, back + .035]) * H, L)
-    return c, winged.moves(), w
+    return c, dict(winged.moves(), **scenes.hurt_wing(c, winged.HOVER)), w
