@@ -1,0 +1,18 @@
+{
+  "sorcerer_curse": {
+    "animation": "attack_1",
+    "delivery": "projectile",
+    "damage": 8,
+    "damage_type": "wind",
+    "duration_seconds": 1.1,
+    "hit_from_seconds": 0.64,
+    "hit_to_seconds": 0.75,
+    "reach_metres": 7,
+    "depth_metres": 0.4,
+    "knockback_metres": 0.4,
+    "reaction": "stagger",
+    "projectile_speed": 5.5,
+    "projectile_scene": "res://assets/projectiles/dark_wind.tscn",
+    "projectile_count": 2
+  }
+}

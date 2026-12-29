@@ -1,9 +1,12 @@
 {
   "display_name": "Hermitage raid",
+  "intro": "Demons come by night to put out the holy fires.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/hermitage.tscn",
   "lighting": "night",
+  "music": "war",
   "length_metres": 74,
+  "fruit": [59],
   "waves": [
     { "at_metres": 10, "spawn": { "rakshasa_grunt": 2, "rakshasa_torch_thrower": 1 } },
     { "at_metres": 24, "spawn": { "rakshasa_torch_thrower": 2, "rakshasa_grunt": 1 } },

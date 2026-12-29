@@ -8,6 +8,8 @@ var display_name: String
 var meaning: String
 ## The scene that shows it.
 var effect: String
+## Heard when it strikes.
+var sound: StringName
 var animation: StringName
 ## When it begins to show, such as an arrow leaving the bow, when it strikes, and when the hero can move again.
 var release_seconds: float

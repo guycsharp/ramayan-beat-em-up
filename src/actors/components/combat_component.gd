@@ -12,6 +12,7 @@ func _init(actor: Actor, battle: Battle) -> void:
 		AttackDefinition.PROJECTILE: ProjectileDelivery.new(actor, battle),
 		AttackDefinition.RALLY: RallyDelivery.new(actor, battle),
 		AttackDefinition.GRAB: GrabDelivery.new(actor, battle),
+		AttackDefinition.SHOCKWAVE: ShockwaveDelivery.new(actor, battle),
 	}
 
 

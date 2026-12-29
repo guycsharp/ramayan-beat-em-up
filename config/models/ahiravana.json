@@ -1,0 +1,21 @@
+{
+  "file": "res://assets/models/subahu.glb",
+  "scale": 1.18,
+  "hue_shift_degrees": -120,
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack_1": "attack_1",
+    "attack_2": "attack_2",
+    "hurt": "hurt",
+    "knocked_down": "knocked_down",
+    "get_up": "get_up",
+    "dead": "dead"
+  },
+  "stand_in": {
+    "height": 2.7,
+    "skin": "#5a4a9a",
+    "cloth": "#22334a",
+    "accent": "#7dff9a"
+  }
+}

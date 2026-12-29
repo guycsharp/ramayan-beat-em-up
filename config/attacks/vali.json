@@ -1,0 +1,55 @@
+{
+  "vali_punch": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 11,
+    "damage_type": "blunt",
+    "duration_seconds": 0.65,
+    "hit_from_seconds": 0.33,
+    "hit_to_seconds": 0.42,
+    "reach_metres": 1.8,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  },
+  "vali_hook": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 11,
+    "damage_type": "blunt",
+    "duration_seconds": 0.65,
+    "hit_from_seconds": 0.33,
+    "hit_to_seconds": 0.42,
+    "reach_metres": 1.8,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  },
+  "vali_leap": {
+    "animation": "attack_3",
+    "delivery": "melee",
+    "damage": 16,
+    "damage_type": "blunt",
+    "duration_seconds": 1.1,
+    "hit_from_seconds": 0.55,
+    "hit_to_seconds": 0.72,
+    "reach_metres": 1.6,
+    "depth_metres": 0.6,
+    "knockback_metres": 1.6,
+    "reaction": "knock_down",
+    "lunge_metres": 3.0
+  },
+  "vali_stamp": {
+    "animation": "attack_3",
+    "delivery": "shockwave",
+    "damage": 13,
+    "damage_type": "blunt",
+    "duration_seconds": 1.2,
+    "hit_from_seconds": 0.72,
+    "hit_to_seconds": 0.84,
+    "reach_metres": 3.0,
+    "depth_metres": 3.2,
+    "knockback_metres": 1.2,
+    "reaction": "knock_down"
+  }
+}

@@ -13,6 +13,12 @@ func _init(attacks: Array[AttackDefinition], window_seconds: float) -> void:
 	_window_seconds = window_seconds
 
 
+## Fights on with other attacks, from the first of them.
+func change_attacks(attacks: Array[AttackDefinition]) -> void:
+	_attacks = attacks
+	_next_index = 0
+
+
 func has_attacks() -> bool:
 	return not _attacks.is_empty()
 
@@ -31,8 +37,9 @@ func rest(delta: float) -> void:
 		_next_index = 0
 
 
-## How far the next attack reaches, along the level and in depth.
+## How far the next attack reaches, counting the rush forward, along the level and in depth.
 func next_reach() -> Vector2:
 	if _attacks.is_empty():
 		return Vector2.ZERO
-	return Vector2(_attacks[_next_index].reach_metres, _attacks[_next_index].depth_metres)
+	var attack := _attacks[_next_index]
+	return Vector2(attack.reach_metres + attack.lunge_metres, attack.depth_metres)

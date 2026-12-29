@@ -7,12 +7,22 @@ const RISE_METRES := 0.8
 const SECONDS := 0.7
 const ON_HERO := Color("#ff5a4a")
 const ON_ENEMY := Color("#ffe14d")
+const HEALED := Color("#7df06a")
 
 
 static func show_over(actor: Actor, amount: int) -> void:
+	var is_hero := actor.definition.team == CharacterDefinition.HEROES
+	_show(actor, str(amount), ON_HERO if is_hero else ON_ENEMY)
+
+
+static func show_healed(actor: Actor, amount: int) -> void:
+	_show(actor, "+%d" % amount, HEALED)
+
+
+static func _show(actor: Actor, shown_text: String, color: Color) -> void:
 	var number := DamageNumber.new()
-	number.text = str(amount)
-	number.modulate = ON_HERO if actor.definition.team == CharacterDefinition.HEROES else ON_ENEMY
+	number.text = shown_text
+	number.modulate = color
 	number.position = actor.position + Vector3(0, START_HEIGHT, 0.3)
 	actor.get_parent().add_child(number)
 

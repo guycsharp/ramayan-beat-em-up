@@ -2,7 +2,8 @@
   "combat": {
     "minimum_damage": 1,
     "combo_window_seconds": 0.6,
-    "hit_pause_seconds": 0.06
+    "hit_pause_seconds": 0.06,
+    "fruit_health": 40
   },
   "magic": {
     "full_charge": 100,

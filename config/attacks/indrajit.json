@@ -1,0 +1,47 @@
+{
+  "indrajit_arrows": {
+    "animation": "attack_1",
+    "delivery": "projectile",
+    "damage": 10,
+    "damage_type": "pierce",
+    "duration_seconds": 0.8,
+    "hit_from_seconds": 0.46,
+    "hit_to_seconds": 0.54,
+    "reach_metres": 9,
+    "depth_metres": 0.4,
+    "knockback_metres": 0.4,
+    "reaction": "stagger",
+    "projectile_speed": 9.5,
+    "projectile_scene": "res://assets/projectiles/arrow.tscn",
+    "projectile_count": 3
+  },
+  "indrajit_lightning": {
+    "animation": "attack_3",
+    "delivery": "projectile",
+    "damage": 15,
+    "damage_type": "lightning",
+    "duration_seconds": 1.1,
+    "hit_from_seconds": 0.64,
+    "hit_to_seconds": 0.75,
+    "reach_metres": 9,
+    "depth_metres": 0.4,
+    "knockback_metres": 1.2,
+    "reaction": "knock_down",
+    "projectile_speed": 9,
+    "projectile_scene": "res://assets/projectiles/lightning.tscn"
+  },
+  "indrajit_dash": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 13,
+    "damage_type": "blade",
+    "duration_seconds": 0.7,
+    "hit_from_seconds": 0.35,
+    "hit_to_seconds": 0.45,
+    "reach_metres": 1.5,
+    "depth_metres": 0.6,
+    "knockback_metres": 1.0,
+    "reaction": "knock_down",
+    "lunge_metres": 2.0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "elite_archer_fire_arrow": {
+    "animation": "attack_1",
+    "delivery": "projectile",
+    "damage": 10,
+    "damage_type": "fire",
+    "duration_seconds": 0.9,
+    "hit_from_seconds": 0.52,
+    "hit_to_seconds": 0.61,
+    "reach_metres": 12,
+    "depth_metres": 0.4,
+    "knockback_metres": 0.4,
+    "reaction": "stagger",
+    "projectile_speed": 10,
+    "projectile_scene": "res://assets/projectiles/arrow.tscn"
+  }
+}

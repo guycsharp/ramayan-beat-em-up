@@ -1,0 +1,24 @@
+{
+  "display_name": "Armoured soldier",
+  "team": "enemies",
+  "model": "armoured_soldier",
+  "stats": {
+    "max_health": 48,
+    "walk_speed": 1.9,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 3,
+    "resistances": {
+      "blade": 0.4,
+      "pierce": 0.3
+    }
+  },
+  "combo": [
+    "armoured_soldier_axe"
+  ],
+  "magic": [],
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.9
+  }
+}

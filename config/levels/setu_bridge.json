@@ -1,0 +1,19 @@
+{
+  "display_name": "The Setu",
+  "intro": "By day the bridge grows. By night someone in the sea carries it away.",
+  "story_hero": "hanuman",
+  "scenery": "res://assets/environments/setu.tscn",
+  "lighting": "day",
+  "music": "river",
+  "length_metres": 82,
+  "fruit": [32, 64],
+  "waves": [
+    { "at_metres": 10, "spawn": { "merfolk": 3 } },
+    { "at_metres": 24, "spawn": { "merfolk": 4 }, "at_once": 3 },
+    { "at_metres": 39, "spawn": { "merfolk": 3, "boulder_thrower": 1 }, "at_once": 3 },
+    { "at_metres": 55, "spawn": { "merfolk": 5 }, "at_once": 3 }
+  ],
+  "bosses": [
+    { "at_metres": 72, "character": "suvannamaccha", "spawn": { "merfolk": 2 } }
+  ]
+}

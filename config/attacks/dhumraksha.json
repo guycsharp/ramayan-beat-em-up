@@ -1,0 +1,44 @@
+{
+  "dhumraksha_mace": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 12,
+    "damage_type": "blunt",
+    "duration_seconds": 0.95,
+    "hit_from_seconds": 0.47,
+    "hit_to_seconds": 0.62,
+    "reach_metres": 2.1,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  },
+  "dhumraksha_smash": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 16,
+    "damage_type": "blunt",
+    "duration_seconds": 1.2,
+    "hit_from_seconds": 0.6,
+    "hit_to_seconds": 0.78,
+    "reach_metres": 2.3,
+    "depth_metres": 0.6,
+    "knockback_metres": 1.4,
+    "reaction": "knock_down"
+  },
+  "dhumraksha_smoke": {
+    "animation": "attack_2",
+    "delivery": "projectile",
+    "damage": 10,
+    "damage_type": "fire",
+    "duration_seconds": 1.1,
+    "hit_from_seconds": 0.64,
+    "hit_to_seconds": 0.75,
+    "reach_metres": 6,
+    "depth_metres": 0.4,
+    "knockback_metres": 0.4,
+    "reaction": "stagger",
+    "projectile_speed": 6.5,
+    "projectile_scene": "res://assets/projectiles/fire.tscn",
+    "projectile_count": 3
+  }
+}

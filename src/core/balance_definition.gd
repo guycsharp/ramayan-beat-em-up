@@ -2,6 +2,8 @@
 class_name BalanceDefinition
 extends RefCounted
 
+## How much health one fruit gives back.
+var fruit_health: float
 var minimum_damage: float
 var combo_window_seconds: float
 var hit_pause_seconds: float

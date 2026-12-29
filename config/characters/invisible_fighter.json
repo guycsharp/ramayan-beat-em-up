@@ -1,0 +1,22 @@
+{
+  "display_name": "Hidden fighter",
+  "team": "enemies",
+  "model": "invisible_fighter",
+  "stats": {
+    "max_health": 32,
+    "walk_speed": 2.6,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 1,
+    "resistances": {}
+  },
+  "combo": [
+    "invisible_fighter_stab"
+  ],
+  "magic": [],
+  "unseen_beyond_metres": 2.0,
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.5
+  }
+}

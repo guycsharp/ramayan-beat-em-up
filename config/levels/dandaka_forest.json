@@ -1,9 +1,12 @@
 {
   "display_name": "Dandaka Forest",
+  "intro": "Rama enters the forest of exile, where demons hunt the hermits.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/forest.tscn",
   "lighting": "day",
+  "music": "forest",
   "length_metres": 74,
+  "fruit": [59],
   "waves": [
     { "at_metres": 10, "spawn": { "rakshasa_grunt": 2 } },
     { "at_metres": 24, "spawn": { "rakshasa_grunt": 1, "rakshasa_archer": 1 } },

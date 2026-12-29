@@ -9,3 +9,7 @@ func asks_for_hero() -> bool:
 
 func hero_for(level: LevelDefinition) -> StringName:
 	return level.story_hero
+
+
+func is_story() -> bool:
+	return true

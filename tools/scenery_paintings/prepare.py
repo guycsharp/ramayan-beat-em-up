@@ -17,7 +17,7 @@ class Place:
     """The pictures of one place, which go into a folder of their own."""
 
     def __init__(self, cutouts=None, strips=None, faded=(), white=(), skylines=None, walls=None,
-                 glows=None):
+                 glows=None, hanging=None):
         # Raw picture and the name for each separate thing in it, from left to right.
         self.cutouts = cutouts or {}
         # Paintings laid side by side, blended where they meet. "-" in front mirrors one.
@@ -34,6 +34,8 @@ class Place:
         self.walls = walls or {}
         # Magic, painted on black. The darker the paint, the more see-through it becomes.
         self.glows = glows or {}
+        # Like strips, for things that hang from above, with all the white see-through.
+        self.hanging = hanging or {}
 
 
 PLACES = {
@@ -102,6 +104,35 @@ PLACES = {
             "path": (["path_camp_1", "path_camp_2", "-path_camp_1", "-path_camp_2"], 1024, 0.75),
         },
         walls={"palisade": ("palisade_1", (718, 1250, 186, 516, 108, 576))}),
+    "dead_forest": Place(
+        cutouts={
+            "tree_dead_1": ["tree_1"], "tree_dead_2": ["tree_2"],
+            "far_dead_forest_1": ["far_forest"],
+            "bones_1": ["bone_pile", "ram_skull", "bones", "ribs"],
+            "dead_plants_1": ["thorns", "mushrooms", "stump", "fern"],
+            "dead_plants_2": [None, None, "log", None],
+        },
+        strips={
+            "sky": (["sky_mist_1", "sky_mist_2", "-sky_mist_1", "-sky_mist_2"], 1024, 0.0),
+            "path": (["path_dead_1", "path_dead_2", "-path_dead_1", "-path_dead_2"], 1024, 0.9),
+        },
+        faded=("far_forest",)),
+    "lake_pampa": Place(
+        cutouts={
+            "hill_rocks_2": ["rocks_1", "rocks_2"],
+            "giant_bones_1": ["buffalo_bones_1"], "giant_bones_2": ["buffalo_bones_2"],
+        },
+        skylines={"lake": (["lake_2", "-lake_2"], 1536)}),
+    "cave": Place(
+        cutouts={
+            "stalagmites_1": ["pillar_1", "pillar_2", "pillar_3"],
+            "crystals_1": ["crystal_green", "crystal_purple", "rock", "fallen_shield"],
+        },
+        strips={
+            "wall": (["cave_wall_1", "cave_wall_2", "-cave_wall_2", "-cave_wall_1"], 1024, 0.5),
+            "path": (["path_cave_1", "path_cave_2", "-path_cave_1", "-path_cave_2"], 1024, 0.9),
+        },
+        hanging={"stalactites": (["stalactites_1", "stalactites_2"], 1024)}),
     "magic": Place(glows={
         "arrow_fire_2": "arrow_fire", "arrow_water_1": "arrow_water",
         "arrow_wind_1": "arrow_wind", "arrow_light_1": "arrow_light",
@@ -227,12 +258,12 @@ def strip(names, width, evenness):
     return joined(images)
 
 
-def skyline(names, width):
+def skyline(names, width, cut_out=without_sky):
     images = []
     for name in names:
         image = load(name)
         size = (width, round(image.height * width / image.width))
-        images.append(without_sky(image.resize(size, Image.LANCZOS)))
+        images.append(cut_out(image.resize(size, Image.LANCZOS)).astype(np.float32))
     return joined(images)
 
 
@@ -263,6 +294,8 @@ def prepare(place, folder):
         strip(*settings).save(os.path.join(folder, name + ".png"))
     for name, settings in place.skylines.items():
         skyline(*settings).save(os.path.join(folder, name + ".png"))
+    for name, settings in place.hanging.items():
+        skyline(*settings, cut_out=without_white).save(os.path.join(folder, name + ".png"))
     for raw, name in place.glows.items():
         glow = trimmed(without_black(load(raw)))
         Image.fromarray(glow).save(os.path.join(folder, name + ".png"))

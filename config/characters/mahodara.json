@@ -1,0 +1,26 @@
+{
+  "display_name": "Mahodara",
+  "team": "enemies",
+  "model": "mahodara",
+  "stats": {
+    "max_health": 150,
+    "walk_speed": 2.0,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 5,
+    "resistances": {
+      "blade": 0.25,
+      "blunt": 0.2
+    }
+  },
+  "combo": [
+    "mahodara_right",
+    "mahodara_left",
+    "mahodara_roll"
+  ],
+  "magic": [],
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.7
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "display_name": "Vajradamshtra",
+  "team": "enemies",
+  "model": "vajradamshtra",
+  "stats": {
+    "max_health": 155,
+    "walk_speed": 2.4,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 4,
+    "resistances": {
+      "blade": 0.3
+    }
+  },
+  "combo": [
+    "vajradamshtra_sweep",
+    "vajradamshtra_bite",
+    "vajradamshtra_bolt"
+  ],
+  "magic": [],
+  "fury": {
+    "below_health_share": 0.4,
+    "speed_factor": 1.25,
+    "combo": [
+      "vajradamshtra_bite",
+      "vajradamshtra_sweep",
+      "vajradamshtra_bolt"
+    ]
+  },
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.7
+  }
+}

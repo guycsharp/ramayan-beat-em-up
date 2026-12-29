@@ -1,4 +1,10 @@
 {
   "heroes": ["rama", "lakshmana", "hanuman", "sita", "jambavan", "jatayu"],
-  "difficulty": "normal"
+  "difficulty": "normal",
+  "ending": {
+    "title": "Rama comes home",
+    "text": "Sita is free, and lamps are lit all the way to Ayodhya.",
+    "level": "panchavati",
+    "heroes": ["rama", "sita"]
+  }
 }

@@ -1,0 +1,31 @@
+{
+  "maricha_claws": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 10,
+    "damage_type": "blade",
+    "duration_seconds": 0.85,
+    "hit_from_seconds": 0.42,
+    "hit_to_seconds": 0.55,
+    "reach_metres": 1.9,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  },
+  "maricha_illusion": {
+    "animation": "attack_2",
+    "delivery": "projectile",
+    "damage": 9,
+    "damage_type": "wind",
+    "duration_seconds": 1.1,
+    "hit_from_seconds": 0.64,
+    "hit_to_seconds": 0.75,
+    "reach_metres": 6,
+    "depth_metres": 0.4,
+    "knockback_metres": 0.4,
+    "reaction": "stagger",
+    "projectile_speed": 6,
+    "projectile_scene": "res://assets/projectiles/dark_wind.tscn",
+    "projectile_count": 3
+  }
+}

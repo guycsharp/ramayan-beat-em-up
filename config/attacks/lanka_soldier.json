@@ -1,0 +1,15 @@
+{
+  "lanka_soldier_sword": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 9,
+    "damage_type": "blade",
+    "duration_seconds": 0.75,
+    "hit_from_seconds": 0.38,
+    "hit_to_seconds": 0.49,
+    "reach_metres": 1.6,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  }
+}

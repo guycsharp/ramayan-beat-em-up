@@ -20,6 +20,12 @@ var resistances: Dictionary[StringName, float] = {}
 var combo: Array[StringName] = []
 ## The powers this character can call on, used in turn. Empty for no magic.
 var magic: Array[StringName] = []
+## Null for someone who fights the same way to the end.
+var fury: FuryDefinition
+## Farther than this from an opponent only the shadow can be seen. 0 for someone always in sight.
+var unseen_beyond_metres := 0.0
+## Kneels and gives up instead of dying.
+var yields := false
 var controller_type: StringName
 ## Extra numbers for this type of controller, such as how often it attacks.
 var controller_settings: Dictionary[StringName, float] = {}

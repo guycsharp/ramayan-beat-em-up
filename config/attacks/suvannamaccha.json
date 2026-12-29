@@ -1,0 +1,34 @@
+{
+  "suvannamaccha_wave": {
+    "animation": "attack_1",
+    "delivery": "projectile",
+    "damage": 10,
+    "damage_type": "water",
+    "duration_seconds": 0.9,
+    "hit_from_seconds": 0.52,
+    "hit_to_seconds": 0.61,
+    "reach_metres": 6,
+    "depth_metres": 0.4,
+    "knockback_metres": 0.4,
+    "reaction": "stagger",
+    "projectile_speed": 6.5,
+    "projectile_scene": "res://assets/projectiles/dark_wind.tscn",
+    "projectile_count": 2
+  },
+  "suvannamaccha_tail": {
+    "animation": "attack_2",
+    "delivery": "projectile",
+    "damage": 12,
+    "damage_type": "water",
+    "duration_seconds": 1.0,
+    "hit_from_seconds": 0.58,
+    "hit_to_seconds": 0.68,
+    "reach_metres": 6,
+    "depth_metres": 0.4,
+    "knockback_metres": 1.2,
+    "reaction": "knock_down",
+    "projectile_speed": 7,
+    "projectile_scene": "res://assets/projectiles/dark_wind.tscn",
+    "projectile_count": 3
+  }
+}

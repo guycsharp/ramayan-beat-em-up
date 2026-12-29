@@ -1,0 +1,22 @@
+{
+  "file": "res://assets/models/hanuman.glb",
+  "scale": 0.98,
+  "hue_shift_degrees": 70,
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack_1": "attack_1",
+    "attack_3": "attack_3",
+    "hurt": "hurt",
+    "knocked_down": "knocked_down",
+    "get_up": "get_up",
+    "dead": "dead",
+    "yield": "hurt"
+  },
+  "stand_in": {
+    "height": 1.8,
+    "skin": "#a86a34",
+    "cloth": "#2f6b5e",
+    "accent": "#ffd24d"
+  }
+}

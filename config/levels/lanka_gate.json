@@ -1,0 +1,19 @@
+{
+  "display_name": "City gate",
+  "intro": "Prahasta, commander of all the armies of Lanka, opens the gate himself.",
+  "story_hero": "jambavan",
+  "scenery": "res://assets/environments/lanka_gate.tscn",
+  "lighting": "dusk",
+  "music": "lanka",
+  "length_metres": 84,
+  "fruit": [32, 48, 65],
+  "waves": [
+    { "at_metres": 10, "spawn": { "shield_bearer": 2 } },
+    { "at_metres": 25, "spawn": { "shield_bearer": 2, "chariot_archer": 1 } },
+    { "at_metres": 40, "spawn": { "shield_bearer": 3, "chariot_archer": 2 }, "at_once": 4 },
+    { "at_metres": 56, "spawn": { "armoured_soldier": 2, "shield_bearer": 2, "chariot_archer": 1 }, "at_once": 4 }
+  ],
+  "bosses": [
+    { "at_metres": 74, "character": "prahasta" }
+  ]
+}

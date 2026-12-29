@@ -2,6 +2,7 @@
   "display_name": "Storm of feathers",
   "meaning": "The king of the vultures beats his wings",
   "effect": "res://assets/effects/feather_storm.tscn",
+  "sound": "magic_wind",
   "animation": "magic",
   "release_seconds": 0.65,
   "strike_seconds": 1.25,

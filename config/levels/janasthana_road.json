@@ -1,9 +1,12 @@
 {
   "display_name": "Road to Janasthana",
+  "intro": "An army marches, and Rama stands against it alone.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/war_road.tscn",
   "lighting": "dusty",
+  "music": "war",
   "length_metres": 80,
+  "fruit": [63],
   "waves": [
     { "at_metres": 10, "spawn": { "rakshasa_spearman": 2 } },
     { "at_metres": 24, "spawn": { "rakshasa_spearman": 2, "rakshasa_drummer": 1 } },

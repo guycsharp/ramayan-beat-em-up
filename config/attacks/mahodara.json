@@ -1,0 +1,42 @@
+{
+  "mahodara_right": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 12,
+    "damage_type": "blunt",
+    "duration_seconds": 0.7,
+    "hit_from_seconds": 0.35,
+    "hit_to_seconds": 0.45,
+    "reach_metres": 1.9,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  },
+  "mahodara_left": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 12,
+    "damage_type": "blunt",
+    "duration_seconds": 0.7,
+    "hit_from_seconds": 0.35,
+    "hit_to_seconds": 0.45,
+    "reach_metres": 1.9,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  },
+  "mahodara_roll": {
+    "animation": "attack_3",
+    "delivery": "melee",
+    "damage": 16,
+    "damage_type": "blunt",
+    "duration_seconds": 1.2,
+    "hit_from_seconds": 0.6,
+    "hit_to_seconds": 0.78,
+    "reach_metres": 1.6,
+    "depth_metres": 0.6,
+    "knockback_metres": 1.6,
+    "reaction": "knock_down",
+    "lunge_metres": 3.0
+  }
+}

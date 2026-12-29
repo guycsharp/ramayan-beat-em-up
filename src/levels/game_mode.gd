@@ -9,3 +9,8 @@ extends RefCounted
 
 
 @abstract func hero_for(level: LevelDefinition) -> StringName
+
+
+## Whether the levels follow each other as one story, which is remembered and has an end.
+func is_story() -> bool:
+	return false

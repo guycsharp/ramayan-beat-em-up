@@ -1,0 +1,20 @@
+{
+  "file": "res://assets/models/rakshasa_grunt.glb",
+  "scale": 1.08,
+  "hue_shift_degrees": 30,
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack_1": "attack_1",
+    "hurt": "hurt",
+    "knocked_down": "knocked_down",
+    "get_up": "get_up",
+    "dead": "dead"
+  },
+  "stand_in": {
+    "height": 1.9,
+    "skin": "#a35a3c",
+    "cloth": "#8a6a2a",
+    "accent": "#ffd24d"
+  }
+}

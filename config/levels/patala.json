@@ -1,0 +1,20 @@
+{
+  "display_name": "Patala, the underworld",
+  "intro": "Rama and Lakshmana have been carried off in their sleep. Hanuman goes down after them.",
+  "story_hero": "hanuman",
+  "scenery": "res://assets/environments/patala.tscn",
+  "lighting": "underworld",
+  "music": "cave",
+  "length_metres": 92,
+  "fruit": [32, 59, 74],
+  "waves": [
+    { "at_metres": 10, "spawn": { "underworld_guard": 3 } },
+    { "at_metres": 25, "spawn": { "underworld_guard": 2, "sorcerer": 2 } },
+    { "at_metres": 52, "spawn": { "underworld_guard": 4, "sorcerer": 1 }, "at_once": 3 },
+    { "at_metres": 66, "spawn": { "underworld_guard": 3, "invisible_fighter": 2 }, "at_once": 3 }
+  ],
+  "bosses": [
+    { "at_metres": 39, "character": "makaradhwaja" },
+    { "at_metres": 82, "character": "ahiravana", "spawn": { "sorcerer": 1 } }
+  ]
+}

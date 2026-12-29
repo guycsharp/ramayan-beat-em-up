@@ -4,6 +4,7 @@ extends RefCounted
 
 var balance := BalanceDefinition.new()
 var game := GameDefinition.new()
+var sounds := SoundDefinition.new()
 var characters: Dictionary[StringName, CharacterDefinition] = {}
 var attacks: Dictionary[StringName, AttackDefinition] = {}
 var magic: Dictionary[StringName, MagicDefinition] = {}
@@ -16,9 +17,9 @@ var campaign: Array[StringName] = []
 var controls: Dictionary[StringName, PackedStringArray] = {}
 
 
-func attacks_for(character: CharacterDefinition) -> Array[AttackDefinition]:
+func attacks_named(ids: Array[StringName]) -> Array[AttackDefinition]:
 	var result: Array[AttackDefinition] = []
-	for attack_id in character.combo:
+	for attack_id in ids:
 		result.append(attacks[attack_id])
 	return result
 

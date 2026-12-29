@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/presentation/projectiles/painted_view.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/effects/magic/burst_wind.png" id="2"]
+
+[node name="DarkWind" type="Node3D"]
+script = ExtResource("1")
+painting = ExtResource("2")
+height = 1.3
+tilt_degrees = 90.0
+turns_per_second = 0.0

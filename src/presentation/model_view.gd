@@ -5,10 +5,14 @@ extends Node3D
 ## Less than a quarter turn, so that the face stays partly towards the camera.
 const SIDE_ANGLE := deg_to_rad(45.0)
 const TURN_SPEED := 16.0
+## How fast someone unseen comes into sight, in shares per second.
+const APPEAR_SPEED := 4.0
 
 var _body: ModelBody
 var _height: float
 var _target_angle := SIDE_ANGLE
+var _actor: Actor
+var _visible_share := 1.0
 
 
 func _init(definition: ModelDefinition) -> void:
@@ -24,6 +28,7 @@ func _init(definition: ModelDefinition) -> void:
 
 func attach_to(actor: Actor) -> void:
 	actor.add_child(self)
+	_actor = actor
 	ContactShadow.new().attach_to(actor, _height)
 	actor.animation_requested.connect(_body.play)
 	actor.faced.connect(_on_faced)
@@ -34,6 +39,10 @@ func attach_to(actor: Actor) -> void:
 
 func _process(delta: float) -> void:
 	rotation.y = lerpf(rotation.y, _target_angle, 1.0 - exp(-TURN_SPEED * delta))
+	if _actor != null and _actor.definition.unseen_beyond_metres > 0.0:
+		_visible_share = move_toward(
+			_visible_share, 0.0 if _actor.is_unseen() else 1.0, APPEAR_SPEED * delta)
+		_body.show_share(_visible_share)
 
 
 func _on_faced(direction: int) -> void:

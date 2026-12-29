@@ -35,6 +35,16 @@ func test_unknown_attack_is_reported() -> void:
 	])
 
 
+func test_unknown_music_is_reported() -> void:
+	_copy_with("levels/lake_pampa.json", "\"music\": \"river\"", "\"music\": \"rivr\"")
+	_check_errors(["levels/lake_pampa.json: music names \"rivr\", which is not in sounds.json"])
+
+
+func test_missing_effect_is_reported() -> void:
+	_copy_with("sounds.json", "\"hit_pierce\"", "\"hit_pirce\"")
+	_check_errors(["sounds.json: effects needs at least one file for \"hit_pierce\""])
+
+
 func test_unknown_magic_is_reported() -> void:
 	_copy_with("characters/lakshmana.json", "\"varunastra\"", "\"varunstra\"")
 	_check_errors([

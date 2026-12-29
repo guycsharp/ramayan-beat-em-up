@@ -1,0 +1,20 @@
+{
+  "file": "res://assets/models/jatayu.glb",
+  "scale": 0.55,
+  "hue_shift_degrees": -90,
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack_1": "attack_1",
+    "hurt": "hurt",
+    "knocked_down": "knocked_down",
+    "get_up": "get_up",
+    "dead": "dead"
+  },
+  "stand_in": {
+    "height": 1.1,
+    "skin": "#4a3a55",
+    "cloth": "#2a2033",
+    "accent": "#d05a6a"
+  }
+}

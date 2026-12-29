@@ -3,6 +3,7 @@ class_name MenuScreen
 extends Node3D
 
 const HERO_AT := Vector3(3.0, 0.0, 0.0)
+const HERO_SPACING := 1.35
 const CAMERA_AT := Vector3(4.35, 1.45, 5.6)
 const CAMERA_TILT_DEGREES := -3.0
 const VIEW_DEGREES := 34.0
@@ -10,6 +11,7 @@ const VIEW_DEGREES := 34.0
 var _catalog: DefinitionCatalog
 var _level: LevelDefinition
 var _hero: Actor
+var _gathered: Array[StringName] = []
 
 
 func _init(catalog: DefinitionCatalog, level: LevelDefinition, menu: ChoiceMenu) -> void:
@@ -22,7 +24,15 @@ func _init(catalog: DefinitionCatalog, level: LevelDefinition, menu: ChoiceMenu)
 	add_child(menu)
 
 
+## For the end of the story, where several stand together. Call it before showing the screen.
+func gather(heroes: Array[StringName]) -> void:
+	_gathered = heroes
+
+
 func _ready() -> void:
+	for index in _gathered.size():
+		var place := (index - (_gathered.size() - 1) / 2.0) * HERO_SPACING
+		_hero = _factory().spawn(_gathered[index], self, HERO_AT + Vector3(place, 0.0, 0.0))
 	if _hero == null:
 		show_hero(_catalog.game.heroes[0])
 

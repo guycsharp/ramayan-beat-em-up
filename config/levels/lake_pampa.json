@@ -1,0 +1,19 @@
+{
+  "display_name": "Lake Pampa",
+  "intro": "Beside the lotus lake lie the bones of a demon that will not rest.",
+  "story_hero": "rama",
+  "scenery": "res://assets/environments/lake_pampa.tscn",
+  "lighting": "day",
+  "music": "river",
+  "length_metres": 80,
+  "fruit": [31, 62],
+  "waves": [
+    { "at_metres": 10, "spawn": { "vanara_scout": 2 } },
+    { "at_metres": 24, "spawn": { "vanara_scout": 3 }, "at_once": 2 },
+    { "at_metres": 38, "spawn": { "buffalo": 1, "vanara_scout": 2 } },
+    { "at_metres": 53, "spawn": { "buffalo": 2, "vanara_scout": 3 }, "at_once": 3 }
+  ],
+  "bosses": [
+    { "at_metres": 70, "character": "dundubhi" }
+  ]
+}

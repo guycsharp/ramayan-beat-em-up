@@ -1,0 +1,21 @@
+{
+  "file": "res://assets/models/jambavan.glb",
+  "scale": 1.3,
+  "hue_shift_degrees": 170,
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack_1": "attack_1",
+    "attack_3": "attack_3",
+    "hurt": "hurt",
+    "knocked_down": "knocked_down",
+    "get_up": "get_up",
+    "dead": "dead"
+  },
+  "stand_in": {
+    "height": 3.0,
+    "skin": "#7a7a88",
+    "cloth": "#a3302a",
+    "accent": "#ffc94d"
+  }
+}

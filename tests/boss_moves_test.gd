@@ -1,0 +1,113 @@
+extends TestSuite
+
+const TICK := 1.0 / 60.0
+
+var _catalog: DefinitionCatalog
+var _battle: Battle
+var _hero: Actor
+var _boss: Actor
+
+
+func _init() -> void:
+	_catalog = ConfigRepository.new("res://config", ControllerTypes.settings()).load_all().catalog
+	_battle = Battle.new(_catalog, Rect2(-10, -2, 20, 4))
+	_hero = _spawn(&"rama", 0.0)
+	_boss = _spawn(&"kumbhakarna", 2.0)
+	_boss.face(-1.0)
+
+
+func test_a_shockwave_hits_on_both_sides() -> void:
+	_boss.position.x = -2.0
+	_shake_the_ground()
+	check(_hero.health.is_hurt(), "someone behind was not hit")
+	_free_actors()
+
+
+func test_a_jump_avoids_a_shockwave() -> void:
+	_hero.position.y = 0.8
+	_shake_the_ground()
+	check(not _hero.health.is_hurt(), "someone in the air was hit")
+	_free_actors()
+
+
+func test_a_charge_carries_the_attacker_forward() -> void:
+	var buffalo := _spawn(&"buffalo", 5.0)
+	buffalo.face(-1.0)
+	var attack := Intent.new()
+	attack.attack = true
+	buffalo.advance(attack, TICK)
+	for tick in 90:
+		buffalo.advance(Intent.new(), TICK)
+	var charge := _catalog.attacks[&"buffalo_charge"]
+	check_near(buffalo.position.x, 5.0 - charge.lunge_metres, 0.3)
+	buffalo.free()
+	_free_actors()
+
+
+func test_a_boss_grows_furious_once() -> void:
+	var count := [0]
+	_boss.enraged.connect(func() -> void: count[0] += 1)
+	var hit := _catalog.attacks[&"rama_slash_1"]
+	_boss.receive_hit(hit, 10, 0.0)
+	check_equal(count[0], 0)
+	_boss.receive_hit(hit, roundi(_boss.health.maximum * 0.7), 0.0)
+	_boss.receive_hit(hit, 1, 0.0)
+	check_equal(count[0], 1)
+	check_equal(_boss.combo.take_next_attack().id, _boss.definition.fury.combo[0])
+	_free_actors()
+
+
+func test_several_projectiles_fly_side_by_side() -> void:
+	var flying: Array[Projectile] = []
+	_battle.projectile_launched.connect(func(projectile: Projectile) -> void: flying.append(projectile))
+	var parent := Node3D.new()
+	var ravana := _spawn(&"ravana", 6.0)
+	parent.add_child(ravana)
+	ravana.combat.start_attack(_catalog.attacks[&"ravana_arrows"])
+	ravana.combat.strike()
+	ravana.combat.strike()
+	check_equal(flying.size(), 5)
+	check_near(flying[1].position.z - flying[0].position.z, ProjectileDelivery.SPACING, 0.001)
+	parent.free()
+	_free_actors()
+
+
+func test_a_hidden_fighter_shows_when_near() -> void:
+	var hidden := _spawn(&"invisible_fighter", 5.0)
+	check(hidden.is_unseen(), "can be seen from afar")
+	hidden.position.x = 1.5
+	check(not hidden.is_unseen(), "cannot be seen from nearby")
+	hidden.free()
+	_free_actors()
+
+
+func test_fruit_heals_a_hurt_hero_only() -> void:
+	var fruit := Fruit.new(_hero, 40.0)
+	fruit.advance()
+	check(not fruit.is_queued_for_deletion(), "eaten without need")
+	_hero.health.take(50)
+	fruit.advance()
+	check_equal(_hero.health.current, 90)
+	fruit.advance()
+	check_equal(_hero.health.current, 90)
+	fruit.free()
+	_free_actors()
+
+
+func _shake_the_ground() -> void:
+	_boss.combat.start_attack(_catalog.attacks[&"kumbhakarna_stamp"])
+	_boss.combat.strike()
+
+
+func _spawn(id: StringName, x: float) -> Actor:
+	var actor := Actor.new()
+	actor.setup(_catalog.characters[id], _battle, Controller.new())
+	actor.position.x = x
+	_battle.add(actor)
+	actor.start()
+	return actor
+
+
+func _free_actors() -> void:
+	_hero.free()
+	_boss.free()

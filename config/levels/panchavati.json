@@ -1,9 +1,12 @@
 {
   "display_name": "Panchavati",
+  "intro": "Khara sends fourteen warriors against the hut by the river.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/panchavati.tscn",
   "lighting": "day",
+  "music": "river",
   "length_metres": 78,
+  "fruit": [54],
   "waves": [
     { "at_metres": 10, "spawn": { "rakshasa_scout": 4 } },
     { "at_metres": 25, "spawn": { "rakshasa_scout": 2, "rakshasa_archer": 1 } },

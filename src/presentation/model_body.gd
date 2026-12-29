@@ -6,3 +6,8 @@ extends Node3D
 ## seconds is how long the animation must take, or 0 for its natural length.
 func play(_animation: StringName, _seconds: float) -> void:
 	pass
+
+
+## share goes from 0, where only the shadow is left, to 1.
+func show_share(_share: float) -> void:
+	pass

@@ -157,6 +157,273 @@ PICTURES = {
                   "straight and horizontal from the left edge to the right edge, dark reddish brown "
                   "with grey ash, cracks, small glowing embers and stones, with a narrow band of torn "
                   "dry grass along the top edge and along the bottom edge. No sky, no trees."),
+    # Level 7, the forest of Kabandha.
+    "sky_mist": (1536, 864,
+        "Premium mobile game background, digital painting. Only a vast sky filling the "
+        "whole picture, dull grey green at the top fading to pale sickly yellow mist at "
+        "the bottom, large heavy soft painted clouds, mostly in the lower half. No sun, "
+        "no moon, no ground, no trees, no people, no text."),
+    "far_dead_forest": (1536, 640, STYLE + CUTOUT +
+        "A long unbroken distant line of bare leafless twisted trees running from the "
+        "left edge to the right edge, tangled dark branches, hazy grey green colours, "
+        "thick pale mist at the bottom."),
+    "tree_dead": (1024, 1216, STYLE + CUTOUT +
+        "One single complete giant dead tree, thick hollow gnarled trunk with deep "
+        "twisted bark, bare clawed branches, hanging grey moss, big crooked roots."),
+    "bones": (1536, 640, STYLE + CUTOUT +
+        "Four separate things in a row with wide empty space between them: a huge "
+        "weathered rib cage half sunk in earth, a giant horned beast skull with moss, a "
+        "heap of large old bones, two huge curved tusks standing upright."),
+    "dead_plants": (1536, 640, STYLE + CUTOUT +
+        "Four separate forest plants in a row with wide empty space between them: a "
+        "thorny bare bramble bush, a cluster of tall pale glowing mushrooms, a mossy "
+        "hollow log, a dark purple fern."),
+    "path_dead": (1536, 640, STYLE +
+        "Side-scrolling game ground filling the whole picture edge to edge, seen from "
+        "slightly above: a wide damp dark earth path with roots, cracks, puddles and "
+        "small bones, grey brown running straight and horizontal from the left edge to "
+        "the right edge, with a narrow band of pale withered grass along the top edge "
+        "and along the bottom edge. No sky, no trees."),
+
+    # Level 8, Lake Pampa below the hill Rishyamukha.
+    "lake": (1536, 768, STYLE +
+        "Isolated on a completely plain flat pure white sky. A wide calm sapphire blue "
+        "lake covered in pink lotus flowers and round leaves, running straight and "
+        "horizontal from the left edge to the right edge, a narrow near bank of reeds "
+        "along the bottom, on the far side a rocky green hill with waterfalls and hazy "
+        "blue mountains. Above it only plain white."),
+    "hill_rocks": (1536, 896, STYLE + CUTOUT +
+        "Two separate tall rock formations with wide empty space between them: on the "
+        "left a high stack of balanced round granite boulders with ferns, on the right "
+        "a mossy cliff block with a small waterfall and flowers."),
+    "giant_bones": (1536, 896, STYLE + CUTOUT +
+        "One single enormous heap of the old bleached bones of a giant buffalo demon, "
+        "huge horned buffalo skull on top, ribs and leg bones, vines and flowers "
+        "growing over it."),
+
+    # Level 9, the cave of Mayavi.
+    "cave_wall": (1536, 864, STYLE +
+        "The whole picture is filled edge to edge with the back wall of a vast deep "
+        "natural cavern, layered blue violet rock with ledges, dark tunnels, stone "
+        "columns and faint turquoise glowing crystals. Flat straight front view, no "
+        "perspective, no floor visible, evenly lit from left to right."),
+    "stalagmites": (1536, 768, STYLE + CUTOUT +
+        "Three separate groups of tall pointed stalagmites in a row with wide empty "
+        "space between them: wet blue grey stone with sharp lit edges, glowing "
+        "turquoise crystals at the base."),
+    "crystals": (1536, 640, STYLE + CUTOUT +
+        "Four separate things in a row with wide empty space between them: a cluster of "
+        "big glowing turquoise crystals, a cluster of glowing violet crystals, a round "
+        "boulder, a pile of old bones and a rusty shield."),
+    "stalactites": (1536, 512, STYLE + CUTOUT +
+        "One long continuous row of pointed blue grey rock stalactites hanging down "
+        "from the top edge, running from the left edge to the right edge, different "
+        "lengths."),
+    "path_cave": (1536, 640, STYLE +
+        "Side-scrolling game ground filling the whole picture edge to edge, seen from "
+        "slightly above: a wide flat cave floor of worn blue grey stone slabs with "
+        "cracks, gravel and small glowing pools running straight and horizontal from "
+        "the left edge to the right edge, with a narrow band of broken dark rock along "
+        "the top edge and along the bottom edge. No sky, no trees."),
+
+    # Level 10, Kishkindha, the city of the vanaras.
+    "cliff_city": (1536, 896, HUT.replace(CUTOUT, "") +
+        "Isolated on a completely plain flat pure white sky. A long row of warm golden "
+        "sandstone cliffs running from the left edge to the right edge, with a grand "
+        "ancient Indian city of the monkey kingdom carved into them: arched doorways, "
+        "balconies, pillars, stairs, hanging gardens, rope bridges and small "
+        "waterfalls. Above it only plain white."),
+    "rock_house": (1152, 1024, HUT +
+        "One single grand house carved out of a sandstone rock, arched doorway with "
+        "carved monkey guardians, small dome, balcony with climbing vines, warm light "
+        "inside."),
+    "rock_gate": (1152, 1152, HUT +
+        "One single freestanding ancient carved sandstone gateway arch with two thick "
+        "pillars, carved leaves and monkeys, a mace symbol on top, flower garlands."),
+    "city_things": (1536, 640, HUT +
+        "Four separate things in a row with wide empty space between them: a big basket "
+        "full of mangoes and bananas, a tall stone oil lamp pillar with a flame, a "
+        "green and gold cloth banner on a pole, a carved stone statue of a sitting "
+        "monkey guard."),
+    "path_stone": (1536, 640, STYLE +
+        "Side-scrolling game ground filling the whole picture edge to edge, seen from "
+        "slightly above: a wide street of old worn warm sandstone paving slabs with "
+        "cracks and moss running straight and horizontal from the left edge to the "
+        "right edge, with a narrow band of short green grass and stone kerbs along the "
+        "top edge and along the bottom edge. No sky, no trees."),
+
+    # Level 11, the Ashoka grove of Lanka.
+    "tree_ashoka": (1024, 1152, STYLE + CUTOUT +
+        "One single complete ashoka tree in full bloom, slender dark trunk, dense crown "
+        "of long glossy green leaves with many round clusters of bright red and orange "
+        "blossoms."),
+    "garden_wall": (1536, 640, HUT +
+        "One long continuous low palace garden wall of white and gold stone running "
+        "from the left edge to the right edge, carved lotus panels, golden pointed "
+        "tips, climbing flowers. Flat straight front view."),
+    "pavilion": (1152, 1024, HUT +
+        "One single elegant open garden pavilion of white marble with golden domes, "
+        "slender carved pillars, red silk curtains and hanging lamps."),
+    "garden_things": (1536, 640, HUT +
+        "Four separate things in a row with wide empty space between them: a round "
+        "marble fountain with water, a trimmed flowering bush in a golden pot, a golden "
+        "peacock statue, a marble bench with flowers."),
+    "path_garden": (1536, 640, STYLE +
+        "Side-scrolling game ground filling the whole picture edge to edge, seen from "
+        "slightly above: a wide garden path of pale cream marble tiles with small "
+        "golden inlays and fallen red petals running straight and horizontal from the "
+        "left edge to the right edge, with a narrow band of trimmed green lawn along "
+        "the top edge and along the bottom edge. No sky, no trees."),
+
+    # Level 12, the Setu, a bridge of stones over the sea.
+    "sea": (1536, 768, STYLE +
+        "Isolated on a completely plain flat pure white sky. A vast deep blue open "
+        "ocean with big rolling painted waves and white foam, running straight and "
+        "horizontal from the left edge to the right edge, tiny hazy golden towers of an "
+        "island city on the far horizon. Above it only plain white."),
+    "sea_rocks": (1536, 768, STYLE + CUTOUT +
+        "Three separate groups of big floating rocks in a row with wide empty space "
+        "between them: wet grey blue boulders stacked together, white sea foam and "
+        "splashing water at the base, green seaweed."),
+    "foam_edge": (1536, 512, STYLE + CUTOUT +
+        "One long low continuous border of splashing turquoise sea waves with white "
+        "foam and drops running from the left edge to the right edge."),
+    "path_bridge": (1536, 640, STYLE +
+        "Side-scrolling game ground filling the whole picture edge to edge, seen from "
+        "slightly above: a wide ancient causeway of big fitted grey stones and boulders "
+        "with wet cracks, shells and glowing orange painted ancient symbols on a few "
+        "stones running straight and horizontal from the left edge to the right edge, "
+        "with a narrow band of wet dark rocks and white sea foam along the top edge and "
+        "along the bottom edge. No sky, no trees."),
+
+    # Level 13, the beach of Lanka.
+    "golden_city": (1536, 896, HUT.replace(CUTOUT, "") +
+        "Isolated on a completely plain flat pure white sky. A long low green mountain "
+        "running from the left edge to the right edge with a magnificent ancient golden "
+        "city on it: many golden towers, domes, spires and high walls in the hazy "
+        "distance. Above it only plain white."),
+    "palm_tree": (1024, 1216, STYLE + CUTOUT +
+        "One single complete tall curved coconut palm tree with big painted green "
+        "leaves and coconuts."),
+    "beach_things": (1536, 640, HUT +
+        "Four separate things in a row with wide empty space between them: an old "
+        "wooden boat, a pile of big seashells and starfish, a row of sharpened wooden "
+        "stakes, a bronze signal gong on a wooden frame."),
+    "path_sand": (1536, 640, STYLE +
+        "Side-scrolling game ground filling the whole picture edge to edge, seen from "
+        "slightly above: wide golden beach sand with ripples, footprints, shells and "
+        "small stones running straight and horizontal from the left edge to the right "
+        "edge, with a narrow band of dune grass along the top edge and along the bottom "
+        "edge. No sky, no trees."),
+
+    # Level 14, the outer walls of Lanka.
+    "city_wall": (1536, 768, HUT +
+        "One long continuous high fortress wall of golden brown stone blocks running "
+        "from the left edge to the right edge, battlements, golden lion reliefs, "
+        "crimson banners. Flat straight front view."),
+    "wall_tower": (1024, 1216, HUT +
+        "One single massive round fortress tower of golden brown stone, golden dome, "
+        "narrow windows with warm light, crimson pennant."),
+    "siege_things": (1536, 896, HUT +
+        "Four separate things in a row with wide empty space between them: a tall "
+        "wooden siege ladder leaning, a wooden catapult, a pile of round stones, a "
+        "broken bronze gate shield with arrows in it."),
+
+    # Levels 15 and 16, the gate and the streets of Lanka.
+    "great_gate": (1152, 1216, HUT +
+        "One single enormous golden city gate between two high square towers, closed "
+        "bronze doors with carved demon faces, layered golden roofs, crimson flags."),
+    "lanka_houses": (1536, 1024, HUT +
+        "Two separate tall rich houses of ancient golden Lanka with wide empty space "
+        "between them: golden domes, carved balconies, dark red walls, glowing orange "
+        "windows."),
+    "lanka_tower": (1024, 1216, HUT +
+        "One single tall slender golden palace tower with many carved tiers, small "
+        "balconies and a pointed golden spire."),
+    "street_things": (1536, 640, HUT +
+        "Four separate things in a row with wide empty space between them: a golden "
+        "street lamp with a flame, a market stall with a crimson cloth roof, big "
+        "painted clay jars, a broken fallen golden pillar."),
+    "path_lanka": (1536, 640, STYLE +
+        "Side-scrolling game ground filling the whole picture edge to edge, seen from "
+        "slightly above: a wide royal street of dark red and golden paving stones with "
+        "fine cracks running straight and horizontal from the left edge to the right "
+        "edge, with a narrow band of golden kerb stones along the top edge and along "
+        "the bottom edge. No sky, no trees."),
+
+    # Level 17, Lanka burning.
+    "sky_smoke": (1536, 864,
+        "Premium mobile game background, digital painting. Only a vast sky filling the "
+        "whole picture, black violet at the top fading to blazing orange at the bottom, "
+        "huge rolling painted clouds of dark smoke lit by fire from below, flying "
+        "embers. No sun, no moon, no ground, no trees, no people, no text."),
+    "burning_houses": (1536, 1024, HUT +
+        "Two separate tall ancient golden houses on fire with wide empty space between "
+        "them: dark red walls, broken golden domes, big deep orange and red flames from "
+        "the windows and roofs."),
+    "rubble": (1536, 640, HUT +
+        "Four separate things in a row with wide empty space between them: a heap of "
+        "broken golden stones, a burning wooden beam pile with orange flames, a cracked "
+        "golden statue head of a lion, a fallen burnt cart."),
+
+    # Level 18, the grove of Nikumbhila.
+    "shrine": (1152, 1152, HUT +
+        "One single ancient dark stone shrine under roots, carved with horned "
+        "guardians, green glowing lamps on its steps, crimson cloth and garlands."),
+    "ritual_fire": (1024, 1024, HUT +
+        "One single large black stone ritual fire pit with a tall green and orange "
+        "magical fire, brass vessels and red flowers around it."),
+    "grove_things": (1536, 640, HUT +
+        "Four separate things in a row with wide empty space between them: a tall "
+        "trident with a red cloth, a ring of small burning clay lamps, a stone pillar "
+        "with carved snakes, a stack of black pots."),
+
+    # Level 19, Patala.
+    "patala_wall": (1536, 864, HUT.replace(CUTOUT, "") +
+        "The whole picture is filled edge to edge with the back wall of a vast "
+        "underground palace hall, dark emerald and violet carved stone, giant carved "
+        "snakes, pillars and arches, glowing green windows. Flat straight front view, "
+        "no perspective, no floor visible, evenly lit from left to right."),
+    "patala_pillar": (1024, 1216, HUT +
+        "One single tall thick underground pillar of dark violet stone wrapped by a "
+        "carved golden snake, glowing green gems."),
+    "ritual_lamp": (1024, 1024, HUT +
+        "One single tall ornate brass ritual oil lamp with five bright deep orange "
+        "flames, carved snake stem."),
+    "patala_things": (1536, 640, HUT +
+        "Four separate things in a row with wide empty space between them: a carved "
+        "stone snake statue, a cluster of green glowing crystals, a golden treasure "
+        "chest full of jewels, a black iron brazier with green fire."),
+    "path_patala": (1536, 640, STYLE +
+        "Side-scrolling game ground filling the whole picture edge to edge, seen from "
+        "slightly above: a wide polished floor of dark violet and emerald stone tiles "
+        "with golden snake patterns running straight and horizontal from the left edge "
+        "to the right edge, with a narrow band of broken dark crystals along the top "
+        "edge and along the bottom edge. No sky, no trees."),
+
+    # Level 20, the throne room of Ravana.
+    "palace_wall": (1536, 864, HUT.replace(CUTOUT, "") +
+        "The whole picture is filled edge to edge with the back wall of a magnificent "
+        "ancient golden throne hall, rows of carved golden pillars and arches, crimson "
+        "silk curtains, jewelled panels, warm lamp light. Flat straight front view, no "
+        "perspective, no floor visible, evenly lit from left to right."),
+    "throne": (1152, 1152, HUT +
+        "One single enormous empty golden throne with a high back of ten carved crowned "
+        "demon faces in a wide fan, crimson cushions, jewels, three steps."),
+    "palace_pillar": (1024, 1216, HUT +
+        "One single tall thick carved golden pillar with jewelled bands, lion base and "
+        "lotus top."),
+    "palace_things": (1536, 640, HUT +
+        "Four separate things in a row with wide empty space between them: a golden "
+        "standing lamp with flames, a golden lion statue, a big golden vase with "
+        "peacock feathers, a crimson royal parasol on a stand."),
+    "path_palace": (1536, 640, STYLE +
+        "Side-scrolling game ground filling the whole picture edge to edge, seen from "
+        "slightly above: a wide mirror polished palace floor of red and black marble "
+        "with golden patterns and a crimson carpet strip running straight and "
+        "horizontal from the left edge to the right edge, with a narrow band of golden "
+        "border tiles along the top edge and along the bottom edge. No sky, no trees."),
+
     # Magic.
     "arrow_fire": (1536, 512, MAGIC + "One single long ornate golden arrow flying to the right, "
                    "perfectly horizontal, sharp golden arrowhead at the right, wrapped in swirling "

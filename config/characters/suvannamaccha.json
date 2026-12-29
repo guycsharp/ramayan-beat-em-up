@@ -1,0 +1,35 @@
+{
+  "display_name": "Suvannamaccha",
+  "team": "enemies",
+  "model": "suvannamaccha",
+  "stats": {
+    "max_health": 150,
+    "walk_speed": 3.0,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 4,
+    "resistances": {
+      "blade": 0.1
+    }
+  },
+  "combo": [
+    "suvannamaccha_wave",
+    "suvannamaccha_wave",
+    "suvannamaccha_tail"
+  ],
+  "magic": [],
+  "fury": {
+    "below_health_share": 0.4,
+    "speed_factor": 1.3,
+    "combo": [
+      "suvannamaccha_tail",
+      "suvannamaccha_wave"
+    ]
+  },
+  "on_defeat": "yield",
+  "controller": {
+    "type": "keep_distance_and_shoot",
+    "attack_every_seconds": 1.7,
+    "distance_metres": 2.8
+  }
+}

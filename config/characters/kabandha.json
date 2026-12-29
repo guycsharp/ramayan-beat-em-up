@@ -1,0 +1,34 @@
+{
+  "display_name": "Kabandha",
+  "team": "enemies",
+  "model": "kabandha",
+  "stats": {
+    "max_health": 165,
+    "walk_speed": 1.6,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 5,
+    "resistances": {
+      "blade": 0.1,
+      "blunt": 0.2
+    }
+  },
+  "combo": [
+    "kabandha_long_arm",
+    "kabandha_long_arm",
+    "kabandha_slam"
+  ],
+  "magic": [],
+  "fury": {
+    "below_health_share": 0.4,
+    "speed_factor": 1.3,
+    "combo": [
+      "kabandha_long_arm",
+      "kabandha_slam"
+    ]
+  },
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.9
+  }
+}

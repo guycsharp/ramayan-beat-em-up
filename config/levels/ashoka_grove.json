@@ -1,0 +1,19 @@
+{
+  "display_name": "Ashoka grove",
+  "intro": "Hanuman has found Sita. Now Lanka has found Hanuman.",
+  "story_hero": "hanuman",
+  "scenery": "res://assets/environments/ashoka_grove.tscn",
+  "lighting": "dusk",
+  "music": "forest",
+  "length_metres": 82,
+  "fruit": [32, 64],
+  "waves": [
+    { "at_metres": 10, "spawn": { "garden_guard": 3 } },
+    { "at_metres": 24, "spawn": { "garden_guard": 2, "rakshasa_archer": 2 } },
+    { "at_metres": 39, "spawn": { "garden_guard": 4, "rakshasa_archer": 1 }, "at_once": 3 },
+    { "at_metres": 55, "spawn": { "garden_guard": 3, "rakshasa_drummer": 1, "rakshasa_archer": 1 }, "at_once": 3 }
+  ],
+  "bosses": [
+    { "at_metres": 72, "character": "akshayakumara", "spawn": { "garden_guard": 1 } }
+  ]
+}

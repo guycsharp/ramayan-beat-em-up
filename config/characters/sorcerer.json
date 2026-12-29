@@ -1,0 +1,22 @@
+{
+  "display_name": "Sorcerer",
+  "team": "enemies",
+  "model": "sorcerer",
+  "stats": {
+    "max_health": 30,
+    "walk_speed": 2.0,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 1,
+    "resistances": {}
+  },
+  "combo": [
+    "sorcerer_curse"
+  ],
+  "magic": [],
+  "controller": {
+    "type": "keep_distance_and_shoot",
+    "attack_every_seconds": 2.6,
+    "distance_metres": 3.8
+  }
+}

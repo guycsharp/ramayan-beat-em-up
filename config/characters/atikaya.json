@@ -1,0 +1,34 @@
+{
+  "display_name": "Atikaya",
+  "team": "enemies",
+  "model": "atikaya",
+  "stats": {
+    "max_health": 175,
+    "walk_speed": 2.1,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 5,
+    "resistances": {
+      "blade": 0.3,
+      "fire": 0.6
+    }
+  },
+  "combo": [
+    "atikaya_sweep",
+    "atikaya_fire",
+    "atikaya_sweep"
+  ],
+  "magic": [],
+  "fury": {
+    "below_health_share": 0.4,
+    "speed_factor": 1.3,
+    "combo": [
+      "atikaya_fire",
+      "atikaya_sweep"
+    ]
+  },
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.7
+  }
+}

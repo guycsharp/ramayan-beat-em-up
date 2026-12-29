@@ -1,0 +1,19 @@
+{
+  "display_name": "Nikumbhila grove",
+  "intro": "If Indrajit finishes his ritual, no one will ever defeat him.",
+  "story_hero": "lakshmana",
+  "scenery": "res://assets/environments/nikumbhila.tscn",
+  "lighting": "night",
+  "music": "cave",
+  "length_metres": 84,
+  "fruit": [32, 48, 65],
+  "waves": [
+    { "at_metres": 10, "spawn": { "invisible_fighter": 2 } },
+    { "at_metres": 25, "spawn": { "sorcerer": 1, "invisible_fighter": 2 } },
+    { "at_metres": 40, "spawn": { "sorcerer": 2, "lanka_soldier": 3 }, "at_once": 3 },
+    { "at_metres": 56, "spawn": { "invisible_fighter": 4, "sorcerer": 2 }, "at_once": 4 }
+  ],
+  "bosses": [
+    { "at_metres": 74, "character": "indrajit", "spawn": { "invisible_fighter": 1 } }
+  ]
+}

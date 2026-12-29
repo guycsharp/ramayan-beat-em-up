@@ -18,10 +18,15 @@ Move with W A S D or the arrow keys, jump with Space, attack with J, and use mag
 | Magic: names, timing and what it does to a boss | `config/magic/`; how it is earned is in `config/balance.json`, and who has which magic in `config/characters/` |
 | How magic looks | Its scene in `assets/effects/` |
 | Health, speed and jump height | `config/characters/` |
-| Gravity, combo timing, knockdown time, what each difficulty does | `config/balance.json` |
-| Playable heroes and difficulty | `config/game.json` |
+| Attacks that charge forward, shake the ground or fire several shots | `lunge_metres`, `"delivery": "shockwave"` and `projectile_count` in `config/attacks/` |
+| What a boss does when badly hurt | `fury` in `config/characters/` |
+| Who gives up instead of dying, and who hides until you are near | `on_defeat` and `unseen_beyond_metres` in `config/characters/` |
+| Gravity, combo timing, knockdown time, what fruit gives, what each difficulty does | `config/balance.json` |
+| Playable heroes, the first difficulty and the ending | `config/game.json` |
 | Who plays a level in story mode | `story_hero` in its file in `config/levels/` |
-| Which enemies appear in a level, and where | `config/levels/` |
+| Which enemies appear in a level and where, who helps its boss, its fruit and its opening line | `config/levels/` |
+| Volume, and the file behind each sound and piece of music | `config/sounds.json`; `music` in `config/levels/` picks the piece |
+| The sounds themselves | Put your own file in `assets/audio/`, or change `tools/sounds/make_sounds.py` |
 | How many enemies fight at the same time, and a title for a wave | `at_once` and `title` of a wave in `config/levels/` |
 | How a thrown torch, mace or arrow looks | Its scene in `assets/projectiles/` |
 | Which levels are played, in order | `config/campaign.json` |
@@ -37,12 +42,15 @@ With the game window in front, F5 reloads the config files without a restart. A 
 
 ## Built so far
 
-- **Levels 1 to 5:** Dandaka Forest, Hermitage raid, Panchavati, Road to Janasthana and Janasthana war camp, with Viradha, Subahu, Khara's fourteen, Dushana, Trishiras and Khara. The way forward closes during a fight and opens when it is won. Press Enter after winning or losing.
-- **Six heroes:** Rama and Lakshmana (swords, magic arrows), Hanuman (mace, giant form), Sita (thrown daggers, vines), Jambavan (paws, grabs and throws, falling rocks) and Jatayu (claws and kicks, feather storm). Their attacks are in `config/attacks/`.
-- **Two ways to play:** in story mode each level has its own hero, and in free play you choose. Escape returns to the menu.
-- **Stand-ins:** enemies without a model of their own borrow another one in a different colour. In `config/models/`, `file`, `scale` and `hue_shift_degrees` say which.
+- **All 20 levels,** from Dandaka Forest to Ravana's throne room, each with its own boss fight. The way forward closes during a fight and opens when it is won. Fruit on the path gives back health.
+- **Six heroes:** Rama and Lakshmana (swords, magic arrows), Hanuman (mace, giant form), Sita (thrown daggers, vines), Jambavan (paws, grabs and throws, falling rocks) and Jatayu (claws and kicks, feather storm).
+- **Two ways to play:** in story mode each level has its own hero, and the game remembers how far you are. In free play you choose the level and the hero.
+- **Menus:** difficulty and sound are in the start menu. Escape pauses a level.
+- **Phones:** a stick and buttons are drawn on the screen of a device with touch.
+- **Sound:** effects for every attack, hit and magic, and seven pieces of music. A script makes all of it, so no recording of anyone else is used.
+- **Stand-ins:** enemies without a model of their own borrow another one in a different colour. In `config/models/`, `file`, `scale` and `hue_shift_degrees` say which. Places that are not painted yet borrow the scenery of another level.
 
-More levels, sound and touch controls come next.
+Progress is kept in `progress.json` in the game's user folder (in Godot: **Project > Open User Data Folder**). Delete it to start afresh.
 
 ## Code
 
@@ -54,7 +62,7 @@ More levels, sound and touch controls come next.
 | `src/actors` | Characters and their states |
 | `src/control` | Player input and enemy AI |
 | `src/levels` | Waves, bosses, winning and losing |
-| `src/presentation` | Models, camera, scenery and on-screen text |
+| `src/presentation` | Models, camera, scenery, sound, touch controls and on-screen text |
 | `tests` | Automated tests |
 
 Run the tests with `godot --headless --path . --script res://tests/run_tests.gd`.

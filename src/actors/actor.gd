@@ -7,11 +7,19 @@ signal animation_requested(animation: StringName, seconds: float)
 ## direction is 1 for right and -1 for left.
 signal faced(direction: int)
 signal damaged(amount: int)
+## The moment an attack may land, whether or not it hits anyone.
+signal struck_out(attack: AttackDefinition)
+## Hit by an attack rather than by magic.
+signal was_hit(attack: AttackDefinition)
 signal died
 ## factor is how large the actor looks, where 1 is its normal size.
 signal resized(factor: float)
 ## A drummer or another ally has spurred this one on.
 signal sped_up
+## A boss has lost most of their health, and fights harder from now on.
+signal enraged
+## The attack has shaken the ground this far on both sides.
+signal shook_ground(reach_metres: float)
 signal finished_dying
 
 const MAGIC_PUSH_METRES := 0.8
@@ -32,6 +40,7 @@ var _controller: Controller
 var _states: Dictionary[StringName, ActorState] = {}
 var _hits_since_stagger := 0
 var _safe_seconds_left := 0.0
+var _is_enraged := false
 var _speed_factor := 1.0
 var _fast_seconds_left := 0.0
 
@@ -48,7 +57,7 @@ func setup(character: CharacterDefinition, battle: Battle, controller: Controlle
 	# A player has to keep up a combo. For everyone else it is the order of their attacks.
 	var is_hero := character.team == CharacterDefinition.HEROES
 	combo = ComboTracker.new(
-		battle.catalog.attacks_for(character), balance.combo_window_seconds if is_hero else INF)
+		battle.catalog.attacks_named(character.combo), balance.combo_window_seconds if is_hero else INF)
 	magic = MagicCharge.new(battle.catalog.magic_for(character), balance.magic)
 	_states = {
 		ActorState.IDLE: IdleState.new(self),
@@ -62,7 +71,8 @@ func setup(character: CharacterDefinition, battle: Battle, controller: Controlle
 			self, &"knocked_down", balance.knocked_down_seconds, ActorState.GET_UP, false),
 		ActorState.GET_UP: ReactionState.new(
 			self, &"get_up", balance.get_up_seconds, ActorState.IDLE, false),
-		ActorState.DEAD: DeadState.new(self, balance.dead_seconds),
+		ActorState.DEAD: DeadState.new(
+			self, &"yield" if character.yields else &"dead", balance.dead_seconds),
 		ActorState.THROW: ThrowState.new(self),
 		ActorState.HELD: HeldState.new(self),
 		ActorState.THROWN: ThrownState.new(self, battle),
@@ -77,6 +87,8 @@ func start() -> void:
 func _physics_process(delta: float) -> void:
 	_fast_seconds_left = maxf(_fast_seconds_left - delta, 0.0)
 	movement.speed_factor = _speed_factor if _fast_seconds_left > 0.0 else 1.0
+	if _is_enraged:
+		movement.speed_factor = maxf(movement.speed_factor, definition.fury.speed_factor)
 	advance(_next_intent(delta), delta)
 
 
@@ -95,6 +107,8 @@ func can_be_hit() -> bool:
 func receive_hit(attack: AttackDefinition, damage: int, from_x: float) -> void:
 	health.take(damage)
 	damaged.emit(damage)
+	was_hit.emit(attack)
+	_grow_furious()
 	if definition.team == CharacterDefinition.HEROES:
 		_safe_seconds_left = _battle.catalog.balance.hero_safe_seconds
 	_hits_since_stagger += 1
@@ -117,6 +131,7 @@ func receive_magic(arrow: MagicDefinition, from_x: float) -> void:
 		return
 	health.take(damage)
 	damaged.emit(damage)
+	_grow_furious()
 	face(from_x - position.x)
 	movement.start_push(-facing * MAGIC_PUSH_METRES)
 	_change_state(ActorState.KNOCKED_DOWN if health.is_alive() else ActorState.DEAD)
@@ -143,6 +158,15 @@ func be_held() -> void:
 func be_thrown(thrower: Actor, attack: AttackDefinition) -> void:
 	(_states[ActorState.THROWN] as ThrownState).launch(thrower, attack)
 	_change_state(ActorState.THROWN)
+
+
+## Whether only the shadow gives this one away. Attacking or being hurt breaks the spell.
+func is_unseen() -> bool:
+	if definition.unseen_beyond_metres <= 0.0 or state_name not in [ActorState.IDLE, ActorState.WALK]:
+		return false
+	return _battle.opponents_of(self).all(func(opponent: Actor) -> bool:
+		return (ground_position().distance_to(opponent.ground_position())
+			> definition.unseen_beyond_metres))
 
 
 func ground_position() -> Vector2:
@@ -173,6 +197,16 @@ func _next_intent(delta: float) -> Intent:
 	var intent := Intent.new()
 	intent.move.x = way_in
 	return intent
+
+
+func _grow_furious() -> void:
+	var fury := definition.fury
+	if (fury == null or _is_enraged or not health.is_alive()
+			or health.current > health.maximum * fury.below_health_share):
+		return
+	_is_enraged = true
+	combo.change_attacks(_battle.catalog.attacks_named(fury.combo))
+	enraged.emit()
 
 
 func _reaction_to(attack: AttackDefinition) -> StringName:

@@ -3,9 +3,14 @@ class_name MenuStyle
 extends RefCounted
 
 const FONT_SIZE := 31
+const SMALL_FONT_SIZE := 20
 const GOLD := Color("#ffc94d")
 const LIGHT_GOLD := Color("#ffe08a")
 const DARK := Color("#1d2b45")
+
+
+static func make_small(button: Button) -> void:
+	button.add_theme_font_size_override("font_size", SMALL_FONT_SIZE)
 
 
 static func apply(button: Button) -> void:

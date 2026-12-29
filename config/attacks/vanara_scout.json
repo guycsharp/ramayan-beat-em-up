@@ -1,0 +1,16 @@
+{
+  "vanara_scout_leap": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 7,
+    "damage_type": "blunt",
+    "duration_seconds": 0.7,
+    "hit_from_seconds": 0.35,
+    "hit_to_seconds": 0.45,
+    "reach_metres": 1.2,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.5,
+    "reaction": "stagger",
+    "lunge_metres": 1.0
+  }
+}

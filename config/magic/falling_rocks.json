@@ -2,6 +2,7 @@
   "display_name": "Roar of the bear king",
   "meaning": "The mountain comes down",
   "effect": "res://assets/effects/falling_rocks.tscn",
+  "sound": "magic_roar",
   "animation": "magic",
   "release_seconds": 0.42,
   "strike_seconds": 1.78,

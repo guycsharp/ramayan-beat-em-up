@@ -1,0 +1,42 @@
+{
+  "makaradhwaja_mace": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 10,
+    "damage_type": "blunt",
+    "duration_seconds": 0.7,
+    "hit_from_seconds": 0.35,
+    "hit_to_seconds": 0.45,
+    "reach_metres": 1.8,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  },
+  "makaradhwaja_turn": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 10,
+    "damage_type": "blunt",
+    "duration_seconds": 0.65,
+    "hit_from_seconds": 0.33,
+    "hit_to_seconds": 0.42,
+    "reach_metres": 1.8,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  },
+  "makaradhwaja_leap": {
+    "animation": "attack_3",
+    "delivery": "melee",
+    "damage": 16,
+    "damage_type": "blunt",
+    "duration_seconds": 1.1,
+    "hit_from_seconds": 0.55,
+    "hit_to_seconds": 0.72,
+    "reach_metres": 1.5,
+    "depth_metres": 0.6,
+    "knockback_metres": 1.4,
+    "reaction": "knock_down",
+    "lunge_metres": 2.6
+  }
+}

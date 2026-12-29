@@ -9,6 +9,7 @@ const SHARED_ANIMATIONS: Array[StringName] = [
 
 static func check(result: ConfigResult) -> void:
 	_check_game(result)
+	_check_sounds(result)
 	for character: CharacterDefinition in result.catalog.characters.values():
 		_check_character(character, result)
 	for attack: AttackDefinition in result.catalog.attacks.values():
@@ -19,6 +20,9 @@ static func check(result: ConfigResult) -> void:
 		if not ResourceLoader.exists(magic.effect):
 			result.errors.append("magic/%s.json: effect names \"%s\", which does not exist"
 				% [magic.id, magic.effect])
+		if not result.catalog.sounds.effects.has(magic.sound):
+			result.errors.append("magic/%s.json: sound names \"%s\", which is not in sounds.json"
+				% [magic.id, magic.sound])
 	for level: LevelDefinition in result.catalog.levels.values():
 		_check_level(level, result)
 
@@ -32,10 +36,38 @@ static func _check_game(result: ConfigResult) -> void:
 		if not catalog.characters.has(hero):
 			result.errors.append("game.json: heroes names \"%s\", which is not in config/characters"
 				% hero)
+	for hero in catalog.game.ending.heroes:
+		if not catalog.game.heroes.has(hero):
+			result.errors.append("game.json: ending.heroes names \"%s\", which is not in heroes" % hero)
+	if not catalog.levels.has(catalog.game.ending.level):
+		result.errors.append("game.json: ending.level names \"%s\", which is not in config/levels"
+			% catalog.game.ending.level)
 	for level_id in catalog.campaign:
 		if not catalog.levels.has(level_id):
 			result.errors.append("campaign.json: levels names \"%s\", which is not in config/levels"
 				% level_id)
+
+
+static func _check_sounds(result: ConfigResult) -> void:
+	var sounds := result.catalog.sounds
+	var needed: Dictionary[StringName, bool] = {}
+	for effect in SoundDefinition.NEEDED:
+		needed[effect] = true
+	for attack: AttackDefinition in result.catalog.attacks.values():
+		if attack.damage_type != &"":
+			needed[SoundDefinition.hit_with(attack.damage_type)] = true
+	for effect: StringName in needed:
+		if sounds.effects.get(effect, PackedStringArray()).is_empty():
+			result.errors.append("sounds.json: effects needs at least one file for \"%s\"" % effect)
+	for piece: StringName in [sounds.menu_music, sounds.boss_music]:
+		if not sounds.music.has(piece):
+			result.errors.append("sounds.json: music has no \"%s\"" % piece)
+	var files := sounds.music.values()
+	for effect: PackedStringArray in sounds.effects.values():
+		files.append_array(effect)
+	for file: String in files:
+		if not ResourceLoader.exists(file):
+			result.errors.append("sounds.json: names \"%s\", which does not exist" % file)
 
 
 static func _check_level(level: LevelDefinition, result: ConfigResult) -> void:
@@ -43,6 +75,9 @@ static func _check_level(level: LevelDefinition, result: ConfigResult) -> void:
 	if not ResourceLoader.exists(level.scenery):
 		result.errors.append("%s: scenery names \"%s\", which does not exist"
 			% [file, level.scenery])
+	if not result.catalog.sounds.music.has(level.music):
+		result.errors.append("%s: music names \"%s\", which is not in sounds.json"
+			% [file, level.music])
 	if not result.catalog.lighting.has(level.lighting):
 		result.errors.append("%s: lighting names \"%s\", which is not in lighting.json"
 			% [file, level.lighting])
@@ -61,7 +96,12 @@ static func _check_character(character: CharacterDefinition, result: ConfigResul
 	var needed := SHARED_ANIMATIONS.duplicate()
 	if character.jump_height > 0.0:
 		needed.append(&"jump")
-	for attack_id in character.combo:
+	if character.yields:
+		needed.append(&"yield")
+	var attacks := character.combo.duplicate()
+	if character.fury != null:
+		attacks.append_array(character.fury.combo)
+	for attack_id in attacks:
 		if catalog.attacks.has(attack_id):
 			needed.append(catalog.attacks[attack_id].animation)
 			if catalog.attacks[attack_id].delivery == AttackDefinition.GRAB:

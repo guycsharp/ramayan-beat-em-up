@@ -1,0 +1,21 @@
+{
+  "display_name": "Giant bat",
+  "team": "enemies",
+  "model": "giant_bat",
+  "stats": {
+    "max_health": 16,
+    "walk_speed": 3.6,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 1,
+    "resistances": {}
+  },
+  "combo": [
+    "giant_bat_dive"
+  ],
+  "magic": [],
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.4
+  }
+}

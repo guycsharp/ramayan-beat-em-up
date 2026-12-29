@@ -1,0 +1,22 @@
+{
+  "display_name": "Sea dweller",
+  "team": "enemies",
+  "model": "merfolk",
+  "stats": {
+    "max_health": 32,
+    "walk_speed": 2.4,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 1,
+    "resistances": {}
+  },
+  "combo": [
+    "merfolk_trident"
+  ],
+  "magic": [],
+  "on_defeat": "yield",
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.7
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "prahasta_club": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 13,
+    "damage_type": "blunt",
+    "duration_seconds": 0.95,
+    "hit_from_seconds": 0.47,
+    "hit_to_seconds": 0.62,
+    "reach_metres": 2.2,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  },
+  "prahasta_smash": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 17,
+    "damage_type": "blunt",
+    "duration_seconds": 1.2,
+    "hit_from_seconds": 0.6,
+    "hit_to_seconds": 0.78,
+    "reach_metres": 2.3,
+    "depth_metres": 0.6,
+    "knockback_metres": 1.5,
+    "reaction": "knock_down"
+  },
+  "prahasta_quake": {
+    "animation": "attack_2",
+    "delivery": "shockwave",
+    "damage": 14,
+    "damage_type": "blunt",
+    "duration_seconds": 1.3,
+    "hit_from_seconds": 0.78,
+    "hit_to_seconds": 0.91,
+    "reach_metres": 3.2,
+    "depth_metres": 3.2,
+    "knockback_metres": 1.2,
+    "reaction": "knock_down"
+  }
+}

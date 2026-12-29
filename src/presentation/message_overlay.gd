@@ -33,6 +33,7 @@ func show_controls(controls: Dictionary[StringName, PackedStringArray], developm
 		" or ".join(controls[&"magic"]), " or ".join(controls[&"menu"])]
 	if development:
 		_hint.text += "    Reload config: F5"
+	_hint.visible = not TouchControls.are_needed()
 	_panel.hide()
 
 

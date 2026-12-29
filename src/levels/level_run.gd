@@ -7,6 +7,7 @@ signal boss_appeared(boss: Actor)
 signal wave_announced(title: String)
 ## The part of the level the camera may show has changed. The values are its centre's limits.
 signal view_changed(left: float, right: float)
+signal fruit_placed(fruit: Fruit)
 signal path_blocked
 signal path_cleared
 signal won
@@ -25,6 +26,7 @@ const SECONDS_BEFORE_WINNING := 1.5
 
 var _level: LevelDefinition
 var _factory: ActorFactory
+var _fruit_health: float
 var _hero: Actor
 var _enemies: Array[Actor] = []
 ## Those who come in when others have fallen.
@@ -42,7 +44,8 @@ static func walkable_area(level: LevelDefinition) -> Rect2:
 	return Rect2(0.0, LANE_FAR, level.length_metres, LANE_NEAR - LANE_FAR)
 
 
-func _init(level: LevelDefinition, factory: ActorFactory) -> void:
+func _init(level: LevelDefinition, factory: ActorFactory, fruit_health: float) -> void:
+	_fruit_health = fruit_health
 	_level = level
 	_factory = factory
 
@@ -51,6 +54,7 @@ func start(hero_id: StringName) -> void:
 	_hero = _factory.spawn(hero_id, self, HERO_START)
 	_hero.finished_dying.connect(_finish.bind(lost))
 	hero_spawned.emit(_hero)
+	_place_fruit()
 	_open_path()
 
 
@@ -70,6 +74,14 @@ func advance(delta: float) -> void:
 		_seconds_since_cleared += delta
 		if _seconds_since_cleared >= SECONDS_BEFORE_WINNING:
 			_finish(won)
+
+
+func _place_fruit() -> void:
+	for place in _level.fruit:
+		var fruit := Fruit.new(_hero, _fruit_health)
+		fruit.position = Vector3(place, 0.0, 0.0)
+		add_child(fruit)
+		fruit_placed.emit(fruit)
 
 
 func _begin(encounter: EncounterDefinition) -> void:
@@ -99,12 +111,12 @@ func _spawn_next(place: int) -> void:
 	var x := _fight_center + side * (ENTRY_DISTANCE + place * ENTRY_SPACING)
 	var lane := LANE_FAR / 2.0 if index % 2 == 0 else LANE_NEAR / 2.0
 	var enemy := _factory.spawn(_waiting.pop_front(), self, Vector3(x, 0.0, lane))
-	enemy.is_boss = _encounter.is_boss
+	enemy.is_boss = _encounter.is_boss and index == 0
 	_limit(enemy, _fight_center - HALF_VIEW, _fight_center + HALF_VIEW)
 	enemy.died.connect(_on_enemy_died.bind(enemy))
 	enemy.finished_dying.connect(enemy.queue_free)
 	_enemies.append(enemy)
-	if _encounter.is_boss:
+	if enemy.is_boss:
 		boss_appeared.emit(enemy)
 
 

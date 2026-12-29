@@ -85,6 +85,22 @@ func text_list(key: String) -> PackedStringArray:
 	return result
 
 
+func number_list(key: String) -> PackedFloat32Array:
+	var result := PackedFloat32Array()
+	var value: Variant = _required(key)
+	if value == null:
+		return result
+	if value is not Array:
+		report(key, "must be a list")
+		return result
+	for item: Variant in value:
+		if item is float:
+			result.append(item)
+		else:
+			report(key, "must contain only numbers")
+	return result
+
+
 func section(key: String) -> FieldReader:
 	var value: Variant = _required(key)
 	if value != null and value is not Dictionary:

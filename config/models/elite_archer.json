@@ -1,0 +1,20 @@
+{
+  "file": "res://assets/models/rakshasa_archer.glb",
+  "scale": 1.12,
+  "hue_shift_degrees": 40,
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack_1": "attack_1",
+    "hurt": "hurt",
+    "knocked_down": "knocked_down",
+    "get_up": "get_up",
+    "dead": "dead"
+  },
+  "stand_in": {
+    "height": 1.9,
+    "skin": "#a3392c",
+    "cloth": "#33202a",
+    "accent": "#ff8a3c"
+  }
+}

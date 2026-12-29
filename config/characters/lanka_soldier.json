@@ -1,0 +1,23 @@
+{
+  "display_name": "Lanka soldier",
+  "team": "enemies",
+  "model": "lanka_soldier",
+  "stats": {
+    "max_health": 40,
+    "walk_speed": 2.7,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 1,
+    "resistances": {
+      "blade": 0.2
+    }
+  },
+  "combo": [
+    "lanka_soldier_sword"
+  ],
+  "magic": [],
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.4
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "display_name": "War elephant",
+  "team": "enemies",
+  "model": "war_elephant",
+  "stats": {
+    "max_health": 95,
+    "walk_speed": 1.5,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 6,
+    "resistances": {
+      "blade": 0.2,
+      "blunt": 0.2
+    }
+  },
+  "combo": [
+    "war_elephant_charge",
+    "war_elephant_stamp"
+  ],
+  "magic": [],
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 2.6
+  }
+}

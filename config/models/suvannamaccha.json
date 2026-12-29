@@ -1,0 +1,22 @@
+{
+  "file": "res://assets/models/sita.glb",
+  "scale": 1.12,
+  "hue_shift_degrees": 40,
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack_1": "attack_1",
+    "attack_2": "attack_2",
+    "hurt": "hurt",
+    "knocked_down": "knocked_down",
+    "get_up": "get_up",
+    "dead": "dead",
+    "yield": "hurt"
+  },
+  "stand_in": {
+    "height": 1.9,
+    "skin": "#f0c45a",
+    "cloth": "#d88a2a",
+    "accent": "#fff0a0"
+  }
+}

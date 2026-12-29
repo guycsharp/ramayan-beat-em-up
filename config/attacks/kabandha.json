@@ -1,0 +1,28 @@
+{
+  "kabandha_long_arm": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 11,
+    "damage_type": "blunt",
+    "duration_seconds": 1.1,
+    "hit_from_seconds": 0.55,
+    "hit_to_seconds": 0.72,
+    "reach_metres": 3.2,
+    "depth_metres": 0.7,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  },
+  "kabandha_slam": {
+    "animation": "attack_2",
+    "delivery": "shockwave",
+    "damage": 14,
+    "damage_type": "blunt",
+    "duration_seconds": 1.4,
+    "hit_from_seconds": 0.84,
+    "hit_to_seconds": 0.98,
+    "reach_metres": 3.2,
+    "depth_metres": 3.2,
+    "knockback_metres": 1.2,
+    "reaction": "knock_down"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "display_name": "Vanara scout",
+  "team": "enemies",
+  "model": "vanara_scout",
+  "stats": {
+    "max_health": 28,
+    "walk_speed": 3.2,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 1,
+    "resistances": {}
+  },
+  "combo": [
+    "vanara_scout_leap"
+  ],
+  "magic": [],
+  "on_defeat": "yield",
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.4
+  }
+}

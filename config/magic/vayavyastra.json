@@ -2,6 +2,7 @@
   "display_name": "Vayavyastra",
   "meaning": "Vayu's arrow of wind",
   "effect": "res://assets/effects/vayavyastra.tscn",
+  "sound": "magic_wind",
   "animation": "magic",
   "release_seconds": 0.9,
   "strike_seconds": 1.7,

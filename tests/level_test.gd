@@ -12,7 +12,7 @@ func _init() -> void:
 	var catalog := ConfigRepository.new("res://config", ControllerTypes.settings()).load_all().catalog
 	_level = catalog.levels[&"dandaka_forest"]
 	var battle := Battle.new(catalog, LevelRun.walkable_area(_level))
-	_run = LevelRun.new(_level, ActorFactory.new(battle, ControllerTypes.creators()))
+	_run = LevelRun.new(_level, ActorFactory.new(battle, ControllerTypes.creators()), 40.0)
 	_run.hero_spawned.connect(func(hero: Actor) -> void: _hero = hero)
 	_run.boss_appeared.connect(func(_boss: Actor) -> void: _events.append("boss"))
 	_run.won.connect(func() -> void: _events.append("won"))

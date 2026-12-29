@@ -1,0 +1,44 @@
+{
+  "mayavi_sweep": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 12,
+    "damage_type": "blunt",
+    "duration_seconds": 0.9,
+    "hit_from_seconds": 0.45,
+    "hit_to_seconds": 0.59,
+    "reach_metres": 2.1,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  },
+  "mayavi_rocks": {
+    "animation": "attack_2",
+    "delivery": "projectile",
+    "damage": 12,
+    "damage_type": "blunt",
+    "duration_seconds": 1.2,
+    "hit_from_seconds": 0.7,
+    "hit_to_seconds": 0.82,
+    "reach_metres": 6,
+    "depth_metres": 0.4,
+    "knockback_metres": 1.0,
+    "reaction": "knock_down",
+    "projectile_speed": 6.5,
+    "projectile_scene": "res://assets/projectiles/boulder.tscn",
+    "projectile_count": 2
+  },
+  "mayavi_quake": {
+    "animation": "attack_2",
+    "delivery": "shockwave",
+    "damage": 13,
+    "damage_type": "blunt",
+    "duration_seconds": 1.3,
+    "hit_from_seconds": 0.78,
+    "hit_to_seconds": 0.91,
+    "reach_metres": 3.0,
+    "depth_metres": 3.2,
+    "knockback_metres": 1.2,
+    "reaction": "knock_down"
+  }
+}

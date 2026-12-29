@@ -2,6 +2,7 @@
   "display_name": "The earth opens",
   "meaning": "Mother Earth answers her daughter",
   "effect": "res://assets/effects/opening_earth.tscn",
+  "sound": "magic_earth",
   "animation": "magic",
   "release_seconds": 0.62,
   "strike_seconds": 1.42,

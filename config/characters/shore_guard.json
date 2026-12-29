@@ -1,0 +1,23 @@
+{
+  "display_name": "Shore guard",
+  "team": "enemies",
+  "model": "shore_guard",
+  "stats": {
+    "max_health": 40,
+    "walk_speed": 2.2,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 2,
+    "resistances": {
+      "blade": 0.2
+    }
+  },
+  "combo": [
+    "shore_guard_sword"
+  ],
+  "magic": [],
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.7
+  }
+}

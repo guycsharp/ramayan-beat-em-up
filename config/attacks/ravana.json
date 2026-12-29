@@ -1,0 +1,73 @@
+{
+  "ravana_blades": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 12,
+    "damage_type": "blade",
+    "duration_seconds": 0.9,
+    "hit_from_seconds": 0.45,
+    "hit_to_seconds": 0.59,
+    "reach_metres": 2.6,
+    "depth_metres": 0.9,
+    "knockback_metres": 0.8,
+    "reaction": "stagger"
+  },
+  "ravana_arrows": {
+    "animation": "attack_2",
+    "delivery": "projectile",
+    "damage": 12,
+    "damage_type": "pierce",
+    "duration_seconds": 1.0,
+    "hit_from_seconds": 0.58,
+    "hit_to_seconds": 0.68,
+    "reach_metres": 9,
+    "depth_metres": 0.4,
+    "knockback_metres": 0.4,
+    "reaction": "stagger",
+    "projectile_speed": 9.5,
+    "projectile_scene": "res://assets/projectiles/arrow.tscn",
+    "projectile_count": 5
+  },
+  "ravana_smash": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 18,
+    "damage_type": "blunt",
+    "duration_seconds": 1.3,
+    "hit_from_seconds": 0.65,
+    "hit_to_seconds": 0.85,
+    "reach_metres": 2.7,
+    "depth_metres": 0.6,
+    "knockback_metres": 1.6,
+    "reaction": "knock_down"
+  },
+  "ravana_fire": {
+    "animation": "attack_2",
+    "delivery": "projectile",
+    "damage": 15,
+    "damage_type": "fire",
+    "duration_seconds": 1.1,
+    "hit_from_seconds": 0.64,
+    "hit_to_seconds": 0.75,
+    "reach_metres": 8,
+    "depth_metres": 0.4,
+    "knockback_metres": 1.0,
+    "reaction": "knock_down",
+    "projectile_speed": 8,
+    "projectile_scene": "res://assets/projectiles/fire.tscn",
+    "projectile_count": 3
+  },
+  "ravana_quake": {
+    "animation": "attack_2",
+    "delivery": "shockwave",
+    "damage": 15,
+    "damage_type": "blunt",
+    "duration_seconds": 1.4,
+    "hit_from_seconds": 0.84,
+    "hit_to_seconds": 0.98,
+    "reach_metres": 3.6,
+    "depth_metres": 3.2,
+    "knockback_metres": 1.2,
+    "reaction": "knock_down"
+  }
+}

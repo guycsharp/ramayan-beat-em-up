@@ -7,6 +7,7 @@ const BLEND_SECONDS := 0.1
 
 var _definition: ModelDefinition
 var _player: AnimationPlayer
+var _looks: Array[ShaderMaterial]
 
 
 func _init(definition: ModelDefinition) -> void:
@@ -15,7 +16,7 @@ func _init(definition: ModelDefinition) -> void:
 	var model := scene.instantiate()
 	add_child(model)
 	scale = Vector3.ONE * definition.scale
-	PaintedStyle.apply_to(model, definition.hue_shift_degrees)
+	_looks = PaintedStyle.apply_to(model, definition.hue_shift_degrees)
 	_player = _find_player(model)
 	_prepare_animations()
 
@@ -29,6 +30,10 @@ func play(animation: StringName, seconds: float) -> void:
 		speed = _player.get_animation(in_file).length / seconds
 	_player.stop(true)
 	_player.play(in_file, BLEND_SECONDS, speed)
+
+
+func show_share(share: float) -> void:
+	PaintedStyle.show_share(_looks, share)
 
 
 func _find_player(model: Node) -> AnimationPlayer:
