@@ -1,0 +1,28 @@
+{
+  "file": "res://assets/models/ravana.glb",
+  "scale": 0.85,
+  "mount": {
+    "file": "res://assets/models/vimana.glb",
+    "scale": 1.0,
+    "deck_metres": 0.45
+  },
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack_1": "attack_1",
+    "attack_2": "attack_2",
+    "cast": "cast",
+    "pound": "pound",
+    "throw": "throw",
+    "hurt": "hurt",
+    "knocked_down": "knocked_down",
+    "get_up": "get_up",
+    "dead": "dead"
+  },
+  "stand_in": {
+    "height": 3.4,
+    "skin": "#7a2f2a",
+    "cloth": "#6b1a2a",
+    "accent": "#ffe14d"
+  }
+}

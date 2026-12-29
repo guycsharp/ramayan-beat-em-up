@@ -75,6 +75,9 @@ static func _check_level(level: LevelDefinition, result: ConfigResult) -> void:
 	if not ResourceLoader.exists(level.scenery):
 		result.errors.append("%s: scenery names \"%s\", which does not exist"
 			% [file, level.scenery])
+	if level.hero_wears != "" and not ResourceLoader.exists(level.hero_wears):
+		result.errors.append("%s: hero_wears names \"%s\", which does not exist"
+			% [file, level.hero_wears])
 	if not result.catalog.sounds.music.has(level.music):
 		result.errors.append("%s: music names \"%s\", which is not in sounds.json"
 			% [file, level.music])
@@ -96,7 +99,7 @@ static func _check_character(character: CharacterDefinition, result: ConfigResul
 	var needed := SHARED_ANIMATIONS.duplicate()
 	if character.jump_height > 0.0:
 		needed.append(&"jump")
-	if character.yields:
+	if character.on_defeat == CharacterDefinition.YIELD:
 		needed.append(&"yield")
 	var attacks := character.combo.duplicate()
 	if character.fury != null:

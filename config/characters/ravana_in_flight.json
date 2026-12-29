@@ -1,0 +1,38 @@
+{
+  "display_name": "Ravana",
+  "team": "enemies",
+  "model": "ravana_in_flight",
+  "stats": {
+    "max_health": 180,
+    "walk_speed": 2.6,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 6,
+    "resistances": {
+      "blade": 0.25,
+      "blunt": 0.15,
+      "fire": 0.3
+    }
+  },
+  "combo": [
+    "ravana_blades",
+    "ravana_arrows",
+    "ravana_blades"
+  ],
+  "magic": [],
+  "fury": {
+    "below_health_share": 0.4,
+    "speed_factor": 1.2,
+    "combo": [
+      "ravana_arrows",
+      "ravana_blades",
+      "ravana_smash"
+    ]
+  },
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.6
+  },
+  "body_metres": 0.6,
+  "on_defeat": "flee"
+}

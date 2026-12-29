@@ -22,19 +22,32 @@ func _init(definition: ModelDefinition) -> void:
 		print("%s does not exist yet, so %s uses a stand-in" % [definition.file, definition.id])
 		_body = StandInBody.new(definition.stand_in)
 	add_child(_body)
+	if definition.mount != null:
+		_body.position.y = definition.mount.deck_metres
+		add_child(Mount.new(definition.mount))
 	_height = definition.stand_in.height
 	rotation.y = _target_angle
 
 
-func attach_to(actor: Actor) -> void:
+func attach_to(actor: Actor, casts_shadow := true) -> void:
 	actor.add_child(self)
 	_actor = actor
-	ContactShadow.new().attach_to(actor, _height, actor.definition.body_metres)
+	if casts_shadow:
+		ContactShadow.new().attach_to(actor, _height, actor.definition.body_metres)
 	actor.animation_requested.connect(_body.play)
 	actor.faced.connect(_on_faced)
 	actor.resized.connect(func(factor: float) -> void: scale = Vector3.ONE * factor)
 	_target_angle = SIDE_ANGLE * actor.facing
 	rotation.y = _target_angle
+
+
+## Someone without the right bone, such as a tail, goes without.
+func wear(effect: WornEffect) -> void:
+	var skeletons := find_children("*", "Skeleton3D", true, false)
+	if skeletons.is_empty() or not effect.wear(skeletons[0] as Skeleton3D):
+		effect.queue_free()
+		return
+	add_child(effect)
 
 
 func _process(delta: float) -> void:

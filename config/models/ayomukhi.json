@@ -1,0 +1,21 @@
+{
+  "file": "res://assets/models/viradha.glb",
+  "scale": 0.95,
+  "hue_shift_degrees": -120,
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack_1": "attack_1",
+    "attack_2": "attack_2",
+    "hurt": "hurt",
+    "knocked_down": "knocked_down",
+    "get_up": "get_up",
+    "dead": "dead"
+  },
+  "stand_in": {
+    "height": 2.8,
+    "skin": "#8a6a52",
+    "cloth": "#a3452c",
+    "accent": "#e8c547"
+  }
+}

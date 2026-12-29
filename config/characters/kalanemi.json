@@ -1,7 +1,7 @@
 {
-  "display_name": "Mayavi",
+  "display_name": "Kalanemi",
   "team": "enemies",
-  "model": "mayavi",
+  "model": "kalanemi",
   "stats": {
     "max_health": 170,
     "walk_speed": 2.4,
@@ -9,28 +9,26 @@
     "power": 1.0,
     "hits_to_stagger": 4,
     "resistances": {
-      "blade": 0.2
+      "wind": 0.5
     }
   },
   "combo": [
-    "mayavi_sweep",
-    "mayavi_rocks",
-    "mayavi_sweep",
-    "mayavi_quake"
+    "kalanemi_staff",
+    "kalanemi_curse",
+    "kalanemi_staff"
   ],
   "magic": [],
   "fury": {
     "below_health_share": 0.4,
     "speed_factor": 1.3,
     "combo": [
-      "mayavi_sweep",
-      "mayavi_quake",
-      "mayavi_rocks"
+      "kalanemi_curse",
+      "kalanemi_staff"
     ]
   },
   "unseen_beyond_metres": 4.5,
   "controller": {
     "type": "surround_and_strike",
-    "attack_every_seconds": 1.7
+    "attack_every_seconds": 1.6
   }
 }

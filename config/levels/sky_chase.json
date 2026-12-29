@@ -1,0 +1,41 @@
+{
+  "display_name": "Jatayu against Ravana",
+  "intro": "Ravana carries Sita off through the sky. Only the old king of the vultures sees them.",
+  "outro": "Ravana cuts Jatayu’s wing and flies on. But Jatayu can still tell Rama the way.",
+  "story_hero": "jatayu",
+  "scenery": "res://assets/environments/sky.tscn",
+  "lighting": "day",
+  "music": "war",
+  "length_metres": 70,
+  "fruit": [
+    52
+  ],
+  "waves": [
+    {
+      "at_metres": 10,
+      "spawn": {
+        "giant_bat": 3
+      }
+    },
+    {
+      "at_metres": 25,
+      "spawn": {
+        "giant_bat": 5
+      },
+      "at_once": 3
+    },
+    {
+      "at_metres": 42,
+      "spawn": {
+        "giant_bat": 7
+      },
+      "at_once": 4
+    }
+  ],
+  "bosses": [
+    {
+      "at_metres": 61,
+      "character": "ravana_in_flight"
+    }
+  ]
+}

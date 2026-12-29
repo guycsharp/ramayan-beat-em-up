@@ -151,7 +151,7 @@ func _start_level() -> void:
 
 
 func _on_won(session: LevelSession) -> void:
-	var finished := _level().display_name
+	var finished := _level()
 	if _level_index < _catalog.campaign.size() - 1:
 		_level_index += 1
 		_next_step = _open_level
@@ -160,7 +160,8 @@ func _on_won(session: LevelSession) -> void:
 	else:
 		_next_step = _show_start_menu
 	_sounds.play(SoundDefinition.VICTORY)
-	session.announce("Victory!", "%s: complete. %s to go on." % [finished, _how_to_confirm()])
+	var line := finished.outro if finished.outro != "" else "%s: complete." % finished.display_name
+	session.announce("Victory!", "%s\n%s to go on." % [line, _how_to_confirm()])
 
 
 func _on_lost(session: LevelSession, hero: StringName) -> void:

@@ -1,0 +1,31 @@
+{
+  "kalanemi_staff": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 13,
+    "damage_type": "blunt",
+    "duration_seconds": 1.0,
+    "hit_from_seconds": 0.58,
+    "hit_to_seconds": 0.7,
+    "reach_metres": 2.1,
+    "depth_metres": 0.6,
+    "knockback_metres": 1.2,
+    "reaction": "knock_down"
+  },
+  "kalanemi_curse": {
+    "animation": "attack_1",
+    "delivery": "projectile",
+    "damage": 12,
+    "damage_type": "wind",
+    "duration_seconds": 1.1,
+    "hit_from_seconds": 0.64,
+    "hit_to_seconds": 0.75,
+    "reach_metres": 7,
+    "depth_metres": 0.4,
+    "knockback_metres": 1.0,
+    "reaction": "knock_down",
+    "projectile_speed": 7,
+    "projectile_scene": "res://assets/projectiles/dark_wind.tscn",
+    "projectile_count": 3
+  }
+}

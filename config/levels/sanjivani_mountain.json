@@ -1,0 +1,55 @@
+{
+  "display_name": "Sanjivani mountain",
+  "intro": "Lakshmana lies struck down. Only a herb from the Himalaya can save him.",
+  "outro": "Hanuman cannot tell the herbs apart. So he lifts the whole mountain, and flies.",
+  "story_hero": "hanuman",
+  "scenery": "res://assets/environments/dead_forest.tscn",
+  "lighting": "night",
+  "music": "river",
+  "length_metres": 84,
+  "fruit": [
+    32,
+    48,
+    65
+  ],
+  "waves": [
+    {
+      "at_metres": 10,
+      "spawn": {
+        "wild_beast": 3
+      }
+    },
+    {
+      "at_metres": 25,
+      "spawn": {
+        "sorcerer": 1,
+        "invisible_fighter": 2
+      }
+    },
+    {
+      "at_metres": 40,
+      "spawn": {
+        "sorcerer": 2,
+        "wild_beast": 3
+      },
+      "at_once": 3
+    },
+    {
+      "at_metres": 56,
+      "spawn": {
+        "invisible_fighter": 4,
+        "sorcerer": 2
+      },
+      "at_once": 4
+    }
+  ],
+  "bosses": [
+    {
+      "at_metres": 74,
+      "character": "kalanemi",
+      "spawn": {
+        "invisible_fighter": 1
+      }
+    }
+  ]
+}

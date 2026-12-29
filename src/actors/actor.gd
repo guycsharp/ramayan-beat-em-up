@@ -71,8 +71,7 @@ func setup(character: CharacterDefinition, battle: Battle, controller: Controlle
 			self, &"knocked_down", balance.knocked_down_seconds, ActorState.GET_UP, false),
 		ActorState.GET_UP: ReactionState.new(
 			self, &"get_up", balance.get_up_seconds, ActorState.IDLE, false),
-		ActorState.DEAD: DeadState.new(
-			self, &"yield" if character.yields else &"dead", balance.dead_seconds),
+		ActorState.DEAD: _defeated_state(character.on_defeat, balance.dead_seconds),
 		ActorState.THROW: ThrowState.new(self),
 		ActorState.HELD: HeldState.new(self),
 		ActorState.THROWN: ThrownState.new(self, battle),
@@ -207,6 +206,15 @@ func _grow_furious() -> void:
 	_is_enraged = true
 	combo.change_attacks(_battle.catalog.attacks_named(fury.combo))
 	enraged.emit()
+
+
+func _defeated_state(on_defeat: StringName, seconds: float) -> ActorState:
+	match on_defeat:
+		CharacterDefinition.FLEE:
+			return FleeState.new(self)
+		CharacterDefinition.YIELD:
+			return DeadState.new(self, &"yield", seconds)
+	return DeadState.new(self, &"dead", seconds)
 
 
 func _reaction_to(attack: AttackDefinition) -> StringName:

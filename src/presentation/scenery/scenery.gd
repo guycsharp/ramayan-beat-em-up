@@ -11,6 +11,9 @@ const GROUND_DEPTH := 60.0
 ## How far the scenery goes on past both ends of the level.
 const MARGIN := 12.0
 
+## In the air nobody casts a shadow.
+var has_ground := true
+
 ## Paintings of fires, which light up what is around them.
 var _fires: Array[String] = []
 ## Paintings with a lamp somewhere in them, such as a hut with a lit window.
@@ -29,6 +32,11 @@ func build(length: float, lighting: LightingDefinition) -> void:
 	_add_details(length)
 
 
+## Called again and again with how far along the level the hero is.
+func hero_is_at(_x: float) -> void:
+	pass
+
+
 ## Subclasses add everything that belongs to the place.
 func _add_details(_length: float) -> void:
 	pass
@@ -36,20 +44,23 @@ func _add_details(_length: float) -> void:
 
 ## Fills a band of the level with paintings, taking the names in turn. depth holds the far and
 ## near edge of the band; heights and spacing hold the smallest and largest value to pick from.
+## Returns the paintings from left to right.
 func _add_row(
 	names: Array[String], from: float, to: float, depth: Vector2, heights: Vector2,
 	spacing: Vector2, bottom := 0.0
-) -> void:
+) -> Array[PaintedSprite]:
+	var row: Array[PaintedSprite] = []
 	var x := from
 	var index := 0
 	while x < to:
-		_add_sprite(
+		row.append(_add_sprite(
 			names[index % names.size()],
 			Vector3(x, bottom, _random.randf_range(depth.x, depth.y)),
 			_random.randf_range(heights.x, heights.y),
-			_random.randf() < 0.4)
+			_random.randf() < 0.4))
 		x += _random.randf_range(spacing.x, spacing.y)
 		index += 1
+	return row
 
 
 ## One painting repeated along the level without gaps, such as a river or a wall. It must join up
@@ -81,14 +92,17 @@ func _add_path_grass(names: Array[String], length: float) -> void:
 	_add_row(names, from, to, Vector2(3.0, 3.1), Vector2(0.6, 0.68), Vector2(1.8, 2.3), -0.3)
 
 
-func _add_sprite(painting: String, at: Vector3, height: float, mirrored := false) -> void:
+func _add_sprite(
+	painting: String, at: Vector3, height: float, mirrored := false, glows := true
+) -> PaintedSprite:
 	var sprite := PaintedSprite.new(_painting(painting), at, height, mirrored)
 	sprite.light(_lighting.tint, _lighting.haze, clampf(-at.z * _lighting.haze_per_metre, 0.0, 1.0))
 	if painting in _fires or painting in _lamplit:
 		sprite.keep_lamps_bright()
-	if painting in _fires:
+	if glows and painting in _fires:
 		add_child(FireGlow.new(at, height))
 	add_child(sprite)
+	return sprite
 
 
 ## name is the folder and file, such as "forest/fern".

@@ -21,4 +21,5 @@ static func listen_to(actor: Actor, player: SoundPlayer) -> void:
 			player.play(SoundDefinition.JUMP))
 	actor.enraged.connect(player.play.bind(SoundDefinition.FURY))
 	actor.died.connect(player.play.bind(
-		SoundDefinition.YIELD if actor.definition.yields else SoundDefinition.DEFEAT))
+		SoundDefinition.DEFEAT if actor.definition.on_defeat == CharacterDefinition.DIE
+		else SoundDefinition.YIELD))

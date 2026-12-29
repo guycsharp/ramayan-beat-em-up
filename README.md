@@ -20,7 +20,7 @@ Move with W A S D or the arrow keys, jump with Space, attack with J, and use mag
 | Health, speed and jump height | `config/characters/` |
 | Attacks that charge forward, shake the ground or fire several shots | `lunge_metres`, `"delivery": "shockwave"` and `projectile_count` in `config/attacks/` |
 | What a boss does when badly hurt | `fury` in `config/characters/` |
-| Who gives up instead of dying, and who hides until you are near | `on_defeat` and `unseen_beyond_metres` in `config/characters/` |
+| Who gives up or flees instead of dying, and who hides until you are near | `on_defeat` and `unseen_beyond_metres` in `config/characters/` |
 | How far a long body can be hit in front and behind | `body_metres` in `config/characters/` |
 | Gravity, combo timing, knockdown time, what fruit gives, what each difficulty does | `config/balance.json` |
 | Playable heroes, the first difficulty and the ending | `config/game.json` |
@@ -30,7 +30,9 @@ Move with W A S D or the arrow keys, jump with Space, attack with J, and use mag
 | The sounds themselves | Put your own file in `assets/audio/`, or change `tools/sounds/make_sounds.py` |
 | How many enemies fight at the same time, and a title for a wave | `at_once` and `title` of a wave in `config/levels/` |
 | How a thrown torch, mace or arrow looks | Its scene in `assets/projectiles/` |
-| Which levels are played, in order | `config/campaign.json` |
+| Which levels are played, in order | `config/campaign.json`; a level that is not in it is kept but not played |
+| The line shown after a victory, and an effect the hero carries, such as a burning tail | `outro` and `hero_wears` in `config/levels/` |
+| What a character rides on | `mount` in `config/models/` |
 | Colour and haze of the scenery | `config/lighting.json` |
 | The paintings of a place | Its folder in `assets/environments/`, made by the two scripts in `tools/scenery_paintings/` |
 | Where the paintings stand | The place's file in `src/presentation/scenery/`, such as `war_camp_scenery.gd` |
@@ -43,7 +45,7 @@ With the game window in front, F5 reloads the config files without a restart. A 
 
 ## Built so far
 
-- **All 20 levels,** from Dandaka Forest to Ravana's throne room, each with its own boss fight. The way forward closes during a fight and opens when it is won. Fruit on the path gives back health.
+- **All 24 levels,** in the order of the story, from the war of the gods and demons to Ravana's throne room, each with its own boss fight. The way forward closes during a fight and opens when it is won. Fruit on the path gives back health.
 - **Six heroes:** Rama and Lakshmana (swords, magic arrows), Hanuman (mace, giant form), Sita (thrown daggers, vines), Jambavan (paws, grabs and throws, falling rocks) and Jatayu (claws and kicks, feather storm).
 - **Two ways to play:** in story mode each level has its own hero, and the game remembers how far you are. In free play you choose the level and the hero.
 - **Menus:** difficulty and sound are in the start menu. Escape pauses a level.

@@ -1,0 +1,26 @@
+{
+  "display_name": "Sumali",
+  "team": "enemies",
+  "model": "sumali",
+  "stats": {
+    "max_health": 150,
+    "walk_speed": 2.1,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 4,
+    "resistances": {
+      "blade": 0.2
+    }
+  },
+  "combo": [
+    "sumali_mace",
+    "sumali_mace",
+    "sumali_fire"
+  ],
+  "magic": [],
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.7
+  },
+  "on_defeat": "flee"
+}

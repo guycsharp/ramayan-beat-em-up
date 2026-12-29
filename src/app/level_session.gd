@@ -9,11 +9,17 @@ signal pause_wanted
 const NAME_SECONDS := 1.8
 const INTRO_SECONDS := 3.2
 const MAGIC_NAME_SECONDS := 0.9
+const DEFEAT_LINES: Dictionary[StringName, String] = {
+	CharacterDefinition.YIELD: "%s yields",
+	CharacterDefinition.FLEE: "%s flees",
+}
 
 var _catalog: DefinitionCatalog
 var _level: LevelDefinition
 var _hero: StringName
 var _sounds: SoundPlayer
+var _scenery: Scenery
+var _followed: Actor
 var _camera := SideCamera.new()
 var _display := FightDisplay.new()
 var _banner := Banner.new()
@@ -50,6 +56,11 @@ func _ready() -> void:
 	_banner.announce(_level.display_name, _level.intro, INTRO_SECONDS)
 
 
+func _process(_delta: float) -> void:
+	if is_instance_valid(_followed):
+		_scenery.hero_is_at(_followed.position.x)
+
+
 ## The pause menu needs the screen for itself.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PAUSED or what == NOTIFICATION_UNPAUSED:
@@ -62,9 +73,9 @@ func announce(title: String, subtitle: String) -> void:
 
 
 func _add_scenery() -> void:
-	var scenery := (load(_level.scenery) as PackedScene).instantiate() as Scenery
-	scenery.build(_level.length_metres, _catalog.lighting[_level.lighting])
-	add_child(scenery)
+	_scenery = (load(_level.scenery) as PackedScene).instantiate() as Scenery
+	_scenery.build(_level.length_metres, _catalog.lighting[_level.lighting])
+	add_child(_scenery)
 
 
 func _add_run(factory: ActorFactory) -> void:
@@ -82,11 +93,15 @@ func _add_run(factory: ActorFactory) -> void:
 	run.won.connect(won.emit)
 	run.lost.connect(lost.emit)
 	run.hero_spawned.connect(_camera.follow)
+	run.hero_spawned.connect(func(hero: Actor) -> void: _followed = hero)
 	run.start(_hero)
 
 
 func _show_actor(actor: Actor) -> void:
-	ModelView.new(_catalog.models[actor.definition.model]).attach_to(actor)
+	var view := ModelView.new(_catalog.models[actor.definition.model])
+	view.attach_to(actor, _scenery.has_ground)
+	if _level.hero_wears != "" and actor.definition.team == CharacterDefinition.HEROES:
+		view.wear((load(_level.hero_wears) as PackedScene).instantiate() as WornEffect)
 	_display.watch(actor)
 	FightSounds.listen_to(actor, _sounds)
 	actor.damaged.connect(func(amount: int) -> void:
@@ -99,9 +114,11 @@ func _show_actor(actor: Actor) -> void:
 	actor.shook_ground.connect(func(reach_metres: float) -> void:
 		GroundBurst.show_around(actor, reach_metres)
 		_camera.shake())
-	if actor.definition.yields:
+	if DEFEAT_LINES.has(actor.definition.on_defeat):
 		actor.died.connect(func() -> void:
-			_banner.announce_in_fight("%s yields" % actor.definition.display_name, "", NAME_SECONDS))
+			_banner.announce_in_fight(
+				DEFEAT_LINES[actor.definition.on_defeat] % actor.definition.display_name, "",
+				NAME_SECONDS))
 
 
 func _show_fruit(fruit: Fruit) -> void:

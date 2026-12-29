@@ -1,0 +1,54 @@
+{
+  "display_name": "Battlefield of Lanka",
+  "intro": "Ravana sends out his son Atikaya, as big as a hill and armed by Brahma himself.",
+  "story_hero": "lakshmana",
+  "scenery": "res://assets/environments/war_road.tscn",
+  "lighting": "sunset",
+  "music": "war",
+  "length_metres": 84,
+  "fruit": [
+    32,
+    48,
+    65
+  ],
+  "waves": [
+    {
+      "at_metres": 10,
+      "spawn": {
+        "elite_archer": 1,
+        "lanka_soldier": 2
+      }
+    },
+    {
+      "at_metres": 25,
+      "spawn": {
+        "fire_thrower": 2,
+        "lanka_soldier": 2
+      },
+      "at_once": 3
+    },
+    {
+      "at_metres": 40,
+      "spawn": {
+        "elite_archer": 2,
+        "lanka_soldier": 3
+      },
+      "at_once": 3
+    },
+    {
+      "at_metres": 56,
+      "spawn": {
+        "fire_thrower": 2,
+        "elite_archer": 1,
+        "armoured_soldier": 3
+      },
+      "at_once": 4
+    }
+  ],
+  "bosses": [
+    {
+      "at_metres": 74,
+      "character": "atikaya"
+    }
+  ]
+}

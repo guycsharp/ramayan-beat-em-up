@@ -26,6 +26,11 @@ func keep_lamps_bright() -> void:
 	(material_override as ShaderMaterial).set_shader_parameter(&"is_lamplit", true)
 
 
+## share goes from 0, where nothing can be seen, to 1.
+func show_share(share: float) -> void:
+	(material_override as ShaderMaterial).set_shader_parameter(&"visible_share", share)
+
+
 func light(tint: Color, haze: Color, haze_amount: float) -> void:
 	var look := material_override as ShaderMaterial
 	look.set_shader_parameter(&"tint", tint)

@@ -1,0 +1,51 @@
+{
+  "display_name": "Ayomukhi’s forest",
+  "intro": "The brothers search a dark wood for Sita. Someone there wants Lakshmana.",
+  "outro": "Ayomukhi runs howling into the dark.",
+  "story_hero": "lakshmana",
+  "scenery": "res://assets/environments/forest.tscn",
+  "lighting": "dusk",
+  "music": "forest",
+  "length_metres": 78,
+  "fruit": [
+    31,
+    60
+  ],
+  "waves": [
+    {
+      "at_metres": 10,
+      "spawn": {
+        "wild_beast": 2
+      }
+    },
+    {
+      "at_metres": 24,
+      "spawn": {
+        "rakshasa_grunt": 2,
+        "wild_beast": 1
+      }
+    },
+    {
+      "at_metres": 38,
+      "spawn": {
+        "rakshasa_grunt": 2,
+        "giant_bat": 3
+      },
+      "at_once": 3
+    },
+    {
+      "at_metres": 52,
+      "spawn": {
+        "wild_beast": 3,
+        "rakshasa_archer": 1
+      },
+      "at_once": 3
+    }
+  ],
+  "bosses": [
+    {
+      "at_metres": 68,
+      "character": "ayomukhi"
+    }
+  ]
+}

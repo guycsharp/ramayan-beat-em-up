@@ -39,6 +39,11 @@ func way_in() -> int:
 	return -1 if _body.position.x > bounds.end.x else 0
 
 
+## From now on the actor may go anywhere.
+func leave_bounds() -> void:
+	bounds = bounds.grow(1000.0)
+
+
 func start_jump() -> void:
 	_vertical_speed = sqrt(2.0 * _balance.gravity * _character.jump_height)
 

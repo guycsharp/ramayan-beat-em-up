@@ -6,6 +6,10 @@ var id: StringName
 var display_name: String
 ## One line of the story, shown when the level begins.
 var intro: String
+## One line shown when the level is won. Empty for a plain "complete".
+var outro := ""
+## A scene in assets/effects that the hero carries through the level, such as fire on a tail.
+var hero_wears := ""
 var scenery: String
 var lighting: StringName
 var music: StringName

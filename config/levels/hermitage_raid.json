@@ -1,19 +1,50 @@
 {
   "display_name": "Hermitage raid",
-  "intro": "Demons come by night to put out the holy fires.",
+  "intro": "Long before the exile, young Rama guards a holy fire from the demons of the night.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/hermitage.tscn",
   "lighting": "night",
   "music": "war",
   "length_metres": 74,
-  "fruit": [59],
+  "fruit": [
+    59
+  ],
   "waves": [
-    { "at_metres": 10, "spawn": { "rakshasa_grunt": 2, "rakshasa_torch_thrower": 1 } },
-    { "at_metres": 24, "spawn": { "rakshasa_torch_thrower": 2, "rakshasa_grunt": 1 } },
-    { "at_metres": 38, "spawn": { "rakshasa_torch_thrower": 1, "rakshasa_grunt": 3 }, "at_once": 3 },
-    { "at_metres": 51, "spawn": { "rakshasa_torch_thrower": 2, "rakshasa_grunt": 3 }, "at_once": 3 }
+    {
+      "at_metres": 10,
+      "spawn": {
+        "rakshasa_grunt": 2,
+        "rakshasa_torch_thrower": 1
+      }
+    },
+    {
+      "at_metres": 24,
+      "spawn": {
+        "rakshasa_torch_thrower": 2,
+        "rakshasa_grunt": 1
+      }
+    },
+    {
+      "at_metres": 38,
+      "spawn": {
+        "rakshasa_torch_thrower": 1,
+        "rakshasa_grunt": 3
+      },
+      "at_once": 3
+    },
+    {
+      "at_metres": 51,
+      "spawn": {
+        "rakshasa_torch_thrower": 2,
+        "rakshasa_grunt": 3
+      },
+      "at_once": 3
+    }
   ],
   "bosses": [
-    { "at_metres": 66, "character": "subahu" }
+    {
+      "at_metres": 66,
+      "character": "subahu"
+    }
   ]
 }

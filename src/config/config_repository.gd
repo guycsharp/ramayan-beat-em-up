@@ -217,6 +217,8 @@ func _load_model(file: String, result: ConfigResult) -> void:
 	model.scale = reader.number("scale", 0.01)
 	if reader.has("hue_shift_degrees"):
 		model.hue_shift_degrees = reader.number("hue_shift_degrees", -180.0, 180.0)
+	if reader.has("mount"):
+		model.mount = _read_mount(reader.section("mount"))
 	var animations := reader.section("animations")
 	for key: String in animations.keys():
 		model.animations[StringName(key)] = StringName(animations.text(key))
@@ -229,6 +231,15 @@ func _load_model(file: String, result: ConfigResult) -> void:
 	figure.report_unknown_fields()
 	reader.report_unknown_fields()
 	result.catalog.models[model.id] = model
+
+
+func _read_mount(fields: FieldReader) -> MountDefinition:
+	var mount := MountDefinition.new()
+	mount.file = fields.text("file")
+	mount.scale = fields.number("scale", 0.01)
+	mount.deck_metres = fields.number("deck_metres")
+	fields.report_unknown_fields()
+	return mount
 
 
 func _load_character(file: String, result: ConfigResult) -> void:
@@ -262,7 +273,8 @@ func _load_character(file: String, result: ConfigResult) -> void:
 	if reader.has("unseen_beyond_metres"):
 		character.unseen_beyond_metres = reader.number("unseen_beyond_metres")
 	if reader.has("on_defeat"):
-		character.yields = reader.choice("on_defeat", [&"die", &"yield"]) == &"yield"
+		character.on_defeat = reader.choice("on_defeat",
+			[CharacterDefinition.DIE, CharacterDefinition.YIELD, CharacterDefinition.FLEE])
 	var controller := reader.section("controller")
 	character.controller_type = controller.choice("type", _controller_settings.keys())
 	for setting: StringName in _controller_settings.get(character.controller_type, []):
@@ -308,6 +320,10 @@ func _load_level(file: String, result: ConfigResult) -> void:
 	level.id = _id_from(file)
 	level.display_name = reader.text("display_name")
 	level.intro = reader.text("intro")
+	if reader.has("outro"):
+		level.outro = reader.text("outro")
+	if reader.has("hero_wears"):
+		level.hero_wears = reader.text("hero_wears")
 	level.scenery = reader.text("scenery")
 	level.lighting = StringName(reader.text("lighting"))
 	level.music = StringName(reader.text("music"))

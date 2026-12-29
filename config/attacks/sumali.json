@@ -1,0 +1,31 @@
+{
+  "sumali_mace": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 10,
+    "damage_type": "blunt",
+    "duration_seconds": 1.0,
+    "hit_from_seconds": 0.5,
+    "hit_to_seconds": 0.65,
+    "reach_metres": 2.2,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.8,
+    "reaction": "stagger"
+  },
+  "sumali_fire": {
+    "animation": "attack_2",
+    "delivery": "projectile",
+    "damage": 9,
+    "damage_type": "fire",
+    "duration_seconds": 1.1,
+    "hit_from_seconds": 0.64,
+    "hit_to_seconds": 0.75,
+    "reach_metres": 7,
+    "depth_metres": 0.4,
+    "knockback_metres": 1.0,
+    "reaction": "knock_down",
+    "projectile_speed": 7.5,
+    "projectile_scene": "res://assets/projectiles/fire.tscn",
+    "projectile_count": 1
+  }
+}

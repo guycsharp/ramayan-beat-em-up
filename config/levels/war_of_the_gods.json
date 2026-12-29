@@ -1,0 +1,49 @@
+{
+  "display_name": "War of the gods and demons",
+  "intro": "Ages before Rama, Jambavan fights beside Indra, the king of the gods.",
+  "outro": "Sumali flees to the underworld. The grateful gods grant Jambavan their blessings.",
+  "story_hero": "jambavan",
+  "scenery": "res://assets/environments/war_road.tscn",
+  "lighting": "golden",
+  "music": "war",
+  "length_metres": 74,
+  "fruit": [
+    59
+  ],
+  "waves": [
+    {
+      "at_metres": 10,
+      "spawn": {
+        "asura_warrior": 2
+      }
+    },
+    {
+      "at_metres": 24,
+      "spawn": {
+        "asura_warrior": 2,
+        "asura_archer": 1
+      }
+    },
+    {
+      "at_metres": 38,
+      "spawn": {
+        "buffalo": 1,
+        "asura_warrior": 2
+      }
+    },
+    {
+      "at_metres": 51,
+      "spawn": {
+        "asura_warrior": 3,
+        "asura_archer": 1
+      },
+      "at_once": 3
+    }
+  ],
+  "bosses": [
+    {
+      "at_metres": 66,
+      "character": "sumali"
+    }
+  ]
+}

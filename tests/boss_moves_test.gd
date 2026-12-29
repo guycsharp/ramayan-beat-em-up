@@ -85,6 +85,36 @@ func test_several_projectiles_fly_side_by_side() -> void:
 	_free_actors()
 
 
+func test_a_beaten_boss_who_flees_runs_out_of_the_fight() -> void:
+	var sumali := _spawn(&"sumali", 2.0)
+	var gone := [false]
+	sumali.finished_dying.connect(func() -> void: gone[0] = true)
+	sumali.receive_hit(_catalog.attacks[&"rama_slash_1"], sumali.health.current, 0.0)
+	check(not sumali.can_be_hit(), "can still be hit")
+	for tick in 240:
+		sumali.advance(Intent.new(), TICK)
+	check(gone[0], "never left")
+	check(sumali.position.x > _battle.bounds.end.x, "ran the wrong way or not far enough")
+	sumali.free()
+	_free_actors()
+
+
+func test_a_hero_can_be_seized_and_thrown() -> void:
+	var ayomukhi := _spawn(&"ayomukhi", 1.4)
+	ayomukhi.face(-1.0)
+	ayomukhi.combat.start_attack(_catalog.attacks[&"ayomukhi_seize"])
+	ayomukhi.combat.strike()
+	check_equal(_hero.state_name, ActorState.HELD)
+	for tick in 240:
+		ayomukhi.advance(Intent.new(), TICK)
+		_hero.advance(Intent.new(), TICK)
+	check(_hero.health.is_hurt(), "landed unhurt")
+	check_equal(_hero.position.y, 0.0)
+	check_equal(_hero.state_name, ActorState.IDLE)
+	ayomukhi.free()
+	_free_actors()
+
+
 func test_a_hidden_fighter_shows_when_near() -> void:
 	var hidden := _spawn(&"invisible_fighter", 5.0)
 	check(hidden.is_unseen(), "can be seen from afar")

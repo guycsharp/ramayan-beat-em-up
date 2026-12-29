@@ -8,6 +8,7 @@ uniform vec3 haze : source_color = vec3(0.7, 0.9, 1.0);
 uniform float haze_amount : hint_range(0.0, 1.0) = 0.0;
 // Flames and lamps in the painting stay bright at any time of day.
 uniform bool is_lamplit = false;
+uniform float visible_share = 1.0;
 
 // Everything but the characters darkens while magic is used.
 global uniform vec4 scenery_light : source_color;
@@ -17,5 +18,5 @@ void fragment() {
 	// Only fire is this much more red than blue.
 	float fire = is_lamplit ? smoothstep(0.5, 0.75, color.r - color.b) : 0.0;
 	ALBEDO = mix(color.rgb * mix(tint, vec3(1.0), fire), haze, haze_amount * (1.0 - fire)) * scenery_light.rgb;
-	ALPHA = color.a;
+	ALPHA = color.a * visible_share;
 }

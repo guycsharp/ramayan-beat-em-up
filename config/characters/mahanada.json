@@ -1,0 +1,35 @@
+{
+  "display_name": "Mahanada",
+  "team": "enemies",
+  "model": "mahanada",
+  "stats": {
+    "max_health": 180,
+    "walk_speed": 2.3,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 5,
+    "resistances": {
+      "blade": 0.25
+    }
+  },
+  "combo": [
+    "mahanada_club",
+    "mahanada_club",
+    "mahanada_smash",
+    "mahanada_quake"
+  ],
+  "magic": [],
+  "fury": {
+    "below_health_share": 0.4,
+    "speed_factor": 1.25,
+    "combo": [
+      "mahanada_smash",
+      "mahanada_quake",
+      "mahanada_club"
+    ]
+  },
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.7
+  }
+}

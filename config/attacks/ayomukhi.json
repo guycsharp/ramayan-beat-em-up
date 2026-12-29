@@ -1,0 +1,45 @@
+{
+  "ayomukhi_claws": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 11,
+    "damage_type": "blade",
+    "duration_seconds": 0.9,
+    "hit_from_seconds": 0.45,
+    "hit_to_seconds": 0.59,
+    "reach_metres": 2.2,
+    "depth_metres": 0.8,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  },
+  "ayomukhi_smash": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 14,
+    "damage_type": "blunt",
+    "duration_seconds": 1.3,
+    "hit_from_seconds": 0.75,
+    "hit_to_seconds": 0.9,
+    "reach_metres": 2.4,
+    "depth_metres": 0.6,
+    "knockback_metres": 1.4,
+    "reaction": "knock_down"
+  },
+  "ayomukhi_seize": {
+    "animation": "attack_1",
+    "delivery": "grab",
+    "damage": 13,
+    "damage_type": "blunt",
+    "duration_seconds": 0.8,
+    "hit_from_seconds": 0.4,
+    "hit_to_seconds": 0.52,
+    "reach_metres": 2.0,
+    "depth_metres": 0.6,
+    "knockback_metres": 3.2,
+    "reaction": "knock_down",
+    "throw_animation": "attack_2",
+    "throw_seconds": 1.0,
+    "lifted_at_seconds": 0.35,
+    "release_at_seconds": 0.58
+  }
+}
