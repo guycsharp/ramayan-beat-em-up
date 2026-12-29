@@ -2,7 +2,7 @@
   "display_name": "Battlefield of Lanka",
   "intro": "Ravana sends out his son Atikaya, as big as a hill and armed by Brahma himself.",
   "story_hero": "lakshmana",
-  "scenery": "res://assets/environments/war_road.tscn",
+  "scenery": "res://assets/environments/battlefield.tscn",
   "lighting": "sunset",
   "music": "war",
   "length_metres": 84,

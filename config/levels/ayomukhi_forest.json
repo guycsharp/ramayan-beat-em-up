@@ -3,8 +3,8 @@
   "intro": "The brothers search a dark wood for Sita. Someone there wants Lakshmana.",
   "outro": "Ayomukhi runs howling into the dark.",
   "story_hero": "lakshmana",
-  "scenery": "res://assets/environments/forest.tscn",
-  "lighting": "dusk",
+  "scenery": "res://assets/environments/witch_forest.tscn",
+  "lighting": "deep_forest",
   "music": "forest",
   "length_metres": 78,
   "fruit": [

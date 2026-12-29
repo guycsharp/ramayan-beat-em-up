@@ -17,7 +17,7 @@ class Place:
     """The pictures of one place, which go into a folder of their own."""
 
     def __init__(self, cutouts=None, strips=None, faded=(), white=(), skylines=None, walls=None,
-                 glows=None, hanging=None, pale=()):
+                 glows=None, hanging=None, pale=(), tiled=None, clouds=None, cloud_banks=None):
         # Raw picture and the name for each separate thing in it, from left to right.
         self.cutouts = cutouts or {}
         # Paintings laid side by side, blended where they meet. "-" in front mirrors one.
@@ -38,6 +38,11 @@ class Place:
         self.glows = glows or {}
         # Like strips, for things that hang from above, with all the white see-through.
         self.hanging = hanging or {}
+        # Floors of bricks. A mirrored copy follows each, so that the bricks join up.
+        self.tiled = tiled or {}
+        # Like cutouts and strips, for clouds painted on black.
+        self.clouds = clouds or {}
+        self.cloud_banks = cloud_banks or {}
 
 
 # Parts of raw pictures that are used as if they were pictures of their own: left, top, right and
@@ -52,6 +57,10 @@ PARTS = {
     "palace_bays": ("palace_wall_8", (0.0345, 0.0, 0.9635, 1.0)),
     "palace_floor": ("path_palace_3", (0.0, 0.25, 1.0, 0.7)),
     "patala_floor": ("path_patala_3", (0.0, 0.25, 1.0, 0.68)),
+    "battle_ground_1": ("path_battle_4", (0.0, 0.16, 1.0, 0.86)),
+    "battle_ground_2": ("path_battle_5", (0.0, 0.16, 1.0, 0.86)),
+    "snow_ground": ("path_snow_4", (0.0, 0.14, 1.0, 0.84)),
+    "far_peaks_low": ("far_peaks_5", (0.0, 0.0, 1.0, 0.79)),
     "sand_1": ("path_sand_3", (0.0, 0.25, 1.0, 0.75)),
     "sand_2": ("path_sand_4", (0.0, 0.25, 1.0, 0.75)),
 }
@@ -239,6 +248,67 @@ PLACES = {
             "path": (["path_palace_3", "-path_palace_3"], 1024, 0.8),
             "floor": (["palace_floor", "-palace_floor"], 1024, 0.8),
         }),
+    "heaven": Place(
+        cutouts={
+            "heaven_palace_1": ["palace_1"], "heaven_palace_2": ["palace_2"],
+            "heaven_tower_1": ["fire_pillar"],
+            "heaven_tree_1": ["tree_1"], "heaven_tree_2": ["tree_2"],
+            "heaven_rail_1": ["rail"],
+            "heaven_things_3": ["lamp", "broken_pillar", "lotus_pot", "banner"],
+        },
+        white=("broken_pillar", "fire_pillar"),
+        pale=("heaven_palace_1", "heaven_palace_2", "heaven_rail_1"),
+        strips={
+            "sky": (["sky_heaven_1", "sky_heaven_2", "-sky_heaven_1", "-sky_heaven_2"], 1024, 0.0),
+        },
+        tiled={"path": "path_heaven_8"}),
+    "sky": Place(
+        clouds={"clouds_near_2": ["cloud_1", "cloud_2", "cloud_3"]},
+        cloud_banks={"clouds": (["cloud_bank_1", "cloud_bank_2", "-cloud_bank_1",
+                                 "-cloud_bank_2"], 1024)},
+        strips={
+            "sky": (["sky_high_1", "sky_high_2", "-sky_high_1", "-sky_high_2"], 1024, 0.0),
+            "land": (["land_below_1", "land_below_2", "-land_below_1", "-land_below_2"],
+                     1024, 0.6),
+        }),
+    "battlefield": Place(
+        cutouts={
+            "battle_rocks_1": ["rock_1", "stump_1", "stones_1"],
+            "battle_rocks_2": ["rock_2", "stump_2", "stones_2"],
+            "battle_things_1": ["chariot_1", "shield_1", "banner_1", "arrows_1"],
+            "battle_things_2": ["chariot_2", "shield_2", "banner_2", "arrows_2"],
+        },
+        strips={
+            "sky": (["sky_battle_1", "sky_battle_2", "-sky_battle_1", "-sky_battle_2"], 1024, 0.0),
+            "path": (["battle_ground_1", "battle_ground_2", "-battle_ground_1",
+                      "-battle_ground_2"], 1024, 0.8),
+        }),
+    "himalaya": Place(
+        cutouts={
+            "far_peaks_3": ["peaks_1"], "far_peaks_low": ["peaks_2"],
+            "herb_mountain_4": ["herb_mountain"],
+            "snow_trees_3": ["tree_1", None], "snow_trees_4": ["tree_2", None],
+            "snow_hut_3": ["hut_1"], "snow_hut_4": ["hut_2"],
+            "snow_things_3": ["rock", "crystal", "herb", "berries"],
+        },
+        white=("herb_mountain", "tree_1", "tree_2", "hut_1", "hut_2", "rock", "crystal"),
+        faded=("peaks_1", "peaks_2"),
+        strips={
+            "sky": (["sky_himalaya_1", "sky_himalaya_2", "-sky_himalaya_1", "-sky_himalaya_2"],
+                    1024, 0.0),
+            "path": (["snow_ground", "-snow_ground"], 1024, 0.8),
+        }),
+    "golden_cave": Place(cutouts={
+        "jewel_tree_1": ["tree_1"], "jewel_tree_2": ["tree_2"],
+        "jewel_pavilion_1": ["pavilion_1"], "jewel_pavilion_2": ["pavilion_2"],
+        "jewel_things_1": ["lotus_1", "crystals_1", "pond_1", "bush_1"],
+        "jewel_things_2": ["lotus_2", "crystals_2", "pond_2", "bush_2"],
+    }),
+    "witch_forest": Place(
+        cutouts={
+            "strangler_fig_1": ["tree_1"], "strangler_fig_2": ["tree_2"],
+            "witch_cave_2": ["cave"],
+        }),
     "magic": Place(glows={
         "arrow_fire_2": "arrow_fire", "arrow_water_1": "arrow_water",
         "arrow_wind_1": "arrow_wind", "arrow_light_1": "arrow_light",
@@ -252,6 +322,8 @@ PLACES = {
 PALE_LIMITS = (246, 14)
 OVERLAP = 0.16
 FADE = 0.09
+# The lowest part of a bank of clouds thins out over this share of its height.
+CLOUD_FADE = 0.3
 # Below 1 lifts the shadows, like a sunnier day. The sky is bright enough already.
 SUNSHINE = 0.8
 
@@ -407,11 +479,24 @@ def prepare(place, folder):
                 Image.fromarray(part).save(os.path.join(folder, name + ".png"))
     for name, settings in place.strips.items():
         strip(*settings).save(os.path.join(folder, name + ".png"))
+    for name, raw in place.tiled.items():
+        half = np.asarray(load(raw), np.float32)
+        half = sunlit(even_light(half, 0.6)).astype("u1")
+        Image.fromarray(np.hstack([half, half[:, ::-1]])).save(os.path.join(folder, name + ".png"))
     for name, settings in place.skylines.items():
         skyline(*settings).save(os.path.join(folder, name + ".png"))
     for name, settings in place.hanging.items():
         pale = settings[0][0] in place.pale
         skyline(*settings, cut_out=without_little_white if pale else without_white).save(os.path.join(folder, name + ".png"))
+    for raw, names in place.clouds.items():
+        for name, part in zip(names, separate(without_black(load(raw)), len(names))):
+            if name:
+                Image.fromarray(part).save(os.path.join(folder, name + ".png"))
+    for name, settings in place.cloud_banks.items():
+        bank = np.asarray(skyline(*settings, cut_out=without_black), np.float32).copy()
+        from_bottom = np.arange(len(bank))[::-1] / (len(bank) * CLOUD_FADE)
+        bank[..., 3] *= np.clip(from_bottom, 0, 1)[:, None]
+        Image.fromarray(bank.astype("u1")).save(os.path.join(folder, name + ".png"))
     for raw, name in place.glows.items():
         glow = trimmed(without_black(load(raw)))
         Image.fromarray(glow).save(os.path.join(folder, name + ".png"))

@@ -75,5 +75,19 @@
     "character_light": "#fff0dc",
     "haze": "#7a3a20",
     "haze_per_metre": 0.014
+  },
+  "deep_forest": {
+    "tint": "#8fa8a0",
+    "sky_tint": "#7f9a94",
+    "character_light": "#dcece0",
+    "haze": "#2f5a58",
+    "haze_per_metre": 0.03
+  },
+  "snow_night": {
+    "tint": "#93aee6",
+    "sky_tint": "#ffffff",
+    "character_light": "#d0dcff",
+    "haze": "#4a78b8",
+    "haze_per_metre": 0.014
   }
 }
