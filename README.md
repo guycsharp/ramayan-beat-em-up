@@ -32,7 +32,7 @@ Move with W A S D or the arrow keys, jump with Space, attack with J, and use mag
 | How a thrown torch, mace or arrow looks | Its scene in `assets/projectiles/` |
 | Which levels are played, in order | `config/campaign.json`; a level that is not in it is kept but not played |
 | The line shown after a victory, and an effect the hero carries, such as a burning tail | `outro` and `hero_wears` in `config/levels/` |
-| What a character rides on | `mount` in `config/models/` |
+| What a character rides on, and who is carried along | `mount` in `config/models/` |
 | Colour and haze of the scenery | `config/lighting.json` |
 | The paintings of a place | Its folder in `assets/environments/`, made by the two scripts in `tools/scenery_paintings/` |
 | Where the paintings stand | The place's file in `src/presentation/scenery/`, such as `war_camp_scenery.gd` |

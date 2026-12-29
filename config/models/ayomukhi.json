@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/viradha.glb",
-  "scale": 0.95,
-  "hue_shift_degrees": -120,
+  "file": "res://assets/models/ayomukhi.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",
@@ -13,7 +12,7 @@
     "dead": "dead"
   },
   "stand_in": {
-    "height": 2.8,
+    "height": 2.7,
     "skin": "#8a6a52",
     "cloth": "#a3452c",
     "accent": "#e8c547"

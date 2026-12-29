@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/atikaya.glb",
-  "scale": 0.9,
-  "hue_shift_degrees": 150,
+  "file": "res://assets/models/sumali.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",
@@ -13,7 +12,7 @@
     "dead": "dead"
   },
   "stand_in": {
-    "height": 3.1,
+    "height": 2.8,
     "skin": "#a3392c",
     "cloth": "#6b4a1a",
     "accent": "#ffe14d"

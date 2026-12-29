@@ -7,12 +7,16 @@ const SIDE_ANGLE := deg_to_rad(45.0)
 const TURN_SPEED := 16.0
 ## How fast someone unseen comes into sight, in shares per second.
 const APPEAR_SPEED := 4.0
+## How much further from the camera a rider and their mount are drawn, so that a hero who comes
+## close is seen in front of the mount and not inside it.
+const MOUNT_BEHIND_METRES := 3.0
 
 var _body: ModelBody
 var _height: float
 var _target_angle := SIDE_ANGLE
 var _actor: Actor
 var _visible_share := 1.0
+var _is_mounted := false
 
 
 func _init(definition: ModelDefinition) -> void:
@@ -25,6 +29,8 @@ func _init(definition: ModelDefinition) -> void:
 	if definition.mount != null:
 		_body.position.y = definition.mount.deck_metres
 		add_child(Mount.new(definition.mount))
+		_is_mounted = true
+		process_priority = 1  # after the camera has moved
 	_height = definition.stand_in.height
 	rotation.y = _target_angle
 
@@ -52,6 +58,8 @@ func wear(effect: WornEffect) -> void:
 
 func _process(delta: float) -> void:
 	rotation.y = lerpf(rotation.y, _target_angle, 1.0 - exp(-TURN_SPEED * delta))
+	if _is_mounted and _actor != null:
+		_draw_further_back()
 	if _actor != null and _actor.definition.unseen_beyond_metres > 0.0:
 		_visible_share = move_toward(
 			_visible_share, 0.0 if _actor.is_unseen() else 1.0, APPEAR_SPEED * delta)
@@ -60,3 +68,15 @@ func _process(delta: float) -> void:
 
 func _on_faced(direction: int) -> void:
 	_target_angle = SIDE_ANGLE * direction
+
+
+## Larger by as much as it is further away, so that it looks the same size in the same place.
+func _draw_further_back() -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var eye := camera.global_position
+	var line := _actor.global_position - eye
+	var factor := 1.0 + MOUNT_BEHIND_METRES / line.length()
+	global_position = eye + line * factor
+	scale = Vector3.ONE * factor

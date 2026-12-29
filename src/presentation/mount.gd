@@ -14,6 +14,20 @@ func _init(definition: MountDefinition) -> void:
 		PaintedStyle.apply_to(model)
 	else:
 		_build_deck(definition.deck_metres)
+	if ResourceLoader.exists(definition.passenger_file):
+		_add_passenger(definition)
+
+
+## The passenger only stands and looks on.
+func _add_passenger(definition: MountDefinition) -> void:
+	var look := ModelDefinition.new()
+	look.file = definition.passenger_file
+	look.scale = definition.passenger_scale
+	look.animations = {&"idle": &"idle"}
+	var passenger := FileBody.new(look)
+	passenger.position = Vector3(0.0, definition.deck_metres, -definition.passenger_behind_metres)
+	add_child(passenger)
+	passenger.play(&"idle", 0.0)
 
 
 ## A shallow golden boat with a flat deck.

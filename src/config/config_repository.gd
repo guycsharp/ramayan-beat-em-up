@@ -238,6 +238,12 @@ func _read_mount(fields: FieldReader) -> MountDefinition:
 	mount.file = fields.text("file")
 	mount.scale = fields.number("scale", 0.01)
 	mount.deck_metres = fields.number("deck_metres")
+	if fields.has("passenger"):
+		var passenger := fields.section("passenger")
+		mount.passenger_file = passenger.text("file")
+		mount.passenger_scale = passenger.number("scale", 0.01)
+		mount.passenger_behind_metres = passenger.number("behind_metres")
+		passenger.report_unknown_fields()
 	fields.report_unknown_fields()
 	return mount
 

@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/prahasta.glb",
+  "file": "res://assets/models/mahanada.glb",
   "scale": 1.0,
-  "hue_shift_degrees": 100,
   "animations": {
     "idle": "idle",
     "walk": "walk",
