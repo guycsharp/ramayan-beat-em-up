@@ -11,7 +11,7 @@ CFG = os.path.join(OUT, "..", "..", "config", "models")
 HERO = dict(rama=1.85, lakshmana=1.80, hanuman=1.95, sita=1.70, jatayu=1.60, jambavan=2.30)
 BOSS = """viradha subahu dushana trishiras khara maricha kabandha dundubhi mayavi vali akshayakumara suvannamaccha dhumraksha vajradamshtra
 prahasta kumbhakarna atikaya indrajit makaradhwaja ahiravana mahodara ravana""".split()
-OWN = ["jatayu"]  # wings reach above the head
+OWN = ["jatayu", "suvannamaccha", "merfolk", "giant_bat"]  # wings reach above the head, a fish tail is measured stretched out
 bad = 0
 for n in sys.argv[1:]:
     g = Glb(os.path.join(OUT, n + ".glb"))
