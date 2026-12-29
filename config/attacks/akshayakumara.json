@@ -40,7 +40,7 @@
     "lunge_metres": 2.6
   },
   "akshayakumara_arrows": {
-    "animation": "attack_2",
+    "animation": "throw",
     "delivery": "projectile",
     "damage": 9,
     "damage_type": "pierce",

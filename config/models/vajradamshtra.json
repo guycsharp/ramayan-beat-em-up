@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/subahu.glb",
-  "scale": 1.06,
-  "hue_shift_degrees": -60,
+  "file": "res://assets/models/vajradamshtra.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",

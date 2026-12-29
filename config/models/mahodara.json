@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/jambavan.glb",
-  "scale": 1.2,
-  "hue_shift_degrees": -50,
+  "file": "res://assets/models/mahodara.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",

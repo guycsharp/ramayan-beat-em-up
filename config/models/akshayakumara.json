@@ -1,13 +1,13 @@
 {
-  "file": "res://assets/models/lakshmana.glb",
-  "scale": 1.08,
-  "hue_shift_degrees": 150,
+  "file": "res://assets/models/akshayakumara.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",
     "attack_1": "attack_1",
     "attack_2": "attack_2",
     "attack_3": "attack_3",
+    "throw": "throw",
     "hurt": "hurt",
     "knocked_down": "knocked_down",
     "get_up": "get_up",

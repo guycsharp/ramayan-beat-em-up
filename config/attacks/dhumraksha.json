@@ -18,7 +18,7 @@
     "damage": 16,
     "damage_type": "blunt",
     "duration_seconds": 1.2,
-    "hit_from_seconds": 0.6,
+    "hit_from_seconds": 0.64,
     "hit_to_seconds": 0.78,
     "reach_metres": 2.3,
     "depth_metres": 0.6,
@@ -26,7 +26,7 @@
     "reaction": "knock_down"
   },
   "dhumraksha_smoke": {
-    "animation": "attack_2",
+    "animation": "cast",
     "delivery": "projectile",
     "damage": 10,
     "damage_type": "fire",

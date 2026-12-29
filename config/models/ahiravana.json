@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/subahu.glb",
-  "scale": 1.18,
-  "hue_shift_degrees": -120,
+  "file": "res://assets/models/ahiravana.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",

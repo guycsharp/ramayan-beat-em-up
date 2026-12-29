@@ -1,7 +1,7 @@
 {
-  "file": "res://assets/models/rakshasa_grunt.glb",
-  "scale": 1.08,
-  "hue_shift_degrees": 30,
+  "file": "res://assets/models/lanka_soldier.glb",
+  "scale": 1.02,
+  "hue_shift_degrees": 170,
   "animations": {
     "idle": "idle",
     "walk": "walk",
