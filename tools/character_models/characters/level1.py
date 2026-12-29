@@ -1,6 +1,7 @@
 """Dandaka Forest: foot soldier, archer and Viradha. Original designs from the traditional descriptions."""
 import numpy as np
 from kit import clips as k
+from kit.surrender import surrender
 from kit.field import rot
 from kit.weapons import arrow, bowstring
 from ._rakshasa import demon, hold, retime
@@ -17,7 +18,7 @@ def rakshasa_grunt():
                  cloth=lambda P, c: purple(P, c) | (P[:, 1] > .29) & (P[:, 1] < .42),
                  sash=lambda P, c: purple(P, c) & (np.abs(P[:, 0]) < .066) & (P[:, 2] > .06) & (P[:, 1] < .33), hem=.15)
     hold(c, "club", "Right", 1.05, .20, wide=1.0, thick=.075, bevel=.075)
-    return c, k.moves("club", lie=.38, attack_1=lambda s: retime(k.heavy_swing(s), (.42, .50), (.55, .66))), w
+    return c, surrender(c, k.moves("club", lie=.38, attack_1=lambda s: retime(k.heavy_swing(s), (.42, .50), (.55, .66)))), w
 
 
 def rakshasa_archer():
@@ -31,10 +32,11 @@ def rakshasa_archer():
                  sash=front, hem=.12,
                  top=lambda P, c: ((P[:, 1] > .885) | (P[:, 0] > .125) & (P[:, 1] > .82) & (dark(c) < .2)) & (dark(c) < .3))
     L, wide = 1.25, 1.2
-    b, mid = hold(c, "bow", "Left", L, .5, wide=wide, thick=.018, bevel=.02, step=.034, turn=rot(0, 180, 0))
-    bowstring(c, b, L, wide, mid)
+    c.rig.add("Bow", "LeftHand", c.grip["Left"])
+    b, mid = hold(c, "bow", "Left", L, .5, wide=wide, thick=.018, bevel=.02, step=.034, turn=rot(0, 180, 0), bone="Bow")
+    bowstring(c, b, L, wide, mid, bone="Bow")
     arrow(c, feather="#1f8f7a")
-    return c, k.moves("bow", lie=.40, attack_1=lambda s: retime(k.bow_shot(s, 1.1), (.69, .60))), w
+    return c, surrender(c, k.moves("bow", lie=.40, attack_1=lambda s: retime(k.bow_shot(s, 1.1), (.69, .60)))), w
 
 
 def viradha():

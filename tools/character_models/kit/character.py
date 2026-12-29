@@ -3,6 +3,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 from . import gltf
 from .clear import clear
+from .surrender import lay
 from .worn import carry
 from .pose import solve, swing, bake
 
@@ -31,8 +32,12 @@ def animate(c, clips, props=DEFAULT_PROPS):
             c.after(c, G, T, q)
         for bone, pts, axis in getattr(c, "long", []):
             clear(r, G, T, bone, pts, axis)
+        if "lay" in q and q["lay"].max() > .5:
+            lay(c, G, T, np.clip(q["lay"][:, 0], 0, 1))
         swing(r, G, T, loop, c.u)
         S = {r.index[b]: np.clip(q[p][:, 0], .01, 1) for p, bs in c.props.items() if p in q for b in ([bs] if isinstance(bs, str) else bs)}
+        if "held" in q and q["held"].min() < .5:
+            S.update({r.index[d[0]]: np.clip(q["held"][:, 0], .01, 1) for d in c.drops})
         if hasattr(c, "worn"):
             t = (q["take"][:, 0] > .02).astype(float)
             S[r.index["BowCord"]], S[r.index["WornCord"]] = np.clip(t, .01, 1), np.clip(1 - t, .01, 1)

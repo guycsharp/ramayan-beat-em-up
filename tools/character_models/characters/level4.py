@@ -2,6 +2,7 @@
 import os
 import numpy as np
 from kit import clips as k
+from kit.surrender import surrender
 from kit.sculpt import raw, smooth_normals
 from ._rakshasa import demon, hold, retime
 
@@ -18,7 +19,7 @@ def rakshasa_spearman():
                  cloth=lambda P, c: (P[:, 1] > .30) & (P[:, 1] < .47),
                  sash=lambda P, c: (np.abs(P[:, 0]) < .052) & (P[:, 2] > .115) & (P[:, 1] < .38) & (P[:, 1] > .15), hem=.16)
     hold(c, "spear", "Right", 2.35, .40, wide=1.25, thick=.018, bevel=.016, step=.03, long=True)
-    return c, k.moves("spear", lie=.42, attack_1=lambda s: retime(k.thrust(s, .9375), (.44, .54), (.59, .63))), w
+    return c, surrender(c, k.moves("spear", lie=.42, attack_1=lambda s: retime(k.thrust(s, .9375), (.44, .54), (.59, .63)))), w
 
 
 class _Drum:
@@ -62,7 +63,7 @@ def rakshasa_drummer():
             c.used -= 1
     c.attach(_Drum(c.src), np.eye(3), np.array([0, .415, .225]) * 1.9, [.64] * 3, "Spine")
     st = dict(k.STANCE["drum"], rh=(.78, -.38, .50), lh=(.78, -.38, .50), rw=(-.30, .70, .60), lw=(-.30, .70, .60), re=(.8, -.6, -.3), le=(.8, -.6, -.3))
-    return c, k.moves(st, lie=.42, attack_1=_beat), w
+    return c, surrender(c, k.moves(st, lie=.42, attack_1=_beat)), w
 
 
 def dushana():

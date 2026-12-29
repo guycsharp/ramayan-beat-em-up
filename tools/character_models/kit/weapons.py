@@ -176,19 +176,19 @@ def boulder_fist(c, color="#8b8f98", side="Right"):
     c.add(place(ring((0, 0, 0), .07 * c.s["hand"], .085 * c.s["hand"], .022, n=12), rot(0, 0, 90), o, c.u), color, side + "Hand")
 
 
-def bowstring(c, b, L, wide, mid, color="#fff3d0"):
+def bowstring(c, b, L, wide, mid, color="#fff3d0", bone="LeftHand"):
     """String for a bow part b held in the left hand; the middle follows the drawing hand."""
     tips = [b.P[np.abs(b.P[:, 1] - y) < .02][:, 0].mean() for y in (.09, .91)]
     x = (np.mean(tips) - mid) * L * wide
     ends = [np.array([-x, -.41 * L, 0]), np.array([-x, .41 * L, 0])]
     hold = np.array([-x, 0, 0])
     r = c.rig
-    r.add("BowString", "LeftHand", c.grip["Left"] + c.held("Left") @ hold)
+    r.add("BowString", bone, c.grip["Left"] + c.held("Left") @ hold)
     c.props["string"] = "BowString"
 
     def follow(P, t):
-        W = r.one("LeftHand", len(P))
+        W = r.one(bone, len(P))
         k = 1 - np.abs(np.clip(t, 0, 1) - .5) * 2
-        W[:, r.index["LeftHand"]], W[:, r.index["BowString"]] = 1 - k, k
+        W[:, r.index[bone]], W[:, r.index["BowString"]] = 1 - k, k
         return W
     c.add(place(tube(np.stack([ends[0], hold, ends[1]]), .006, 4), c.held("Left"), c.grip["Left"]), color, follow, 180, .85)

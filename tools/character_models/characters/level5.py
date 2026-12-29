@@ -1,6 +1,7 @@
 """Janasthana: Khara's army and its three leaders. Original designs from the traditional descriptions."""
 import numpy as np
 from kit import clips as k
+from kit.surrender import surrender
 from kit.field import rot
 from kit.turned import Turned
 from kit.weapons import arrow, bowstring
@@ -20,7 +21,7 @@ def rakshasa_elite():
                  sash=lambda P, c: (np.abs(P[:, 0]) < .045) & (P[:, 2] > .085) & (P[:, 1] < .38) & (P[:, 1] > .15), hem=.17,
                  plates=lambda P, c: (np.abs(P[:, 0]) > .102) & (np.abs(P[:, 0]) < .255) & (P[:, 1] > .575 + .0 * P[:, 0]) & (c[:, 0] < c[:, 1] * 2.0))
     hold(c, "axe", "Right", 1.45, .18, wide=1., thick=.03, bevel=.03, step=.035, long=True)
-    return c, k.moves("club", lie=.36, attack_1=lambda s: retime(k.heavy_swing(s, .89), *SWEEP)), w
+    return c, surrender(c, k.moves("club", lie=.36, attack_1=lambda s: retime(k.heavy_swing(s, .89), *SWEEP))), w
 
 
 def trishiras():

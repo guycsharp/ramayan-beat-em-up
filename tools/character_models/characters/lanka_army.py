@@ -1,6 +1,7 @@
 """Ordinary enemies of levels 6 to 20 that walk on two legs. Original designs from the traditional descriptions."""
 import numpy as np
 from kit import clips as k
+from kit.surrender import surrender
 from ._rakshasa import demon, hold, timed, sweep, swipe, smash, spell
 from .level6_9 import back, furry_tail
 
@@ -18,7 +19,7 @@ def lanka_soldier():
                  sash=lambda P, c: (ax(P) < .056) & (P[:, 2] > .09) & (P[:, 1] < .40) & (P[:, 1] > .18), hem=.20,
                  plates=lambda P, c: (ax(P) > .110) & (ax(P) < .265) & (P[:, 1] > .612) & (c[:, 0] > c[:, 2]))
     hold(c, "sword", "Right", 1.15, .12, wide=1.15, thick=.016, bevel=.03, step=.045, long=True)
-    return c, k.moves("sword", lie=.40, attack_1=lambda s: sweep(s, .85, .42, .55)), w
+    return c, surrender(c, k.moves("sword", lie=.40, attack_1=lambda s: sweep(s, .85, .42, .55))), w
 
 
 def _bash(s):
@@ -47,7 +48,7 @@ def shield_bearer():
     R, size = np.stack([np.cross(y, z), y, z], 1), 1.05
     c.attach(s, R, c.grip["Left"] + z * .13 - y * size / 2, np.ones(3) * size, "LeftHand")
     st = dict(k.STANCE["club"], lh=(.30, -.32, .66), lw=(-.05, 1., .12), le=(.9, -.5, .1))
-    return c, k.moves(st, lie=.40, step=.95, attack_1=_bash), w
+    return c, surrender(c, k.moves(st, lie=.40, step=.95, attack_1=_bash)), w
 
 
 def sorcerer():
@@ -59,7 +60,7 @@ def sorcerer():
                  cloth=lambda P, c: (P[:, 1] > .16) & (P[:, 1] < .46),
                  sash=lambda P, c: (ax(P) < .045) & (P[:, 2] > .08) & (P[:, 1] < .38) & (P[:, 1] > .15), hem=.17)
     hold(c, "staff", "Right", 1.75, .45, wide=1.2, thick=.03, bevel=.025, step=.04, long=True)
-    return c, k.moves("cast", lie=.38, idle_time=2.3, attack_1=lambda s: spell(s, 1.1, .64)), w
+    return c, surrender(c, k.moves("cast", lie=.38, idle_time=2.3, attack_1=lambda s: spell(s, 1.1, .64))), w
 
 
 def cave_demon():
@@ -70,7 +71,7 @@ def cave_demon():
                  head=lambda P, c: (P[:, 1] > .80) & (ax(P) < .165) & (P[:, 1] > .80 + .55 * np.maximum(ax(P) - .10, 0)) | (P[:, 1] > .735) & (ax(P) < .09) & (P[:, 2] > .06),
                  cloth=lambda P, c: (P[:, 1] > .24) & (P[:, 1] < .46) & (ax(P) < .235),
                  sash=lambda P, c: (ax(P) < .070) & (P[:, 2] > .09) & (P[:, 1] < .32) & (P[:, 1] > .11), hem=.13)
-    return c, k.moves("fist", lie=.46, step=.95, idle_time=2.3, attack_1=lambda s: swipe(s, .85, .42, .55)), w
+    return c, surrender(c, k.moves("fist", lie=.46, step=.95, idle_time=2.3, attack_1=lambda s: swipe(s, .85, .42, .55)), low=-.45), w
 
 
 TAIL = [(.01, -.045, -.09), (.03, -.025, -.22), (.045, .085, -.28), (.04, .205, -.24), (.03, .305, -.235), (.02, .37, -.31), (.015, .35, -.385)]

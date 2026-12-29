@@ -1,6 +1,7 @@
 """The hermitage at night: torch thrower and Subahu. Original designs from the traditional descriptions."""
 import numpy as np
 from kit import clips as k
+from kit.surrender import surrender
 from kit.turned import Turned
 from ._rakshasa import demon, hold, retime
 
@@ -18,7 +19,7 @@ def rakshasa_torch_thrower():
     c.rig.add("Torch", "RightHand", c.grip["Right"])
     c.props["sword"] = "Torch"
     hold(c, "torch", "Right", .95, .22, wide=1.0, thick=.05, bevel=.06, bone="Torch")
-    return c, k.moves("club", lie=.36, attack_1=lambda s: retime(k.throw(s, .978), (.29, .36), (.42, .55), (.56, .68))), w
+    return c, surrender(c, k.moves("club", lie=.36, attack_1=lambda s: retime(k.throw(s, .978), (.29, .36), (.42, .55), (.56, .68)))), w
 
 
 def _fire_throw(s):
@@ -40,4 +41,4 @@ def subahu():
                     sash=lambda P, c: (np.abs(P[:, 0]) < .062) & (P[:, 2] > .085) & (P[:, 1] < .35) & (P[:, 1] > .13), hem=.14,
                     plates=lambda P, c: (c[:, 0] < c[:, 1] * 2.1) & (np.abs(P[:, 0]) > .100) & (np.abs(P[:, 0]) < .295) & (P[:, 1] > .555))
     hold(c, "club", "Right", 1.65, .16, long=True, make=Turned)
-    return c, k.moves("club", lie=.40, step=.95, idle_time=2.3, attack_1=lambda s: retime(k.heavy_swing(s, .89), (.42, .50), (.55, .66)), attack_2=_fire_throw), w
+    return c, surrender(c, k.moves("club", lie=.40, step=.95, idle_time=2.3, attack_1=lambda s: retime(k.heavy_swing(s, .89), (.42, .50), (.55, .66)), attack_2=_fire_throw)), w
