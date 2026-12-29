@@ -358,7 +358,6 @@ def moves(stance, end="dead", lie=.16, idle_time=2.0, step=.8, **attacks):
     c = dict(common(s, lie), idle=idle(s, idle_time), walk=walk(s, step))
     c.update({k: f(s) for k, f in attacks.items()})
     if end == "yield":
-        del c["dead"]
         c["yield"] = yield_(s)
     return c
 

@@ -6,7 +6,7 @@ from kit import clips as k
 from kit.field import rot
 from kit.turned import Turned
 from kit.weapons import arrow, bowstring
-from ._rakshasa import HERE, demon, hold, timed, sweep, swipe, smash, pound, spell, shoot
+from ._rakshasa import HERE, demon, richer, hold, timed, sweep, swipe, smash, pound, spell, shoot
 from ._roll import roll
 from .level6_9 import _stamp, back, furry_tail
 
@@ -38,7 +38,7 @@ def akshayakumara():
     J = dict(Hips=(0, .405), Spine=(0, .45), Chest=(0, .495), UpperChest=(0, .535), Neck=(0, .61), Head=(0, .645), Shoulder=(.045, .575), UpperArm=(.118, .563),
              LowerArm=(.232, .553), Hand=(.325, .545), UpperLeg=(.06, .33), LowerLeg=(.105, .18), Foot=(.130, .065), Toes=(.160, .020))
     hair = lambda P, c: (dark(c) < .10) & (P[:, 1] > .44) & (P[:, 2] < -.04) & (ax(P) < .14)
-    c, w = demon("akshayakumara", 2.0, J, (.372, .545), reach=.075, cuff=.03,
+    c, w = demon("akshayakumara", 2.0, J, (.372, .545), ahead=.045, reach=.075, cuff=.03,
                  head=lambda P, c: (P[:, 1] > .64) | (P[:, 1] > .625) & (ax(P) < .06) | hair(P, c),
                  cloth=lambda P, c: (P[:, 1] > .25) & (P[:, 1] < .44),
                  sash=lambda P, c: (ax(P) < .052) & (P[:, 2] > .06) & (P[:, 1] < .37) & (P[:, 1] > .16), hem=.17,
@@ -85,7 +85,7 @@ def prahasta():
                  head=lambda P, c: (P[:, 1] > .745) | (P[:, 1] > .69) & (ax(P) < .11) | white(P, c),
                  cloth=lambda P, c: (P[:, 1] > .23) & (P[:, 1] < .46),
                  sash=lambda P, c: (ax(P) < .060) & (P[:, 2] > .08) & (P[:, 1] < .38) & (P[:, 1] > .15), hem=.16,
-                 plates=lambda P, c: (ax(P) > .115) & (ax(P) < .278) & (P[:, 1] > .60 - .0 * P[:, 0]))
+                 plates=lambda P, c: (ax(P) > .115) & (ax(P) < .278) & (P[:, 1] > .585))
     hold(c, "club", "Right", 1.75, .17, make=Turned, long=True)
     return c, k.moves("club", lie=.42, step=1.0, idle_time=2.4, attack_1=lambda s: sweep(s, .95, .47, .62), attack_2=lambda s: smash(s, 1.2, .66)), w
 
@@ -102,18 +102,25 @@ def kumbhakarna():
     return c, k.moves("fist", lie=.56, step=1.3, idle_time=3.0, attack_1=lambda s: swipe(s, 1.2, .60, .78), attack_2=lambda s: pound(s, 1.6, 1.0), stamp=lambda s: _stamp(s, 1.6, 1.0)), w
 
 
+def _dark_back(c, met, pos, n):
+    """The ends of his long hair came out green where the sculpt thought they were skin."""
+    c, met = richer(c, met, pos, n)
+    k = ((pos[:, 2] < -.085) & (pos[:, 1] > .47) & (pos[:, 1] < .74) & (np.abs(pos[:, 0]) < .15) & (c[:, 1] > c[:, 0] * 1.15))[:, None]
+    return np.where(k, (c @ [.3, .59, .11])[:, None] * [.28, .28, .32], c), met
+
+
 def atikaya():
-    """Ravana's huge son in golden armour, with a tall sword. cast throws fire at .64 of 1.1 s."""
+    """Ravana's huge son in golden armour, with a golden mace. cast throws fire at .64 of 1.1 s."""
     J = dict(Hips=(0, .43), Spine=(0, .485), Chest=(0, .54), UpperChest=(0, .595), Neck=(0, .68), Head=(0, .735), Shoulder=(.06, .655), UpperArm=(.158, .640),
              LowerArm=(.248, .563), Hand=(.335, .525), UpperLeg=(.075, .35), LowerLeg=(.115, .20), Foot=(.130, .07), Toes=(.155, .020))
     hair = lambda P, c: (dark(c) < .10) & (P[:, 1] > .48) & (ax(P) < .13) & ((P[:, 2] < -.04) | (P[:, 1] > .62))
-    c, w = demon("atikaya", 3.1, J, (.383, .522), reach=.10, cuff=.03,
+    c, w = demon("atikaya", 3.1, J, (.383, .522), reach=.10, cuff=.03, look=_dark_back,
                  head=lambda P, c: (P[:, 1] > .745) | (P[:, 1] > .725) & (ax(P) < .06) | hair(P, c),
                  cloth=lambda P, c: (P[:, 1] > .24) & (P[:, 1] < .47),
                  sash=lambda P, c: (ax(P) < .060) & (P[:, 2] > .07) & (P[:, 1] < .40) & (P[:, 1] > .16), hem=.17,
                  plates=lambda P, c: (ax(P) > .105) & (ax(P) < .255) & (P[:, 1] > .605) & (c[:, 0] > c[:, 1] * 1.05))
-    hold(c, "sword", "Right", 2.2, .10, wide=1.1, thick=.016, bevel=.03, step=.035, long=True)
-    return c, k.moves("sword", lie=.42, step=1.05, idle_time=2.5, attack_1=lambda s: sweep(s, 1.0, .50, .65), attack_2=lambda s: spell(s, 1.1, .64)), w
+    hold(c, "mace", "Right", 1.75, .17, make=Turned, long=True)
+    return c, k.moves("club", lie=.42, step=1.05, idle_time=2.5, attack_1=lambda s: sweep(s, 1.0, .50, .65), attack_2=lambda s: spell(s, 1.1, .64)), w
 
 
 def indrajit():
