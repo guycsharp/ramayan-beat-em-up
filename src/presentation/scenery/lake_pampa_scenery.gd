@@ -1,9 +1,9 @@
-## Lake Pampa below the hill of Rishyamuka, with the bones of the buffalo Dundubhi.
+## Lake Pampa below the hill of Rishyamuka, among old rocks held by roots.
 class_name LakePampaScenery
 extends Scenery
 
 const ROCKS: Array[String] = ["lake_pampa/rocks_1", "lake_pampa/rocks_2"]
-const BONES: Array[String] = ["lake_pampa/buffalo_bones_1", "lake_pampa/buffalo_bones_2"]
+const ROOTS: Array[String] = ["lake_pampa/root_rock_1", "lake_pampa/root_rock_2"]
 const WATER_PLANTS: Array[String] = [
 	"panchavati/reeds", "panchavati/lotus", "panchavati/reeds", "panchavati/reeds",
 ]
@@ -27,6 +27,6 @@ func _add_details(length: float) -> void:
 	_add_meadow_grass(GRASS, length, -9.0)
 	_add_row(ROCKS, from + 2.0, to, Vector2(-8.0, -6.5), Vector2(4.4, 5.4), Vector2(13.0, 18.0))
 	_add_row(TREES, from + 9.0, to, Vector2(-8.5, -7.0), Vector2(4.6, 5.4), Vector2(15.0, 21.0))
-	_add_row(BONES, from + 18.0, to, Vector2(-5.4, -5.0), Vector2(2.1, 2.5), Vector2(19.0, 25.0))
+	_add_row(ROOTS, from + 18.0, to, Vector2(-5.4, -5.0), Vector2(2.1, 2.5), Vector2(19.0, 25.0))
 	_add_row(PLANTS, from, to, Vector2(-4.6, -3.2), Vector2(0.6, 1.0), Vector2(2.2, 3.8))
 	_add_path_grass(GRASS, length)

@@ -12,7 +12,7 @@ const THINGS: Array[String] = [
 ]
 const STATUES: Array[String] = ["kishkindha/statue", "kishkindha/banner"]
 const GRASS: Array[String] = ["forest/grass_1", "forest/grass_2"]
-const CLIFFS: Array[String] = ["kishkindha/cliffs_2", "kishkindha/cliffs_1", "kishkindha/cliffs_3"]
+const CLIFFS: Array[String] = ["kishkindha/cliffs_2", "kishkindha/cliffs_1"]
 
 
 func _init() -> void:

@@ -23,7 +23,8 @@ var _shape := NORMAL_SHAPE
 ## Who a cutscene looks at. Empty in a fight.
 var _close_up: Array[Node3D] = []
 var _wanted_zoom := 1.0
-var _look_height := LOOK_HEIGHT
+## How steeply it looks up or down in a cutscene.
+var _look_slope := (LOOK_HEIGHT - OFFSET.y) / OFFSET.z
 var _wanted_height := LOOK_HEIGHT
 var _zoom := 1.0
 ## How far it is on the way from the view of a fight, 0, to that of a cutscene, 1.
@@ -50,7 +51,7 @@ func fit(shape: float) -> void:
 	fov = rad_to_deg(2.0 * atan(half_here / _zoom))
 	# The lower edge of the picture stays where it is, so that all the extra height is sky.
 	var down := atan2(OFFSET.y - LOOK_HEIGHT, OFFSET.z) + deg_to_rad(VIEW_DEGREES / 2.0)
-	var close_up := atan2(_look_height - OFFSET.y, OFFSET.z)
+	var close_up := atan(_look_slope)
 	rotation.x = lerpf(atan(half_here) - down, close_up, _close_share)
 
 
@@ -69,8 +70,6 @@ func limit(left: float, right: float) -> void:
 func look_closer(at: Array[Node3D], zoom: float, height: float) -> void:
 	_close_up = at
 	_wanted_zoom = zoom
-	if _close_share == 0.0:
-		_look_height = height
 	_wanted_height = height
 
 
@@ -98,8 +97,10 @@ func _zoom_in_or_out(delta: float) -> void:
 		return
 	var step := 1.0 - exp(-ZOOM_SPEED * delta)
 	_zoom = lerpf(_zoom, _wanted_zoom, step)
-	_look_height = lerpf(
-		_look_height, _wanted_height + (_middle_of_close_up().y if is_close else 0.0), step)
+	if is_close:
+		var middle := _middle_of_close_up()
+		var slope := (_wanted_height + middle.y - OFFSET.y) / (OFFSET.z - middle.z)
+		_look_slope = slope if _close_share == 0.0 else lerpf(_look_slope, slope, step)
 	_close_share = lerpf(_close_share, 1.0 if is_close else 0.0, step)
 	if not is_close and _close_share < 0.001:
 		_close_share = 0.0

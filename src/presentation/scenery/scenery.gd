@@ -11,6 +11,8 @@ const GROUND_DEPTH := 60.0
 ## How far the scenery goes on past both ends of the level.
 const MARGIN := 12.0
 
+## Paintings that a cutscene may move or hide, by name.
+var props: Dictionary[StringName, Node3D] = {}
 ## In the air nobody casts a shadow.
 var has_ground := true
 

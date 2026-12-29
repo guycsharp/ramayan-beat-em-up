@@ -10,6 +10,7 @@ const BLEND_SECONDS := 0.1
 var _definition: ModelDefinition
 var _player: AnimationPlayer
 var _looks: Array[ShaderMaterial]
+var _replaced: Dictionary[StringName, StringName] = {}
 
 
 func _init(definition: ModelDefinition) -> void:
@@ -24,14 +25,22 @@ func _init(definition: ModelDefinition) -> void:
 
 
 func play(animation: StringName, seconds: float) -> void:
+	animation = _replaced.get(animation, animation)
 	var in_file: StringName = _definition.animations.get(animation, &"")
 	if _player == null or not _player.has_animation(in_file):
 		return
 	var speed := 1.0
 	if seconds > 0.0:
 		speed = _player.get_animation(in_file).length / seconds
+	if seconds <= 0.0 and _player.current_animation == in_file and _player.is_playing():
+		return  # Goes on, such as flying after standing still in the air.
 	_player.stop(true)
 	_player.play(in_file, BLEND_SECONDS, speed)
+
+
+func replace(animation: StringName, by: StringName) -> void:
+	if _definition.animations.has(by):
+		_replaced[animation] = by
 
 
 func show_share(share: float) -> void:

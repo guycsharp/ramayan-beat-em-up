@@ -12,5 +12,7 @@ var at_once := 0
 var changes_into := &""
 ## The cutscene that shows the change. Empty for none.
 var change_scene := &""
+## The cutscene after the boss is beaten for good. Empty for none.
+var defeat_scene := &""
 ## Shown when it begins. Empty for an ordinary wave.
 var title := ""

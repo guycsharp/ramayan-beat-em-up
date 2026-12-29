@@ -1,0 +1,144 @@
+{
+  "needs_hero": "jatayu",
+  "steps": [
+    {
+      "seconds": 3.2,
+      "speaker": "Jatayu",
+      "text": "Let Sita go, Ravana! While I can fly, you will not pass.",
+      "look_at": [
+        "hero",
+        "beaten"
+      ],
+      "zoom": 1.35,
+      "look_height": 1.9,
+      "cues": [
+        {
+          "who": "beaten",
+          "face": "hero",
+          "distance_metres": 3.4,
+          "over_seconds": 0.6,
+          "animation": "idle"
+        },
+        {
+          "who": "hero",
+          "after_seconds": 0.7,
+          "face": "beaten",
+          "distance_metres": 3.4,
+          "over_seconds": 0.4
+        },
+        {
+          "who": "hero",
+          "after_seconds": 1.9,
+          "animation": "attack_3",
+          "move": [
+            7.0,
+            0,
+            0.9
+          ],
+          "over_seconds": 0.9,
+          "sound": "magic_wind"
+        },
+        {
+          "who": "beaten",
+          "after_seconds": 2.5,
+          "face": "hero"
+        },
+        {
+          "who": "hero",
+          "after_seconds": 2.9,
+          "face": "beaten",
+          "animation": "idle"
+        }
+      ]
+    },
+    {
+      "seconds": 1.0,
+      "look_at": [
+        "hero",
+        "beaten"
+      ],
+      "zoom": 1.4,
+      "look_height": 1.9,
+      "cues": [
+        {
+          "who": "beaten",
+          "animation": "attack_1",
+          "sound": "swing"
+        },
+        {
+          "who": "hero",
+          "after_seconds": 0.45,
+          "animation": "wing_hurt",
+          "burst": "res://assets/effects/magic/burst_feathers.png",
+          "burst_metres": 3.4,
+          "sparks": "#fff1d0",
+          "sound": "hit_blade",
+          "shake": 1
+        }
+      ]
+    },
+    {
+      "seconds": 3.4,
+      "text": "Ravana strikes at his wing, and Jatayu can fly no more.",
+      "look_at": [
+        "hero"
+      ],
+      "zoom": 1.55,
+      "look_height": 1.6,
+      "cues": [
+        {
+          "who": "hero",
+          "after_seconds": 0.5,
+          "animation": "glide_hurt",
+          "move": [
+            0.6,
+            -1.2,
+            0
+          ],
+          "over_seconds": 2.9
+        }
+      ]
+    },
+    {
+      "seconds": 3.6,
+      "text": "The chariot flies on to Lanka. But Jatayu has seen the way, and he will wait for Rama.",
+      "look_at": [
+        "beaten"
+      ],
+      "zoom": 1.1,
+      "look_height": 2.0,
+      "cues": [
+        {
+          "who": "hero",
+          "move": [
+            1.5,
+            -6.0,
+            0
+          ],
+          "over_seconds": 2.4
+        },
+        {
+          "who": "hero",
+          "after_seconds": 2.45,
+          "visibility": "hidden"
+        },
+        {
+          "who": "beaten",
+          "face": "right",
+          "move": [
+            9.0,
+            2.5,
+            -4.0
+          ],
+          "over_seconds": 3.5,
+          "animation": "idle"
+        },
+        {
+          "who": "beaten",
+          "after_seconds": 3.55,
+          "visibility": "hidden"
+        }
+      ]
+    }
+  ]
+}

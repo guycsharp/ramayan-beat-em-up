@@ -12,4 +12,6 @@ var id: StringName
 var needs_hero := &""
 ## Those who are only here for this scene, by the name the cues use.
 var cast: Dictionary[StringName, CastMember] = {}
+## Paintings of the place itself that the cues use, by the names the scenery gives them.
+var props: Array[StringName] = []
 var steps: Array[CutsceneStep] = []

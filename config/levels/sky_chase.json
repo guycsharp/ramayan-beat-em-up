@@ -35,7 +35,8 @@
   "bosses": [
     {
       "at_metres": 61,
-      "character": "ravana_in_flight"
+      "character": "ravana_in_flight",
+      "defeat_scene": "jatayus_wing"
     }
   ]
 }

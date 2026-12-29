@@ -107,6 +107,8 @@ func _add_run(factory: ActorFactory) -> void:
 		_banner.show_go()
 		_sounds.play(SoundDefinition.GO))
 	_run.boss_changed.connect(_on_boss_changed)
+	_run.boss_beaten.connect(func(beaten: Actor, scene: StringName) -> void:
+		_play_cutscene(scene, {CutsceneDefinition.BEATEN: beaten}, func() -> void: pass))
 	_run.won.connect(func() -> void: _play_cutscene(_level.closing_scene, {}, won.emit))
 	_run.lost.connect(lost.emit)
 	_run.hero_spawned.connect(_camera.follow)
@@ -117,6 +119,8 @@ func _add_run(factory: ActorFactory) -> void:
 func _show_actor(actor: Actor) -> void:
 	var view := ModelView.new(_catalog.models[actor.definition.model])
 	view.attach_to(actor, _scenery.has_ground)
+	if _level.hero_flies and actor.definition.team == CharacterDefinition.HEROES:
+		view.fly()
 	if _level.hero_wears != "" and actor.definition.team == CharacterDefinition.HEROES:
 		view.wear((load(_level.hero_wears) as PackedScene).instantiate() as WornEffect)
 	_display.watch(actor)
@@ -206,6 +210,8 @@ func _figures_for(scene: CutsceneDefinition, actors: Dictionary) -> Dictionary[S
 		figures[role] = StageFigure.of_member(scene.cast[role], _catalog)
 		figures[role].node.position = scene.cast[role].place + Vector3(middle.position.x, 0.0, 0.0)
 		add_child(figures[role].node)
+	for prop in scene.props:
+		figures[prop] = StageFigure.of_prop(_scenery.props[prop])
 	return figures
 
 

@@ -1,0 +1,32 @@
+{
+  "simhika_claw": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 12,
+    "damage_type": "blade",
+    "duration_seconds": 1.0,
+    "hit_from_seconds": 0.5,
+    "hit_to_seconds": 0.64,
+    "reach_metres": 2.4,
+    "depth_metres": 0.8,
+    "knockback_metres": 0.8,
+    "reaction": "stagger"
+  },
+  "simhika_shadow": {
+    "animation": "attack_2",
+    "delivery": "grab",
+    "damage": 13,
+    "damage_type": "water",
+    "duration_seconds": 1.0,
+    "hit_from_seconds": 0.5,
+    "hit_to_seconds": 0.66,
+    "reach_metres": 2.8,
+    "depth_metres": 1.0,
+    "knockback_metres": 2.0,
+    "reaction": "knock_down",
+    "throw_animation": "attack_1",
+    "throw_seconds": 1.0,
+    "lifted_at_seconds": 0.35,
+    "release_at_seconds": 0.58
+  }
+}

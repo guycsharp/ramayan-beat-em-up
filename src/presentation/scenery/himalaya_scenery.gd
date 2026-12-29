@@ -31,5 +31,6 @@ func _add_details(length: float) -> void:
 	_add_row(TREES, from, length * HERBS_FROM, Vector2(-7.5, -5.8), Vector2(3.8, 5.0), Vector2(7.0, 11.0))
 	_add_row(ROCKS, from + 3.0, to, Vector2(-7.0, -5.6), Vector2(1.4, 2.2), Vector2(6.0, 9.0))
 	_add_row(THINGS, from, to, Vector2(-4.6, -3.6), Vector2(0.6, 1.0), Vector2(3.0, 5.0))
-	_add_sprite(HERB_MOUNTAIN, Vector3(length - 9.0, -0.2, -12.0), 8.0)
+	props[&"herb_mountain"] = _add_sprite(
+		HERB_MOUNTAIN, Vector3(length - 9.0, -0.5, -12.0), 11.0)
 	_add_row(HERBS, length * HERBS_FROM, to, Vector2(-5.4, -3.4), Vector2(0.7, 1.1), Vector2(1.6, 2.8))

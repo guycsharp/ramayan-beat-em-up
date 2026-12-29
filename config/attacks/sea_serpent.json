@@ -1,0 +1,28 @@
+{
+  "sea_serpent_bite": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 8,
+    "damage_type": "pierce",
+    "duration_seconds": 0.9,
+    "hit_from_seconds": 0.45,
+    "hit_to_seconds": 0.58,
+    "reach_metres": 1.9,
+    "depth_metres": 0.7,
+    "knockback_metres": 0.5,
+    "reaction": "stagger"
+  },
+  "sea_serpent_lash": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 9,
+    "damage_type": "water",
+    "duration_seconds": 1.1,
+    "hit_from_seconds": 0.55,
+    "hit_to_seconds": 0.7,
+    "reach_metres": 2.4,
+    "depth_metres": 0.7,
+    "knockback_metres": 0.8,
+    "reaction": "stagger"
+  }
+}

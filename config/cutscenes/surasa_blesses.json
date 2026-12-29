@@ -1,0 +1,50 @@
+{
+  "steps": [
+    {
+      "seconds": 3.4,
+      "speaker": "Surasa",
+      "text": "The gods gave me my right: whoever comes this way must pass through my mouth!",
+      "look_at": ["hero", "beaten"],
+      "zoom": 1.5,
+      "look_height": 1.4,
+      "cues": [
+        { "who": "beaten", "face": "hero", "distance_metres": 3.0, "over_seconds": 0.5, "animation": "attack_2" },
+        { "who": "hero", "after_seconds": 0.55, "face": "beaten", "distance_metres": 3.0, "over_seconds": 0.5 }
+      ]
+    },
+    {
+      "seconds": 2.6,
+      "text": "Quick as a thought, he makes himself as small as a thumb, flies in, and out again.",
+      "look_at": ["beaten"],
+      "zoom": 2.0,
+      "look_height": 1.7,
+      "cues": [
+        { "who": "hero", "sparks": "#ffe9a0", "sound": "magic_begin", "size": 0.14, "over_seconds": 0.5, "move": [0.6, 1.9, 0.0] },
+        { "who": "beaten", "after_seconds": 0.4, "animation": "attack_2" },
+        { "who": "hero", "after_seconds": 0.6, "move": [2.3, 0.0, 0.0], "over_seconds": 0.6 },
+        { "who": "hero", "after_seconds": 1.2, "face": "left", "visibility": "hidden" },
+        { "who": "hero", "after_seconds": 1.7, "visibility": "shown", "move": [2.6, 0.2, 0.0], "over_seconds": 0.7, "sound": "magic_wind" }
+      ]
+    },
+    {
+      "seconds": 3.2,
+      "speaker": "Hanuman",
+      "text": "I have been in your mouth, mother of serpents. Now let me go on.",
+      "look_at": ["hero", "beaten"],
+      "zoom": 1.6,
+      "look_height": 1.2,
+      "cues": [
+        { "who": "hero", "face": "beaten", "move": [0.0, -2.1, 0.0], "over_seconds": 0.5, "size": 1.0, "sparks": "#ffe9a0" },
+        { "who": "beaten", "animation": "yield" }
+      ]
+    },
+    {
+      "seconds": 3.0,
+      "speaker": "Surasa",
+      "text": "Well done, clever one! Go in peace. You will bring Sita and Rama together.",
+      "look_at": ["hero", "beaten"],
+      "zoom": 1.7,
+      "look_height": 1.3
+    }
+  ]
+}

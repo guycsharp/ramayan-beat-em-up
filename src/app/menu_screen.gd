@@ -3,7 +3,8 @@ class_name MenuScreen
 extends Node3D
 
 const HERO_AT := Vector3(3.0, 0.0, 0.0)
-const HERO_SPACING := 1.35
+const HERO_SPACING := 0.95
+const OUTER_HEROES_BACK := 1.1
 const CAMERA_AT := Vector3(4.35, 1.45, 5.6)
 const CAMERA_TILT_DEGREES := -3.0
 const VIEW_DEGREES := 34.0
@@ -44,7 +45,10 @@ func gather(heroes: Array[StringName]) -> void:
 func _ready() -> void:
 	for index in _gathered.size():
 		var place := (index - (_gathered.size() - 1) / 2.0) * HERO_SPACING
-		_hero = _factory().spawn(_gathered[index], self, HERO_AT + Vector3(place, 0.0, 0.0))
+		var is_outer := index == 0 or index == _gathered.size() - 1
+		var back := OUTER_HEROES_BACK if is_outer else 0.0
+		_hero = _factory().spawn(_gathered[index], self, HERO_AT + Vector3(place, 0.0, -back))
+		_hero.show_animation(&"peace")
 	if _hero == null:
 		show_hero(_catalog.game.heroes[0])
 

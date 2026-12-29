@@ -1,19 +1,56 @@
 {
   "display_name": "Beach of Lanka",
-  "intro": "The army has crossed. The golden walls send out their first defender.",
-  "story_hero": "hanuman",
+  "intro": "The army has crossed. Virupaksha is the first to come out against Lakshmana.",
+  "outro": "Virupaksha is beaten, and the army makes its camp below the walls.",
+  "story_hero": "lakshmana",
   "scenery": "res://assets/environments/lanka_beach.tscn",
   "lighting": "day",
   "music": "war",
   "length_metres": 84,
-  "fruit": [32, 48, 65],
+  "fruit": [
+    32,
+    48,
+    65
+  ],
   "waves": [
-    { "at_metres": 10, "spawn": { "shore_guard": 3 } },
-    { "at_metres": 25, "spawn": { "shore_guard": 2, "rakshasa_archer": 2 } },
-    { "at_metres": 40, "spawn": { "shore_guard": 4, "rakshasa_drummer": 1 }, "at_once": 3 },
-    { "at_metres": 56, "spawn": { "shore_guard": 3, "rakshasa_archer": 2, "rakshasa_spearman": 2 }, "at_once": 4 }
+    {
+      "at_metres": 10,
+      "spawn": {
+        "shore_guard": 3
+      }
+    },
+    {
+      "at_metres": 25,
+      "spawn": {
+        "shore_guard": 2,
+        "rakshasa_archer": 2
+      }
+    },
+    {
+      "at_metres": 40,
+      "spawn": {
+        "shore_guard": 4,
+        "rakshasa_drummer": 1
+      },
+      "at_once": 3
+    },
+    {
+      "at_metres": 56,
+      "spawn": {
+        "shore_guard": 3,
+        "rakshasa_archer": 2,
+        "rakshasa_spearman": 2
+      },
+      "at_once": 4
+    }
   ],
   "bosses": [
-    { "at_metres": 74, "character": "dhumraksha" }
+    {
+      "at_metres": 74,
+      "character": "virupaksha",
+      "spawn": {
+        "shore_guard": 1
+      }
+    }
   ]
 }

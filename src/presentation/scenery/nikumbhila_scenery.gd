@@ -8,8 +8,8 @@ const SHRINES: Array[String] = ["nikumbhila/shrine_1", "nikumbhila/shrine_2"]
 const FIRES: Array[String] = ["nikumbhila/fire_1", "nikumbhila/fire_2"]
 const CANDLES: Array[String] = ["nikumbhila/candles"]
 const THINGS: Array[String] = [
-	"nikumbhila/snake_pillar", "nikumbhila/trident", "nikumbhila/cauldron", "dead_forest/bones",
-	"nikumbhila/trident", "dead_forest/ram_skull",
+	"nikumbhila/snake_pillar", "nikumbhila/trident", "nikumbhila/cauldron", "dead_forest/thorn_bush",
+	"nikumbhila/trident", "dead_forest/mossy_rock",
 ]
 const PLANTS: Array[String] = ["dead_forest/fern", "forest/fern", "dead_forest/thorns"]
 const GRASS: Array[String] = ["forest/grass_1", "forest/grass_2"]

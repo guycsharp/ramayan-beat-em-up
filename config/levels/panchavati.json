@@ -1,17 +1,46 @@
 {
   "display_name": "Panchavati",
   "intro": "Khara sends fourteen warriors against the hut by the river.",
+  "outro": "The fourteen are beaten. Surpanakha runs to call the whole army of her brothers.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/panchavati.tscn",
   "lighting": "day",
   "music": "river",
   "length_metres": 78,
-  "fruit": [54],
+  "fruit": [
+    54
+  ],
   "waves": [
-    { "at_metres": 10, "spawn": { "rakshasa_scout": 4 } },
-    { "at_metres": 25, "spawn": { "rakshasa_scout": 2, "rakshasa_archer": 1 } },
-    { "at_metres": 40, "spawn": { "rakshasa_archer": 1, "rakshasa_scout": 4 }, "at_once": 3 },
-    { "at_metres": 68, "spawn": { "rakshasa_scout": 8, "rakshasa_elite": 6 }, "at_once": 5, "title": "Khara's fourteen" }
+    {
+      "at_metres": 10,
+      "spawn": {
+        "rakshasa_scout": 4
+      }
+    },
+    {
+      "at_metres": 25,
+      "spawn": {
+        "rakshasa_scout": 2,
+        "rakshasa_archer": 1
+      }
+    },
+    {
+      "at_metres": 40,
+      "spawn": {
+        "rakshasa_archer": 1,
+        "rakshasa_scout": 4
+      },
+      "at_once": 3
+    },
+    {
+      "at_metres": 68,
+      "spawn": {
+        "rakshasa_scout": 8,
+        "rakshasa_elite": 6
+      },
+      "at_once": 5,
+      "title": "Khara's fourteen"
+    }
   ],
   "bosses": []
 }

@@ -159,5 +159,5 @@ func _copy_with(changed_file: String, before: String, after: String) -> void:
 func test_unknown_name_in_a_cutscene_is_reported() -> void:
 	_copy_with("cutscenes/deer_becomes_maricha.json", "\"look_at\": [\"hero\", \"beaten\"],\n      \"zoom\": 1.55", "\"look_at\": [\"rma\"],\n      \"zoom\": 1.55")
 	_check_errors([
-		"cutscenes/deer_becomes_maricha.json: \"rma\" is neither in cast nor in the level golden_deer_trail",
+		"cutscenes/deer_becomes_maricha.json: \"rma\" is neither in cast, nor in props, nor in the level golden_deer_trail",
 	])

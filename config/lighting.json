@@ -89,5 +89,12 @@
     "character_light": "#d0dcff",
     "haze": "#4a78b8",
     "haze_per_metre": 0.014
+  },
+  "festival": {
+    "tint": "#ffe2c4",
+    "sky_tint": "#ffffff",
+    "character_light": "#fff0dc",
+    "haze": "#6a4a86",
+    "haze_per_metre": 0.012
   }
 }

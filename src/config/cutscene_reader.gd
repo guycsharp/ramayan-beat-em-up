@@ -16,6 +16,9 @@ static func read(id: StringName, reader: FieldReader) -> CutsceneDefinition:
 		var cast := reader.section("cast")
 		for key: String in cast.keys():
 			scene.cast[StringName(key)] = _read_member(cast.section(key))
+	if reader.has("props"):
+		for prop in reader.text_list("props"):
+			scene.props.append(StringName(prop))
 	for step in reader.sections("steps"):
 		scene.steps.append(_read_step(step))
 	reader.report_unknown_fields()

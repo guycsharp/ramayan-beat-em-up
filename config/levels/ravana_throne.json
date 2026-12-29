@@ -1,20 +1,60 @@
 {
   "display_name": "Ravana’s throne room",
   "intro": "The king of Lanka waits on his throne, and one arrow was made for him.",
+  "outro": "Ravana falls, and Sita is free.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/throne_room.tscn",
   "lighting": "palace",
   "music": "lanka",
   "length_metres": 92,
-  "fruit": [32, 59, 74],
+  "fruit": [
+    32,
+    59,
+    74
+  ],
   "waves": [
-    { "at_metres": 10, "spawn": { "royal_guard": 3 } },
-    { "at_metres": 25, "spawn": { "royal_guard": 2, "sorcerer": 2 } },
-    { "at_metres": 39, "spawn": { "royal_guard": 4, "elite_archer": 1 }, "at_once": 3 },
-    { "at_metres": 66, "spawn": { "royal_guard": 3, "sorcerer": 2 }, "at_once": 3 }
+    {
+      "at_metres": 10,
+      "spawn": {
+        "royal_guard": 3
+      }
+    },
+    {
+      "at_metres": 25,
+      "spawn": {
+        "royal_guard": 2,
+        "sorcerer": 2
+      }
+    },
+    {
+      "at_metres": 39,
+      "spawn": {
+        "royal_guard": 4,
+        "elite_archer": 1
+      },
+      "at_once": 3
+    },
+    {
+      "at_metres": 66,
+      "spawn": {
+        "royal_guard": 3,
+        "sorcerer": 2
+      },
+      "at_once": 3
+    }
   ],
   "bosses": [
-    { "at_metres": 52, "character": "mahodara", "spawn": { "royal_guard": 1 } },
-    { "at_metres": 82, "character": "ravana" }
+    {
+      "at_metres": 52,
+      "character": "mahodara",
+      "spawn": {
+        "royal_guard": 1
+      }
+    },
+    {
+      "at_metres": 82,
+      "character": "ravana",
+      "defeat_scene": "brahmastra"
+    }
   ]
 }

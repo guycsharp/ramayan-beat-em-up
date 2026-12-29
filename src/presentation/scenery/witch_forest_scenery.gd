@@ -5,8 +5,8 @@ extends Scenery
 const TREES: Array[String] = ["witch_forest/tree_1", "witch_forest/tree_2"]
 const FAR_FORESTS: Array[String] = ["dead_forest/far_forest"]
 const PLANTS: Array[String] = [
-	"forest/fern", "dead_forest/mushrooms", "forest/bush", "dead_forest/ram_skull", "forest/fern",
-	"dead_forest/log", "forest/boulder", "dead_forest/bone_pile",
+	"forest/fern", "dead_forest/mushrooms", "forest/bush", "dead_forest/mossy_rock", "forest/fern",
+	"dead_forest/log", "forest/boulder", "dead_forest/bare_tree",
 ]
 const GRASS: Array[String] = ["forest/grass_1", "forest/grass_2"]
 const CAVE_FROM_END := 9.0

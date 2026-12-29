@@ -1,0 +1,23 @@
+{
+  "display_name": "Sea serpent",
+  "team": "enemies",
+  "model": "sea_serpent",
+  "stats": {
+    "max_health": 34,
+    "walk_speed": 2.4,
+    "jump_height": 0,
+    "power": 1.0,
+    "hits_to_stagger": 1,
+    "resistances": {}
+  },
+  "combo": [
+    "sea_serpent_bite",
+    "sea_serpent_lash"
+  ],
+  "magic": [],
+  "on_defeat": "flee",
+  "controller": {
+    "type": "surround_and_strike",
+    "attack_every_seconds": 1.7
+  }
+}

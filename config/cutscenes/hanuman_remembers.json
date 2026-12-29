@@ -1,0 +1,137 @@
+{
+  "needs_hero": "hanuman",
+  "cast": {
+    "jambavan": {
+      "model": "jambavan",
+      "at": [
+        -7.4,
+        6.1,
+        -6.8
+      ],
+      "facing": "right"
+    }
+  },
+  "steps": [
+    {
+      "seconds": 3.6,
+      "text": "At the southern shore the search comes to an end. No one can cross so much water.",
+      "look_at": [
+        "jambavan",
+        "hero"
+      ],
+      "zoom": 2.0,
+      "look_height": 0.6,
+      "cues": [
+        {
+          "who": "hero",
+          "move": [
+            -5.8,
+            6.1,
+            -6.8
+          ],
+          "face": "right"
+        },
+        {
+          "who": "hero",
+          "animation": "peace"
+        }
+      ]
+    },
+    {
+      "seconds": 3.8,
+      "speaker": "Jambavan",
+      "text": "Son of the wind, why are you so quiet? You have only forgotten how strong you are.",
+      "look_at": [
+        "jambavan",
+        "hero"
+      ],
+      "zoom": 2.7,
+      "look_height": 0.9,
+      "cues": [
+        {
+          "who": "hero",
+          "face": "jambavan"
+        }
+      ]
+    },
+    {
+      "seconds": 3.0,
+      "speaker": "Hanuman",
+      "text": "Now I remember. I will not rest until I have found Sita.",
+      "look_at": [
+        "jambavan",
+        "hero"
+      ],
+      "zoom": 2.0,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "hero",
+          "face": "right",
+          "burst": "res://assets/effects/magic/burst_light.png",
+          "burst_metres": 5.0,
+          "sound": "magic_light",
+          "size": 1.7,
+          "over_seconds": 0.8,
+          "shake": 1
+        }
+      ]
+    },
+    {
+      "seconds": 1.9,
+      "look_at": [
+        "jambavan"
+      ],
+      "zoom": 1.4,
+      "look_height": 1.0,
+      "cues": [
+        {
+          "who": "hero",
+          "animation": "jump",
+          "sound": "jump"
+        },
+        {
+          "who": "hero",
+          "after_seconds": 0.35,
+          "animation": "fly",
+          "move": [
+            16.0,
+            3.0,
+            0.0
+          ],
+          "over_seconds": 1.5,
+          "sound": "magic_wind"
+        }
+      ]
+    },
+    {
+      "seconds": 1.8,
+      "look_at": [
+        "hero"
+      ],
+      "zoom": 1.1,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "hero",
+          "move": [
+            -17.2,
+            -8.1,
+            6.8
+          ],
+          "size": 1.0
+        },
+        {
+          "who": "hero",
+          "after_seconds": 0.05,
+          "move": [
+            7.0,
+            -1.0,
+            0.0
+          ],
+          "over_seconds": 1.6
+        }
+      ]
+    }
+  ]
+}

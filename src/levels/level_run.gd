@@ -6,6 +6,8 @@ signal hero_spawned(hero: Actor)
 signal boss_appeared(boss: Actor)
 ## A beaten boss has turned into another one, who stands on the same spot.
 signal boss_changed(beaten: Actor, arriving: Actor, scene: StringName)
+## A boss is beaten for good, and there is a cutscene about it.
+signal boss_beaten(beaten: Actor, scene: StringName)
 signal wave_announced(title: String)
 ## The part of the level the camera may show has changed. The values are its centre's limits.
 signal view_changed(left: float, right: float)
@@ -119,6 +121,8 @@ func _spawn_next(place: int) -> void:
 		enemy.died.connect(_change_boss.bind(enemy, _encounter))
 	_let_fight(enemy)
 	if enemy.is_boss:
+		if _encounter.changes_into == &"":
+			_tell_of_defeat(enemy, _encounter)
 		boss_appeared.emit(enemy)
 
 
@@ -129,11 +133,17 @@ func _let_fight(enemy: Actor) -> void:
 	_enemies.append(enemy)
 
 
+func _tell_of_defeat(boss: Actor, encounter: EncounterDefinition) -> void:
+	if encounter.defeat_scene != &"":
+		boss.died.connect(boss_beaten.emit.bind(boss, encounter.defeat_scene))
+
+
 func _change_boss(beaten: Actor, encounter: EncounterDefinition) -> void:
 	var arriving := _factory.spawn(encounter.changes_into, self, beaten.position * Vector3(1, 0, 1))
 	arriving.is_boss = true
 	arriving.face(_hero.position.x - arriving.position.x)
 	_let_fight(arriving)
+	_tell_of_defeat(arriving, encounter)
 	boss_changed.emit(beaten, arriving, encounter.change_scene)
 
 

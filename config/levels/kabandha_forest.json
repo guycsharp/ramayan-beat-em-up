@@ -1,19 +1,53 @@
 {
   "display_name": "Kabandha’s forest",
   "intro": "No bird sings here. Something with endless arms is hungry.",
+  "outro": "Freed from his curse, Kabandha tells the brothers to find Sugriva, the exiled king of the monkeys.",
   "story_hero": "lakshmana",
   "scenery": "res://assets/environments/dead_forest.tscn",
   "lighting": "mist",
   "music": "cave",
   "length_metres": 78,
-  "fruit": [31, 60],
+  "fruit": [
+    31,
+    60
+  ],
   "waves": [
-    { "at_metres": 10, "spawn": { "giant_bat": 3 } },
-    { "at_metres": 24, "spawn": { "rakshasa_grunt": 2, "giant_bat": 2 }, "at_once": 3 },
-    { "at_metres": 38, "spawn": { "rakshasa_spearman": 2, "giant_bat": 3 }, "at_once": 3 },
-    { "at_metres": 52, "spawn": { "rakshasa_grunt": 3, "rakshasa_archer": 1, "giant_bat": 2 }, "at_once": 3 }
+    {
+      "at_metres": 10,
+      "spawn": {
+        "giant_bat": 3
+      }
+    },
+    {
+      "at_metres": 24,
+      "spawn": {
+        "rakshasa_grunt": 2,
+        "giant_bat": 2
+      },
+      "at_once": 3
+    },
+    {
+      "at_metres": 38,
+      "spawn": {
+        "rakshasa_spearman": 2,
+        "giant_bat": 3
+      },
+      "at_once": 3
+    },
+    {
+      "at_metres": 52,
+      "spawn": {
+        "rakshasa_grunt": 3,
+        "rakshasa_archer": 1,
+        "giant_bat": 2
+      },
+      "at_once": 3
+    }
   ],
   "bosses": [
-    { "at_metres": 68, "character": "kabandha" }
+    {
+      "at_metres": 68,
+      "character": "kabandha"
+    }
   ]
 }

@@ -1,11 +1,23 @@
 {
-  "heroes": ["rama", "lakshmana", "hanuman", "sita", "jambavan", "jatayu"],
+  "heroes": [
+    "rama",
+    "lakshmana",
+    "hanuman",
+    "sita",
+    "jambavan",
+    "jatayu"
+  ],
   "difficulty": "normal",
   "menu_level": "dandaka_forest",
   "ending": {
     "title": "Rama comes home",
-    "text": "Sita is free, and lamps are lit all the way to Ayodhya.",
-    "level": "panchavati",
-    "heroes": ["rama", "sita"]
+    "text": "After fourteen years, lamps burn at every door of Ayodhya.",
+    "level": "ayodhya",
+    "heroes": [
+      "lakshmana",
+      "rama",
+      "sita",
+      "hanuman"
+    ]
   }
 }

@@ -1,19 +1,50 @@
 {
   "display_name": "Kishkindha",
   "intro": "Vali took his brother’s crown and drove him out. Justice comes to the city of stone.",
+  "outro": "Sugriva is king again, and sends his people out to look for Sita in every direction.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/kishkindha.tscn",
   "lighting": "day",
   "music": "forest",
   "length_metres": 82,
-  "fruit": [32, 64],
+  "fruit": [
+    32,
+    64
+  ],
   "waves": [
-    { "at_metres": 10, "spawn": { "vanara_guard": 2 } },
-    { "at_metres": 24, "spawn": { "vanara_scout": 2, "vanara_guard": 1 } },
-    { "at_metres": 39, "spawn": { "vanara_guard": 3, "vanara_scout": 2 }, "at_once": 3 },
-    { "at_metres": 55, "spawn": { "vanara_guard": 4 }, "at_once": 3 }
+    {
+      "at_metres": 10,
+      "spawn": {
+        "vanara_guard": 2
+      }
+    },
+    {
+      "at_metres": 24,
+      "spawn": {
+        "vanara_scout": 2,
+        "vanara_guard": 1
+      }
+    },
+    {
+      "at_metres": 39,
+      "spawn": {
+        "vanara_guard": 3,
+        "vanara_scout": 2
+      },
+      "at_once": 3
+    },
+    {
+      "at_metres": 55,
+      "spawn": {
+        "vanara_guard": 4
+      },
+      "at_once": 3
+    }
   ],
   "bosses": [
-    { "at_metres": 72, "character": "vali" }
+    {
+      "at_metres": 72,
+      "character": "vali"
+    }
   ]
 }

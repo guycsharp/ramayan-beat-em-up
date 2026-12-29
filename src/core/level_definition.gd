@@ -11,6 +11,8 @@ var outro := ""
 ## Cutscenes before the first step and after the last fight. Empty for none.
 var opening_scene := &""
 var closing_scene := &""
+## Whether the hero flies through the level instead of walking.
+var hero_flies := false
 ## A scene in assets/effects that the hero carries through the level, such as fire on a tail.
 var hero_wears := ""
 var scenery: String

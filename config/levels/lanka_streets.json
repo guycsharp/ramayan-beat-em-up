@@ -1,19 +1,52 @@
 {
   "display_name": "Waking of Kumbhakarna",
-  "intro": "Drums, elephants and a thousand jars of wine wake the sleeping giant.",
+  "intro": "Drums, elephants and a mountain of food wake the sleeping giant.",
+  "outro": "The giant falls, and all Lanka shakes.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/lanka_streets.tscn",
   "lighting": "night",
   "music": "lanka",
   "length_metres": 84,
-  "fruit": [32, 48, 65],
+  "fruit": [
+    32,
+    48,
+    65
+  ],
   "waves": [
-    { "at_metres": 10, "spawn": { "lanka_soldier": 3 } },
-    { "at_metres": 25, "spawn": { "lanka_soldier": 3, "rakshasa_drummer": 1 } },
-    { "at_metres": 40, "spawn": { "lanka_soldier": 4, "shield_bearer": 1 }, "at_once": 3 },
-    { "at_metres": 56, "spawn": { "lanka_soldier": 4, "chariot_archer": 2 }, "at_once": 4 }
+    {
+      "at_metres": 10,
+      "spawn": {
+        "lanka_soldier": 3
+      }
+    },
+    {
+      "at_metres": 25,
+      "spawn": {
+        "lanka_soldier": 3,
+        "rakshasa_drummer": 1
+      }
+    },
+    {
+      "at_metres": 40,
+      "spawn": {
+        "lanka_soldier": 4,
+        "shield_bearer": 1
+      },
+      "at_once": 3
+    },
+    {
+      "at_metres": 56,
+      "spawn": {
+        "lanka_soldier": 4,
+        "chariot_archer": 2
+      },
+      "at_once": 4
+    }
   ],
   "bosses": [
-    { "at_metres": 74, "character": "kumbhakarna" }
+    {
+      "at_metres": 74,
+      "character": "kumbhakarna"
+    }
   ]
 }

@@ -1,0 +1,161 @@
+{
+  "needs_hero": "hanuman",
+  "props": [
+    "herb_mountain"
+  ],
+  "cast": {
+    "lifted": {
+      "picture": "res://assets/environments/himalaya/herb_mountain_lifted.png",
+      "picture_metres": 9.0,
+      "at": [
+        0,
+        0,
+        -11.5
+      ],
+      "visibility": "hidden"
+    }
+  },
+  "steps": [
+    {
+      "seconds": 3.4,
+      "speaker": "Hanuman",
+      "text": "So many herbs, and all of them shine. Which one will save Lakshmana?",
+      "look_at": [
+        "hero"
+      ],
+      "zoom": 1.0,
+      "look_height": 2.0,
+      "cues": [
+        {
+          "who": "hero",
+          "animation": "peace",
+          "face": "herb_mountain"
+        }
+      ]
+    },
+    {
+      "seconds": 2.6,
+      "speaker": "Hanuman",
+      "text": "There is no time to search. I will bring them all!",
+      "look_at": [
+        "hero"
+      ],
+      "zoom": 1.4,
+      "look_height": 2.2,
+      "cues": [
+        {
+          "who": "hero",
+          "burst": "res://assets/effects/magic/burst_light.png",
+          "burst_metres": 5.0,
+          "sound": "magic_light",
+          "size": 2.2,
+          "over_seconds": 1.0,
+          "shake": 1
+        }
+      ]
+    },
+    {
+      "seconds": 3.0,
+      "look_at": [
+        "herb_mountain"
+      ],
+      "zoom": 0.85,
+      "look_height": 0.2,
+      "cues": [
+        {
+          "who": "hero",
+          "stand_at": "herb_mountain"
+        },
+        {
+          "who": "hero",
+          "move": [
+            0,
+            -5.0,
+            2.0
+          ],
+          "size": 3.4,
+          "animation": "lift",
+          "animation_seconds": 2.6,
+          "face": "right"
+        },
+        {
+          "who": "lifted",
+          "stand_at": "herb_mountain"
+        },
+        {
+          "who": "lifted",
+          "move": [
+            0,
+            -5.0,
+            -0.5
+          ]
+        },
+        {
+          "who": "herb_mountain",
+          "after_seconds": 0.9,
+          "visibility": "hidden",
+          "sound": "magic_earth",
+          "shake": 1,
+          "sparks": "#9affc0"
+        },
+        {
+          "who": "lifted",
+          "after_seconds": 0.9,
+          "visibility": "shown",
+          "move": [
+            0,
+            5.6,
+            0
+          ],
+          "over_seconds": 1.3
+        },
+        {
+          "who": "hero",
+          "after_seconds": 1.6,
+          "shake": 1
+        }
+      ]
+    },
+    {
+      "seconds": 4.4,
+      "text": "And with the whole mountain on one hand, he flies back through the night.",
+      "look_at": [
+        "lifted"
+      ],
+      "zoom": 0.8,
+      "look_height": 1.0,
+      "cues": [
+        {
+          "who": "hero",
+          "animation": "carry",
+          "move": [
+            14.0,
+            2.0,
+            0
+          ],
+          "over_seconds": 4.4,
+          "sound": "magic_wind"
+        },
+        {
+          "who": "lifted",
+          "move": [
+            14.0,
+            2.0,
+            0
+          ],
+          "over_seconds": 4.4
+        },
+        {
+          "who": "hero",
+          "after_seconds": 4.35,
+          "visibility": "hidden"
+        },
+        {
+          "who": "lifted",
+          "after_seconds": 4.35,
+          "visibility": "hidden"
+        }
+      ]
+    }
+  ]
+}

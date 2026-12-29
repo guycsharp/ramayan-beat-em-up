@@ -8,6 +8,8 @@ var facing := 1
 ## Null for a fighter, who passes everything on to their own view, and for a painting.
 var _view: ModelView
 var _size := 1.0
+## Whether they were only brought in for the scene.
+var _leaves := false
 
 
 static func of_actor(actor: Actor) -> StageFigure:
@@ -17,10 +19,18 @@ static func of_actor(actor: Actor) -> StageFigure:
 	return figure
 
 
+## Something that belongs to the place.
+static func of_prop(prop: Node3D) -> StageFigure:
+	var figure := StageFigure.new()
+	figure.node = prop
+	return figure
+
+
 static func of_member(member: CastMember, catalog: DefinitionCatalog) -> StageFigure:
 	var figure := StageFigure.new()
 	figure.node = Node3D.new()
 	figure.node.visible = member.is_shown
+	figure._leaves = true
 	if member.model != &"":
 		figure._view = ModelView.new(catalog.models[member.model])
 		figure._view.stand_on(figure.node, member.place.y == 0.0)
@@ -39,8 +49,9 @@ func take_over() -> void:
 
 ## A fighter goes back to fighting. Those who were only here for the scene leave.
 func give_back() -> void:
-	if node is not Actor:
+	if _leaves:
 		node.queue_free()
+	if node is not Actor:
 		return
 	resize(1.0)
 	if (node as Actor).health.is_alive():

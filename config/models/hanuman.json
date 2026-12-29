@@ -12,7 +12,11 @@
     "hurt": "hurt",
     "knocked_down": "knocked_down",
     "get_up": "get_up",
-    "dead": "dead"
+    "dead": "dead",
+    "fly": "fly",
+    "lift": "lift",
+    "carry": "carry",
+    "peace": "peace"
   },
   "stand_in": {
     "height": 1.95,

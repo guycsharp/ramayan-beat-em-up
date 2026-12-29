@@ -1,0 +1,44 @@
+{
+  "virupaksha_sweep": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 12,
+    "damage_type": "blunt",
+    "duration_seconds": 0.9,
+    "hit_from_seconds": 0.45,
+    "hit_to_seconds": 0.59,
+    "reach_metres": 2.1,
+    "depth_metres": 0.6,
+    "knockback_metres": 0.6,
+    "reaction": "stagger"
+  },
+  "virupaksha_bite": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 15,
+    "damage_type": "blade",
+    "duration_seconds": 1.0,
+    "hit_from_seconds": 0.5,
+    "hit_to_seconds": 0.65,
+    "reach_metres": 1.6,
+    "depth_metres": 0.6,
+    "knockback_metres": 1.2,
+    "reaction": "knock_down",
+    "lunge_metres": 1.8
+  },
+  "virupaksha_bolt": {
+    "animation": "attack_2",
+    "delivery": "projectile",
+    "damage": 12,
+    "damage_type": "lightning",
+    "duration_seconds": 1.1,
+    "hit_from_seconds": 0.64,
+    "hit_to_seconds": 0.75,
+    "reach_metres": 7,
+    "depth_metres": 0.4,
+    "knockback_metres": 0.4,
+    "reaction": "knock_down",
+    "projectile_speed": 8,
+    "projectile_scene": "res://assets/projectiles/lightning.tscn"
+  }
+}

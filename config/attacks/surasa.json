@@ -1,0 +1,28 @@
+{
+  "surasa_bite": {
+    "animation": "attack_1",
+    "delivery": "melee",
+    "damage": 12,
+    "damage_type": "pierce",
+    "duration_seconds": 1.1,
+    "hit_from_seconds": 0.55,
+    "hit_to_seconds": 0.7,
+    "reach_metres": 2.4,
+    "depth_metres": 0.8,
+    "knockback_metres": 0.8,
+    "reaction": "stagger"
+  },
+  "surasa_roar": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 13,
+    "damage_type": "wind",
+    "duration_seconds": 1.4,
+    "hit_from_seconds": 0.8,
+    "hit_to_seconds": 0.95,
+    "reach_metres": 3.2,
+    "depth_metres": 1.0,
+    "knockback_metres": 1.6,
+    "reaction": "knock_down"
+  }
+}

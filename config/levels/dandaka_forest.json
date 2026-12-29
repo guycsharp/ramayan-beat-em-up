@@ -1,19 +1,47 @@
 {
   "display_name": "Dandaka Forest",
   "intro": "Rama enters the forest of exile, where demons hunt the hermits.",
+  "outro": "Beaten, Viradha is freed from an old curse, and shows Rama the way through the forest.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/forest.tscn",
   "lighting": "day",
   "music": "forest",
   "length_metres": 74,
-  "fruit": [59],
+  "fruit": [
+    59
+  ],
   "waves": [
-    { "at_metres": 10, "spawn": { "rakshasa_grunt": 2 } },
-    { "at_metres": 24, "spawn": { "rakshasa_grunt": 1, "rakshasa_archer": 1 } },
-    { "at_metres": 38, "spawn": { "rakshasa_grunt": 3 } },
-    { "at_metres": 51, "spawn": { "rakshasa_grunt": 2, "rakshasa_archer": 1 } }
+    {
+      "at_metres": 10,
+      "spawn": {
+        "rakshasa_grunt": 2
+      }
+    },
+    {
+      "at_metres": 24,
+      "spawn": {
+        "rakshasa_grunt": 1,
+        "rakshasa_archer": 1
+      }
+    },
+    {
+      "at_metres": 38,
+      "spawn": {
+        "rakshasa_grunt": 3
+      }
+    },
+    {
+      "at_metres": 51,
+      "spawn": {
+        "rakshasa_grunt": 2,
+        "rakshasa_archer": 1
+      }
+    }
   ],
   "bosses": [
-    { "at_metres": 66, "character": "viradha" }
+    {
+      "at_metres": 66,
+      "character": "viradha"
+    }
   ]
 }

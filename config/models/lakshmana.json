@@ -12,7 +12,8 @@
     "hurt": "hurt",
     "knocked_down": "knocked_down",
     "get_up": "get_up",
-    "dead": "dead"
+    "dead": "dead",
+    "peace": "peace"
   },
   "stand_in": {
     "height": 1.8,

@@ -342,6 +342,8 @@ func _load_level(file: String, result: ConfigResult) -> void:
 		level.opening_scene = StringName(reader.text("opening_scene"))
 	if reader.has("closing_scene"):
 		level.closing_scene = StringName(reader.text("closing_scene"))
+	if reader.has("hero_flies"):
+		level.hero_flies = reader.number("hero_flies") > 0.0
 	if reader.has("hero_wears"):
 		level.hero_wears = reader.text("hero_wears")
 	level.scenery = reader.text("scenery")
@@ -369,6 +371,8 @@ func _load_level(file: String, result: ConfigResult) -> void:
 			encounter.changes_into = StringName(boss.text("changes_into"))
 			if boss.has("change_scene"):
 				encounter.change_scene = StringName(boss.text("change_scene"))
+		if boss.has("defeat_scene"):
+			encounter.defeat_scene = StringName(boss.text("defeat_scene"))
 		boss.report_unknown_fields()
 	reader.report_unknown_fields()
 	level.encounters.sort_custom(func(a: EncounterDefinition, b: EncounterDefinition) -> bool:

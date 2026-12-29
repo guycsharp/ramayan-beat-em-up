@@ -1,0 +1,21 @@
+{
+  "file": "res://assets/models/surasa.glb",
+  "scale": 1.0,
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack_1": "attack_1",
+    "attack_2": "attack_2",
+    "hurt": "hurt",
+    "knocked_down": "knocked_down",
+    "get_up": "get_up",
+    "dead": "dead",
+    "yield": "yield"
+  },
+  "stand_in": {
+    "height": 2.8,
+    "skin": "#4aa86a",
+    "cloth": "#c9a23b",
+    "accent": "#ffe08a"
+  }
+}

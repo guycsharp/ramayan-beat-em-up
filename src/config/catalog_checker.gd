@@ -103,6 +103,8 @@ static func _check_level(level: LevelDefinition, result: ConfigResult) -> void:
 				% [file, encounter.changes_into])
 		_check_scene_of(level, encounter.change_scene, [
 			CutsceneDefinition.HERO, CutsceneDefinition.BEATEN, CutsceneDefinition.ARRIVING], result)
+		_check_scene_of(level, encounter.defeat_scene, [
+			CutsceneDefinition.HERO, CutsceneDefinition.BEATEN], result)
 		for character in encounter.characters:
 			if not result.catalog.characters.has(character):
 				result.errors.append("%s: \"%s\" is not in config/characters" % [file, character])
@@ -118,8 +120,9 @@ static func _check_scene_of(
 		result.errors.append("levels/%s.json: \"%s\" is not in config/cutscenes" % [level.id, scene_id])
 		return
 	for who in _named_in(result.catalog.cutscenes[scene_id]):
-		if who not in roles and not result.catalog.cutscenes[scene_id].cast.has(who):
-			result.errors.append("cutscenes/%s.json: \"%s\" is neither in cast nor in the level %s"
+		if (who not in roles and not result.catalog.cutscenes[scene_id].cast.has(who)
+				and who not in result.catalog.cutscenes[scene_id].props):
+			result.errors.append("cutscenes/%s.json: \"%s\" is neither in cast, nor in props, nor in the level %s"
 				% [scene_id, who, level.id])
 
 

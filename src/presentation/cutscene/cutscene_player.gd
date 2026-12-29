@@ -8,8 +8,8 @@ const BAR_SHARE := 0.11
 const LOWER_BAR_SHARE := 0.2
 const BAR_COLOR := Color("#0b0d18")
 const FADE_SECONDS := 0.3
-const TEXT_SIZE := 30
-const SPEAKER_SIZE := 26
+const TEXT_SIZE := 28
+const SPEAKER_SIZE := 25
 const SPEAKER_COLOR := Color("#ffd166")
 const SKIP_SIZE := 20
 
@@ -194,8 +194,8 @@ func _add_bars() -> void:
 
 func _add_text() -> void:
 	var lines := VBoxContainer.new()
-	lines.anchor_left = 0.12
-	lines.anchor_right = 0.88
+	lines.anchor_left = 0.07
+	lines.anchor_right = 0.93
 	lines.anchor_top = 1.0 - LOWER_BAR_SHARE
 	lines.anchor_bottom = 1.0
 	lines.alignment = BoxContainer.ALIGNMENT_CENTER

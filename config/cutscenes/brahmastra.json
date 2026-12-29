@@ -1,0 +1,162 @@
+{
+  "needs_hero": "rama",
+  "cast": {
+    "arrow": {
+      "picture": "res://assets/effects/magic/arrow_light.png",
+      "picture_metres": 1.1,
+      "at": [
+        0,
+        0.8,
+        0.4
+      ],
+      "visibility": "hidden"
+    }
+  },
+  "steps": [
+    {
+      "seconds": 3.4,
+      "speaker": "Ravana",
+      "text": "No god and no demon can bring me down. Brahma himself gave me his word!",
+      "look_at": [
+        "beaten",
+        "hero"
+      ],
+      "zoom": 1.4,
+      "look_height": 1.7,
+      "cues": [
+        {
+          "who": "beaten",
+          "animation": "get_up",
+          "face": "hero",
+          "distance_metres": 4.6,
+          "over_seconds": 0.7
+        },
+        {
+          "who": "hero",
+          "after_seconds": 0.75,
+          "face": "beaten",
+          "distance_metres": 4.6,
+          "over_seconds": 0.6
+        },
+        {
+          "who": "beaten",
+          "after_seconds": 1.2,
+          "animation": "idle"
+        }
+      ]
+    },
+    {
+      "seconds": 2.8,
+      "speaker": "Rama",
+      "text": "You never asked him to keep you safe from a man.",
+      "look_at": [
+        "hero"
+      ],
+      "zoom": 2.1,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "hero",
+          "animation": "idle"
+        }
+      ]
+    },
+    {
+      "seconds": 1.75,
+      "text": "The Brahmastra",
+      "look_at": [
+        "hero"
+      ],
+      "zoom": 2.3,
+      "look_height": 1.25,
+      "cues": [
+        {
+          "who": "hero",
+          "animation": "brahmastra",
+          "sound": "magic_begin",
+          "sparks": "#ffe9a0"
+        },
+        {
+          "who": "arrow",
+          "stand_at": "hero"
+        },
+        {
+          "who": "arrow",
+          "move": [
+            0.7,
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "who": "hero",
+          "after_seconds": 0.8,
+          "sparks": "#ffd45a"
+        },
+        {
+          "who": "hero",
+          "after_seconds": 1.3,
+          "sparks": "#ffffff"
+        }
+      ]
+    },
+    {
+      "seconds": 2.2,
+      "look_at": [
+        "hero",
+        "beaten"
+      ],
+      "zoom": 1.3,
+      "look_height": 1.7,
+      "cues": [
+        {
+          "who": "arrow",
+          "visibility": "shown",
+          "move": [
+            3.6,
+            0.5,
+            0
+          ],
+          "over_seconds": 0.35,
+          "sound": "magic_light"
+        },
+        {
+          "who": "arrow",
+          "after_seconds": 0.36,
+          "visibility": "hidden"
+        },
+        {
+          "who": "beaten",
+          "after_seconds": 0.33,
+          "burst": "res://assets/effects/magic/burst_light.png",
+          "burst_metres": 6.5,
+          "shake": 1,
+          "animation": "hurt",
+          "sparks": "#ffe9a0"
+        },
+        {
+          "who": "beaten",
+          "after_seconds": 0.9,
+          "animation": "dead"
+        }
+      ]
+    },
+    {
+      "seconds": 3.2,
+      "text": "The arrow finds its mark, and the long war is over.",
+      "look_at": [
+        "hero",
+        "beaten"
+      ],
+      "zoom": 1.4,
+      "look_height": 1.3,
+      "cues": [
+        {
+          "who": "hero",
+          "after_seconds": 0.8,
+          "animation": "peace"
+        }
+      ]
+    }
+  ]
+}

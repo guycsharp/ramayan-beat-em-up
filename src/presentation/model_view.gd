@@ -60,6 +60,12 @@ func play(animation: StringName, seconds := 0.0) -> void:
 	_body.play(animation, seconds)
 
 
+## Someone who can fly does so from now on instead of standing and walking.
+func fly() -> void:
+	_body.replace(&"idle", &"fly")
+	_body.replace(&"walk", &"fly")
+
+
 ## direction is 1 for right and -1 for left.
 func turn(direction: int) -> void:
 	_target_angle = SIDE_ANGLE * direction

@@ -48,6 +48,10 @@ class Place:
 # Parts of raw pictures that are used as if they were pictures of their own: left, top, right and
 # bottom as shares of the whole.
 PARTS = {
+    "sumeru_flying": ("sumeru_lifted_12", (0.0, 0.0, 1.0, 0.86)),
+    "sea_near_1": ("sea_high_11", (0.0, 0.35, 1.0, 1.0)),
+    "sea_near_2": ("sea_high_12", (0.0, 0.35, 1.0, 1.0)),
+    "burning_house_b": ("burning_houses_12", (0.62, 0.0, 1.0, 1.0)),
     "sea_open": ("sea_2", (0.27, 0.0, 1.0, 1.0)),
     "sea_water": ("sea_2", (0.0, 0.62, 1.0, 1.0)),
     "sea_rocks_a": ("sea_rocks_3", (0.0, 0.0, 0.51, 0.485)),
@@ -134,19 +138,19 @@ PLACES = {
         cutouts={
             "tree_dead_1": ["tree_1"], "tree_dead_2": ["tree_2"],
             "far_dead_forest_1": ["far_forest"],
-            "bones_1": ["bone_pile", "ram_skull", "bones", "ribs"],
+            "roots_things_11": ["bare_tree", "mossy_rock", "thorn_bush", "standing_stones"],
             "dead_plants_1": ["thorns", "mushrooms", "stump", "fern"],
             "dead_plants_2": [None, None, "log", None],
         },
         strips={
             "sky": (["sky_mist_1", "sky_mist_2", "-sky_mist_1", "-sky_mist_2"], 1024, 0.0),
-            "path": (["path_dead_1", "path_dead_2", "-path_dead_1", "-path_dead_2"], 1024, 0.9),
+            "path": (["path_dead_11", "path_dead_12", "-path_dead_11", "-path_dead_12"], 1024, 0.9),
         },
         faded=("far_forest",)),
     "lake_pampa": Place(
         cutouts={
             "hill_rocks_2": ["rocks_1", "rocks_2"],
-            "giant_bones_1": ["buffalo_bones_1"], "giant_bones_2": ["buffalo_bones_2"],
+            "giant_roots_11": ["root_rock_1"], "giant_roots_12": ["root_rock_2"],
         },
         skylines={"lake": (["lake_2", "-lake_2"], 1536)}),
     "cave": Place(
@@ -161,27 +165,28 @@ PLACES = {
         hanging={"stalactites": (["stalactites_1", "stalactites_2"], 1024)}),
     "kishkindha": Place(
         cutouts={
-            "cliff_city_3": ["cliffs_1"], "cliff_city_4": ["cliffs_2"], "cliff_city_5": ["cliffs_3"],
-            "rock_house_1": ["house_1"], "rock_house_2": ["house_2"], "rock_gate_2": ["gate"],
+            "cliff_city_11": ["cliffs_1"], "cliff_city_12": ["cliffs_2"],
+            "rock_house_11": ["house_1"], "rock_house_12": ["house_2"], "rock_gate_2": ["gate"],
             "city_things_1": ["fruit_basket", "lamp", "banner", "statue"],
         },
         strips={"path": (["path_stone_3", "-path_stone_3"], 1024, 0.6)}),
     "ashoka_grove": Place(
         cutouts={
-            "tree_ashoka_1": ["ashoka_1"], "tree_ashoka_2": ["ashoka_2"],
-            "pavilion_1": ["pavilion_1"], "pavilion_2": ["pavilion_2"],
+            "tree_ashoka_11": ["ashoka_1"], "tree_ashoka_12": ["ashoka_2"],
+            "pavilion_11": ["pavilion_1"], "pavilion_12": ["pavilion_2"],
             "garden_things_1": ["fountain", "flower_pot", "peacock_1", "bench"],
             "garden_things_2": [None, None, "peacock_2", None],
             "garden_wall_2": ["wall"],
         },
         white=("fountain", "bench", "wall"),
-        pale=("pavilion_1", "pavilion_2"),
-        strips={"path": (["path_garden_3", "-path_garden_3"], 1024, 0.6)}),
+        pale=("pavilion_11", "pavilion_12"),
+        strips={"path": (["path_garden_11", "-path_garden_11"], 1024, 0.6)}),
     "setu": Place(
         cutouts={
             "sea_rocks_a": ["rocks_1"], "sea_rocks_b": ["rocks_2"], "sea_rocks_c": ["rocks_3"],
-            "golden_city_1": ["lanka_1"], "golden_city_2": ["lanka_2"],
+            "golden_city_11": ["lanka_1"], "golden_city_12": ["lanka_2"],
         },
+        faded=("lanka_1", "lanka_2"),
         skylines={"sea": (["sea_open", "-sea_open"], 1536)},
         strips={
             "path": (["path_bridge_3", "path_bridge_4"], 1024, 0.6),
@@ -189,6 +194,15 @@ PLACES = {
         },
         pale=("foam_edge_2",),
         hanging={"waves": (["foam_edge_2", "-foam_edge_2"], 1024)}),
+    "open_sea": Place(
+        cutouts={
+            "mahendra_cliff_12": ["cliff"], "mainaka_11": ["mainaka"],
+        },
+        strips={
+            "sky": (["sky_sea_11", "-sky_sea_11"], 1024, 0.0),
+            "water": (["sea_near_1", "sea_near_2", "-sea_near_1", "-sea_near_2"], 1024, 0.8),
+            "far": (["sea_high_11", "sea_high_12", "-sea_high_11", "-sea_high_12"], 1024, 0.5),
+        }),
     "lanka_beach": Place(
         cutouts={
             "palm_tree_1": ["palm_1"], "palm_tree_2": ["palm_2"],
@@ -202,17 +216,17 @@ PLACES = {
         }),
     "lanka": Place(
         cutouts={
-            "city_wall_1": ["wall"], "wall_tower_1": ["wall_tower_1"],
-            "wall_tower_2": ["wall_tower_2"],
+            "city_wall_12": ["wall"], "war_flags_11": ["flag_1", "flag_2", "flag_3"],
             "siege_things_1": ["ladder", "catapult", "stones", "shield_1"],
             "siege_things_2": [None, None, None, "shield_2"],
-            "great_gate_3": ["gate_1"], "great_gate_4": ["gate_2"],
-            "lanka_houses_1": ["house_1", "house_2"], "lanka_houses_2": ["house_3", None],
-            "lanka_tower_1": ["tower_1"], "lanka_tower_2": ["tower_2"],
-            "burning_houses_3": ["burning_house_1", None],
-            "burning_houses_4": ["burning_house_2", None],
+            "great_gate_11": ["gate_1"], "great_gate_12": ["gate_2"],
+            "lanka_houses_12": ["house_1", "house_2"], "lanka_houses_11": ["house_3", None],
+            "lanka_tower_11": ["tower_1"], "lanka_tower_12": ["tower_2"],
+            "burning_houses_11": [None, "burning_house_1"],
+            "burning_house_b": ["burning_house_2"],
             "rubble_1": ["rubble", "burning_beams", "lion", "burnt_cart"],
-            "street_things_1": ["street_lamp", "stall_1", "jars", "broken_pillar"],
+            "street_things_1": [None, None, "jars", None],
+            "street_things_11": ["street_lamp", "broken_pillar", "stall_1"],
             "street_things_2": [None, "stall_2", None, "pillar"],
         },
         strips={
@@ -250,14 +264,14 @@ PLACES = {
         }),
     "heaven": Place(
         cutouts={
-            "heaven_palace_1": ["palace_1"], "heaven_palace_2": ["palace_2"],
+            "heaven_palace_11": ["palace_1"], "heaven_palace_12": ["palace_2"],
             "heaven_tower_1": ["fire_pillar"],
             "heaven_tree_1": ["tree_1"], "heaven_tree_2": ["tree_2"],
             "heaven_rail_1": ["rail"],
-            "heaven_things_3": ["lamp", "broken_pillar", "lotus_pot", "banner"],
+            "heaven_things_11": ["lamp", "broken_pillar", "lotus_pot", "banner"],
         },
         white=("broken_pillar", "fire_pillar"),
-        pale=("heaven_palace_1", "heaven_palace_2", "heaven_rail_1"),
+        pale=("heaven_palace_11", "heaven_palace_12", "heaven_rail_1"),
         strips={
             "sky": (["sky_heaven_1", "sky_heaven_2", "-sky_heaven_1", "-sky_heaven_2"], 1024, 0.0),
         },
@@ -286,9 +300,9 @@ PLACES = {
     "himalaya": Place(
         cutouts={
             "far_peaks_3": ["peaks_1"], "far_peaks_low": ["peaks_2"],
-            "herb_mountain_4": ["herb_mountain"],
+            "sumeru_12": ["herb_mountain"], "sumeru_flying": ["herb_mountain_lifted"],
             "snow_trees_3": ["tree_1", None], "snow_trees_4": ["tree_2", None],
-            "snow_hut_3": ["hut_1"], "snow_hut_4": ["hut_2"],
+            "snow_hut_11": ["hut_1"], "snow_hut_12": ["hut_2"],
             "snow_things_3": ["rock", "crystal", "herb", "berries"],
         },
         white=("herb_mountain", "tree_1", "tree_2", "hut_1", "hut_2", "rock", "crystal"),
@@ -298,16 +312,26 @@ PLACES = {
                     1024, 0.0),
             "path": (["snow_ground", "-snow_ground"], 1024, 0.8),
         }),
+    "ayodhya": Place(
+        cutouts={
+            "ayodhya_palace_11": ["palace_1"], "ayodhya_palace_12": ["palace_2"],
+            "ayodhya_street_11": ["house_1", "house_2"], "ayodhya_street_12": ["house_3", "house_4"],
+        },
+        strips={
+            "sky": (["sky_diwali_11", "sky_diwali_12", "-sky_diwali_11", "-sky_diwali_12"], 1024, 0.0),
+        },
+        hanging={"lamps": (["lamps_row_12"], 1024)},
+        tiled={"path": "path_ayodhya_11"}),
     "golden_cave": Place(cutouts={
         "jewel_tree_1": ["tree_1"], "jewel_tree_2": ["tree_2"],
-        "jewel_pavilion_1": ["pavilion_1"], "jewel_pavilion_2": ["pavilion_2"],
+        "jewel_pavilion_11": ["pavilion_1"], "jewel_pavilion_12": ["pavilion_2"],
         "jewel_things_1": ["lotus_1", "crystals_1", "pond_1", "bush_1"],
         "jewel_things_2": ["lotus_2", "crystals_2", "pond_2", "bush_2"],
     }),
     "witch_forest": Place(
         cutouts={
             "strangler_fig_1": ["tree_1"], "strangler_fig_2": ["tree_2"],
-            "witch_cave_2": ["cave"],
+            "witch_cave_12": ["cave"],
         }),
     "magic": Place(glows={
         "arrow_fire_2": "arrow_fire", "arrow_water_1": "arrow_water",
