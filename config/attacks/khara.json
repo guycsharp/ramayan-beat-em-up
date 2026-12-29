@@ -26,7 +26,7 @@
     "reaction": "knock_down"
   },
   "khara_mace_throw": {
-    "animation": "attack_2",
+    "animation": "throw",
     "delivery": "projectile",
     "damage": 13,
     "damage_type": "blunt",

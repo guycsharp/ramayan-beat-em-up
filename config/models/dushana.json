@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/viradha.glb",
-  "scale": 0.84,
-  "hue_shift_degrees": 180,
+  "file": "res://assets/models/dushana.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",

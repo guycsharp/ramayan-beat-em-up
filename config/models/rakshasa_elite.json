@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/rakshasa_grunt.glb",
-  "scale": 1.12,
-  "hue_shift_degrees": -66,
+  "file": "res://assets/models/rakshasa_elite.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",

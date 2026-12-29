@@ -1,6 +1,6 @@
 {
   "trishiras_arrow": {
-    "animation": "attack_2",
+    "animation": "throw",
     "delivery": "projectile",
     "damage": 9,
     "damage_type": "pierce",
@@ -26,5 +26,18 @@
     "depth_metres": 0.7,
     "knockback_metres": 0.6,
     "reaction": "stagger"
+  },
+  "trishiras_chop": {
+    "animation": "attack_2",
+    "delivery": "melee",
+    "damage": 14,
+    "damage_type": "blade",
+    "duration_seconds": 1.2,
+    "hit_from_seconds": 0.68,
+    "hit_to_seconds": 0.82,
+    "reach_metres": 2.1,
+    "depth_metres": 0.6,
+    "knockback_metres": 1.2,
+    "reaction": "knock_down"
   }
 }
