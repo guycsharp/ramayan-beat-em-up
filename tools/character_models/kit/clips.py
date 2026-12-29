@@ -353,8 +353,8 @@ def hurl(s):
 
 # --- complete move sets ------------------------------------------------
 def moves(stance, end="dead", lie=.16, idle_time=2.0, step=.8, **attacks):
-    """Stance name + clip functions, for example attack_1=thrust."""
-    s = STANCE[stance]
+    """Stance name (or a stance) + clip functions, for example attack_1=thrust."""
+    s = stance if isinstance(stance, dict) else STANCE[stance]
     c = dict(common(s, lie), idle=idle(s, idle_time), walk=walk(s, step))
     c.update({k: f(s) for k, f in attacks.items()})
     if end == "yield":

@@ -64,13 +64,15 @@ def hold(c, picture, side, length, grip_at, wide=1., thick=.02, bevel=.03, step=
     long: it gets its own bone, so that it can turn in the fist instead of going through the ground."""
     w = make(c.src, picture, (640, 448)) if make else Cutout(c.src, picture, (640, 448), thick=thick, bevel=bevel, step=step)
     R = c.held(side) if turn is None else c.held(side) @ turn
-    mid = np.median(w.P[np.abs(w.P[:, 1] - grip_at) < .04][:, 0])
+    near = np.abs(w.P[:, 1] - grip_at)
+    mid = np.median(w.P[near < max(.04, near.min() + 1e-6)][:, 0]) if make is None else 0.
     if long:
-        bone = "Weapon"
-        c.rig.add(bone, side + "Hand", c.grip[side])
+        bone = bone or "Weapon"
+        if bone not in c.rig.index:
+            c.rig.add(bone, side + "Hand", c.grip[side])
     c.attach(w, R, c.grip[side] - R @ [mid * length * wide, grip_at * length, 0], [length * wide, length, length], bone or side + "Hand")
     if long:
-        c.long = [(bone, c.parts[-1][1], R @ [0, 1., 0])]
+        c.long = getattr(c, "long", []) + [(bone, c.parts[-1][1], R @ [0, 1., 0])]
     return w, mid
 
 
