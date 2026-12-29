@@ -25,6 +25,14 @@ CUTOUT = (
     "Straight side view. "
 )
 HUT = STYLE.replace("no buildings, ", "") + CUTOUT
+# For walls and distant cities, which are seen straight on. It must come first to have an effect.
+FRONT = ("Architectural front elevation, orthographic, flat like a stage backdrop, the same height "
+         "from the left edge to the right edge, no perspective, no vanishing point. ")
+# Sunlight in the style brings shadows of things outside the picture, which would repeat along a path.
+GROUND = STYLE.replace(
+    "high contrast, warm sunlight from the upper left with pale yellow highlights, deep cool "
+    "blue-green shadows", "flat even overcast light without any shadows")
+
 MAGIC = (
     "Premium mobile fantasy game magic effect art, hand painted digital painting, bold stylised "
     "shapes with clear painted edges, saturated luminous colours, bright glowing core, crisp brush "
@@ -227,7 +235,7 @@ PICTURES = {
         "the top edge and along the bottom edge. No sky, no trees."),
 
     # Level 10, Kishkindha, the city of the vanaras.
-    "cliff_city": (1536, 896, HUT.replace(CUTOUT, "") +
+    "cliff_city": (1536, 896, FRONT + HUT.replace(CUTOUT, "") +
         "Isolated on a completely plain flat pure white sky. A long row of warm golden "
         "sandstone cliffs running from the left edge to the right edge, with a grand "
         "ancient Indian city of the monkey kingdom carved into them: arched doorways, "
@@ -245,7 +253,7 @@ PICTURES = {
         "full of mangoes and bananas, a tall stone oil lamp pillar with a flame, a "
         "green and gold cloth banner on a pole, a carved stone statue of a sitting "
         "monkey guard."),
-    "path_stone": (1536, 640, STYLE +
+    "path_stone": (1536, 640, GROUND +
         "Side-scrolling game ground filling the whole picture edge to edge, seen from "
         "slightly above: a wide street of old worn warm sandstone paving slabs with "
         "cracks and moss running straight and horizontal from the left edge to the "
@@ -257,10 +265,10 @@ PICTURES = {
         "One single complete ashoka tree in full bloom, slender dark trunk, dense crown "
         "of long glossy green leaves with many round clusters of bright red and orange "
         "blossoms."),
-    "garden_wall": (1536, 640, HUT +
+    "garden_wall": (1536, 640, FRONT + HUT +
         "One long continuous low palace garden wall of white and gold stone running "
         "from the left edge to the right edge, carved lotus panels, golden pointed "
-        "tips, climbing flowers. Flat straight front view."),
+        "tips, climbing flowers. "),
     "pavilion": (1152, 1024, HUT +
         "One single elegant open garden pavilion of white marble with golden domes, "
         "slender carved pillars, red silk curtains and hanging lamps."),
@@ -268,7 +276,7 @@ PICTURES = {
         "Four separate things in a row with wide empty space between them: a round "
         "marble fountain with water, a trimmed flowering bush in a golden pot, a golden "
         "peacock statue, a marble bench with flowers."),
-    "path_garden": (1536, 640, STYLE +
+    "path_garden": (1536, 640, GROUND +
         "Side-scrolling game ground filling the whole picture edge to edge, seen from "
         "slightly above: a wide garden path of pale cream marble tiles with small "
         "golden inlays and fallen red petals running straight and horizontal from the "
@@ -288,7 +296,7 @@ PICTURES = {
     "foam_edge": (1536, 512, STYLE + CUTOUT +
         "One long low continuous border of splashing turquoise sea waves with white "
         "foam and drops running from the left edge to the right edge."),
-    "path_bridge": (1536, 640, STYLE +
+    "path_bridge": (1536, 640, GROUND +
         "Side-scrolling game ground filling the whole picture edge to edge, seen from "
         "slightly above: a wide ancient causeway of big fitted grey stones and boulders "
         "with wet cracks, shells and glowing orange painted ancient symbols on a few "
@@ -297,7 +305,7 @@ PICTURES = {
         "along the bottom edge. No sky, no trees."),
 
     # Level 13, the beach of Lanka.
-    "golden_city": (1536, 896, HUT.replace(CUTOUT, "") +
+    "golden_city": (1536, 896, FRONT + HUT.replace(CUTOUT, "") +
         "Isolated on a completely plain flat pure white sky. A long low green mountain "
         "running from the left edge to the right edge with a magnificent ancient golden "
         "city on it: many golden towers, domes, spires and high walls in the hazy "
@@ -309,7 +317,7 @@ PICTURES = {
         "Four separate things in a row with wide empty space between them: an old "
         "wooden boat, a pile of big seashells and starfish, a row of sharpened wooden "
         "stakes, a bronze signal gong on a wooden frame."),
-    "path_sand": (1536, 640, STYLE +
+    "path_sand": (1536, 640, GROUND +
         "Side-scrolling game ground filling the whole picture edge to edge, seen from "
         "slightly above: wide golden beach sand with ripples, footprints, shells and "
         "small stones running straight and horizontal from the left edge to the right "
@@ -317,10 +325,10 @@ PICTURES = {
         "edge. No sky, no trees."),
 
     # Level 14, the outer walls of Lanka.
-    "city_wall": (1536, 768, HUT +
+    "city_wall": (1536, 768, FRONT + HUT +
         "One long continuous high fortress wall of golden brown stone blocks running "
         "from the left edge to the right edge, battlements, golden lion reliefs, "
-        "crimson banners. Flat straight front view."),
+        "crimson banners. "),
     "wall_tower": (1024, 1216, HUT +
         "One single massive round fortress tower of golden brown stone, golden dome, "
         "narrow windows with warm light, crimson pennant."),
@@ -344,7 +352,7 @@ PICTURES = {
         "Four separate things in a row with wide empty space between them: a golden "
         "street lamp with a flame, a market stall with a crimson cloth roof, big "
         "painted clay jars, a broken fallen golden pillar."),
-    "path_lanka": (1536, 640, STYLE +
+    "path_lanka": (1536, 640, GROUND +
         "Side-scrolling game ground filling the whole picture edge to edge, seen from "
         "slightly above: a wide royal street of dark red and golden paving stones with "
         "fine cracks running straight and horizontal from the left edge to the right "
@@ -379,7 +387,7 @@ PICTURES = {
         "with carved snakes, a stack of black pots."),
 
     # Level 19, Patala.
-    "patala_wall": (1536, 864, HUT.replace(CUTOUT, "") +
+    "patala_wall": (1536, 864, FRONT + HUT.replace(CUTOUT, "") +
         "The whole picture is filled edge to edge with the back wall of a vast "
         "underground palace hall, dark emerald and violet carved stone, giant carved "
         "snakes, pillars and arches, glowing green windows. Flat straight front view, "
@@ -394,7 +402,7 @@ PICTURES = {
         "Four separate things in a row with wide empty space between them: a carved "
         "stone snake statue, a cluster of green glowing crystals, a golden treasure "
         "chest full of jewels, a black iron brazier with green fire."),
-    "path_patala": (1536, 640, STYLE +
+    "path_patala": (1536, 640, GROUND +
         "Side-scrolling game ground filling the whole picture edge to edge, seen from "
         "slightly above: a wide polished floor of dark violet and emerald stone tiles "
         "with golden snake patterns running straight and horizontal from the left edge "
@@ -402,7 +410,7 @@ PICTURES = {
         "edge and along the bottom edge. No sky, no trees."),
 
     # Level 20, the throne room of Ravana.
-    "palace_wall": (1536, 864, HUT.replace(CUTOUT, "") +
+    "palace_wall": (1536, 864, FRONT + HUT.replace(CUTOUT, "") +
         "The whole picture is filled edge to edge with the back wall of a magnificent "
         "ancient golden throne hall, rows of carved golden pillars and arches, crimson "
         "silk curtains, jewelled panels, warm lamp light. Flat straight front view, no "
@@ -417,7 +425,7 @@ PICTURES = {
         "Four separate things in a row with wide empty space between them: a golden "
         "standing lamp with flames, a golden lion statue, a big golden vase with "
         "peacock feathers, a crimson royal parasol on a stand."),
-    "path_palace": (1536, 640, STYLE +
+    "path_palace": (1536, 640, GROUND +
         "Side-scrolling game ground filling the whole picture edge to edge, seen from "
         "slightly above: a wide mirror polished palace floor of red and black marble "
         "with golden patterns and a crimson carpet strip running straight and "

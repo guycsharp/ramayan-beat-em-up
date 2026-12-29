@@ -17,7 +17,7 @@ class Place:
     """The pictures of one place, which go into a folder of their own."""
 
     def __init__(self, cutouts=None, strips=None, faded=(), white=(), skylines=None, walls=None,
-                 glows=None, hanging=None):
+                 glows=None, hanging=None, pale=()):
         # Raw picture and the name for each separate thing in it, from left to right.
         self.cutouts = cutouts or {}
         # Paintings laid side by side, blended where they meet. "-" in front mirrors one.
@@ -27,6 +27,8 @@ class Place:
         self.faded = faded
         # These have white parts of their own.
         self.white = white
+        # Raw pictures of pale things with openings, such as marble. Only pure white is taken out.
+        self.pale = pale
         # Like strips, for paintings with an empty sky: only the sky becomes see-through.
         self.skylines = skylines or {}
         # Walls painted running into the distance, made straight. The numbers are the corners of
@@ -38,6 +40,17 @@ class Place:
         self.hanging = hanging or {}
 
 
+# Parts of raw pictures that are used as if they were pictures of their own: left, top, right and
+# bottom as shares of the whole.
+PARTS = {
+    "sea_open": ("sea_2", (0.27, 0.0, 1.0, 1.0)),
+    "sea_water": ("sea_2", (0.0, 0.62, 1.0, 1.0)),
+    "sea_rocks_a": ("sea_rocks_3", (0.0, 0.0, 0.51, 0.485)),
+    "sea_rocks_b": ("sea_rocks_3", (0.51, 0.0, 1.0, 0.485)),
+    "sea_rocks_c": ("sea_rocks_4", (0.0, 0.0, 1.0, 0.6)),
+    "sand_1": ("path_sand_3", (0.0, 0.25, 1.0, 0.75)),
+    "sand_2": ("path_sand_4", (0.0, 0.25, 1.0, 0.75)),
+}
 PLACES = {
     "forest": Place(
         cutouts={
@@ -133,6 +146,47 @@ PLACES = {
             "path": (["path_cave_1", "path_cave_2", "-path_cave_1", "-path_cave_2"], 1024, 0.9),
         },
         hanging={"stalactites": (["stalactites_1", "stalactites_2"], 1024)}),
+    "kishkindha": Place(
+        cutouts={
+            "cliff_city_3": ["cliffs_1"], "cliff_city_4": ["cliffs_2"], "cliff_city_5": ["cliffs_3"],
+            "rock_house_1": ["house_1"], "rock_house_2": ["house_2"], "rock_gate_2": ["gate"],
+            "city_things_1": ["fruit_basket", "lamp", "banner", "statue"],
+        },
+        strips={"path": (["path_stone_3", "-path_stone_3"], 1024, 0.6)}),
+    "ashoka_grove": Place(
+        cutouts={
+            "tree_ashoka_1": ["ashoka_1"], "tree_ashoka_2": ["ashoka_2"],
+            "pavilion_1": ["pavilion_1"], "pavilion_2": ["pavilion_2"],
+            "garden_things_1": ["fountain", "flower_pot", "peacock_1", "bench"],
+            "garden_things_2": [None, None, "peacock_2", None],
+            "garden_wall_2": ["wall"],
+        },
+        white=("fountain", "bench", "wall"),
+        pale=("pavilion_1", "pavilion_2"),
+        strips={"path": (["path_garden_3", "-path_garden_3"], 1024, 0.6)}),
+    "setu": Place(
+        cutouts={
+            "sea_rocks_a": ["rocks_1"], "sea_rocks_b": ["rocks_2"], "sea_rocks_c": ["rocks_3"],
+            "golden_city_1": ["lanka_1"], "golden_city_2": ["lanka_2"],
+        },
+        skylines={"sea": (["sea_open", "-sea_open"], 1536)},
+        strips={
+            "path": (["path_bridge_3", "path_bridge_4"], 1024, 0.6),
+            "water": (["sea_water", "-sea_water"], 1024, 0.6),
+        },
+        pale=("foam_edge_2",),
+        hanging={"waves": (["foam_edge_2", "-foam_edge_2"], 1024)}),
+    "lanka_beach": Place(
+        cutouts={
+            "palm_tree_1": ["palm_1"], "palm_tree_2": ["palm_2"],
+            "beach_things_1": ["boat_1", "shells_1", "spears_1", "gong_1"],
+            "beach_things_2": ["boat_2", "shells_2", "spears_2", "gong_2"],
+        },
+        white=("shells_1", "shells_2"),
+        strips={
+            "path": (["path_sand_3", "path_sand_4", "-path_sand_3", "-path_sand_4"], 1024, 0.6),
+            "sand": (["sand_1", "sand_2", "-sand_1", "-sand_2"], 1024, 0.6),
+        }),
     "magic": Place(glows={
         "arrow_fire_2": "arrow_fire", "arrow_water_1": "arrow_water",
         "arrow_wind_1": "arrow_wind", "arrow_light_1": "arrow_light",
@@ -143,6 +197,7 @@ PLACES = {
         "burst_roar_1": "burst_roar", "burst_feathers_1": "burst_feathers",
     }),
 }
+PALE_LIMITS = (246, 14)
 OVERLAP = 0.16
 FADE = 0.09
 # Below 1 lifts the shadows, like a sunnier day. The sky is bright enough already.
@@ -165,16 +220,23 @@ def fade_ends(pixels):
 
 
 def load(name):
-    image = Image.open(os.path.join(RAW, name.lstrip("-") + ".png")).convert("RGB")
+    file, shares = PARTS.get(name.lstrip("-"), (name.lstrip("-"), (0, 0, 1, 1)))
+    image = Image.open(os.path.join(RAW, file + ".png")).convert("RGB")
+    sides = [round(share * size) for share, size in zip(shares, image.size * 2)]
+    image = image.crop(sides)
     return image.transpose(Image.FLIP_LEFT_RIGHT) if name.startswith("-") else image
 
 
-def without_white(image):
+def without_white(image, lightest=234, softness=70):
     """White becomes see-through, and is taken out of the soft edges."""
     color = np.asarray(image, np.float32)
-    alpha = np.clip((234 - color.min(axis=2)) / 70, 0, 1)[..., None]
+    alpha = np.clip((lightest - color.min(axis=2)) / softness, 0, 1)[..., None]
     color = np.clip((color - 255 * (1 - alpha)) / np.maximum(alpha, 0.05), 0, 255)
     return np.dstack([sunlit(color), alpha * 255]).astype("u1")
+
+
+def without_little_white(image):
+    return without_white(image, *PALE_LIMITS)
 
 
 def without_black(image):
@@ -285,7 +347,8 @@ def joined(images):
 def prepare(place, folder):
     os.makedirs(folder, exist_ok=True)
     for raw, names in place.cutouts.items():
-        for name, part in zip(names, separate(without_white(load(raw)), len(names))):
+        limits = PALE_LIMITS if raw in place.pale else ()
+        for name, part in zip(names, separate(without_white(load(raw), *limits), len(names))):
             if name:
                 part = with_whites(part) if name in place.white else part
                 part = fade_ends(part) if name in place.faded else part
@@ -295,7 +358,8 @@ def prepare(place, folder):
     for name, settings in place.skylines.items():
         skyline(*settings).save(os.path.join(folder, name + ".png"))
     for name, settings in place.hanging.items():
-        skyline(*settings, cut_out=without_white).save(os.path.join(folder, name + ".png"))
+        pale = settings[0][0] in place.pale
+        skyline(*settings, cut_out=without_little_white if pale else without_white).save(os.path.join(folder, name + ".png"))
     for raw, name in place.glows.items():
         glow = trimmed(without_black(load(raw)))
         Image.fromarray(glow).save(os.path.join(folder, name + ".png"))
