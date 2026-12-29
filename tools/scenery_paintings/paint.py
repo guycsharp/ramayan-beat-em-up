@@ -394,10 +394,9 @@ PICTURES = {
 
     # Level 19, Patala.
     "patala_wall": (1536, 864, HALL +
-        "The whole picture is filled edge to edge with the back wall of a vast "
-        "underground palace hall, dark emerald and violet carved stone, giant carved "
-        "snakes, pillars and arches, glowing green windows. Flat straight front view, "
-        "no perspective, no floor visible, evenly lit from left to right."),
+        "A flat ornamental wall panel pattern: dark emerald and violet carved stone "
+        "blocks, evenly spaced pillars wrapped by golden snakes, cobra reliefs with "
+        "glowing green gems between them, the same from left to right."),
     "patala_pillar": (1024, 1216, HUT +
         "One single tall thick underground pillar of dark violet stone wrapped by a "
         "carved golden snake, glowing green gems."),
@@ -417,10 +416,9 @@ PICTURES = {
 
     # Level 20, the throne room of Ravana.
     "palace_wall": (1536, 864, HALL +
-        "The whole picture is filled edge to edge with the back wall of a magnificent "
-        "ancient golden throne hall, rows of carved golden pillars and arches, crimson "
-        "silk curtains, jewelled panels, warm lamp light. Flat straight front view, no "
-        "perspective, no floor visible, evenly lit from left to right."),
+        "A flat ornamental wall panel pattern: evenly spaced round golden pillars with "
+        "lotus capitals, equal panels of deep crimson cloth between them, a golden "
+        "lotus in a golden pointed frame on each, the same from left to right."),
     "throne": (1152, 1152, HUT +
         "One single enormous empty golden throne with a high back of ten carved crowned "
         "demon faces in a wide fan, crimson cushions, jewels, three steps."),

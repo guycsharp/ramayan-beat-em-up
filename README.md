@@ -48,7 +48,7 @@ With the game window in front, F5 reloads the config files without a restart. A 
 - **Menus:** difficulty and sound are in the start menu. Escape pauses a level.
 - **Phones:** a stick and buttons are drawn on the screen of a device with touch.
 - **Sound:** effects for every attack, hit and magic, and seven pieces of music. A script makes all of it, so no recording of anyone else is used.
-- **Stand-ins:** enemies without a model of their own borrow another one in a different colour. In `config/models/`, `file`, `scale` and `hue_shift_degrees` say which. Places that are not painted yet borrow the scenery of another level.
+- **Stand-ins:** enemies without a model of their own borrow another one in a different colour. In `config/models/`, `file`, `scale` and `hue_shift_degrees` say which.
 
 Progress is kept in `progress.json` in the game's user folder (in Godot: **Project > Open User Data Folder**). Delete it to start afresh.
 

@@ -49,6 +49,9 @@ PARTS = {
     "sea_rocks_b": ("sea_rocks_3", (0.51, 0.0, 1.0, 0.485)),
     "sea_rocks_c": ("sea_rocks_4", (0.0, 0.0, 1.0, 0.6)),
     "street": ("path_lanka_4", (0.0, 0.25, 1.0, 0.75)),
+    "palace_bays": ("palace_wall_8", (0.0345, 0.0, 0.9635, 1.0)),
+    "palace_floor": ("path_palace_3", (0.0, 0.25, 1.0, 0.7)),
+    "patala_floor": ("path_patala_3", (0.0, 0.25, 1.0, 0.68)),
     "sand_1": ("path_sand_3", (0.0, 0.25, 1.0, 0.75)),
     "sand_2": ("path_sand_4", (0.0, 0.25, 1.0, 0.75)),
 }
@@ -197,7 +200,8 @@ PLACES = {
             "great_gate_3": ["gate_1"], "great_gate_4": ["gate_2"],
             "lanka_houses_1": ["house_1", "house_2"], "lanka_houses_2": ["house_3", None],
             "lanka_tower_1": ["tower_1"], "lanka_tower_2": ["tower_2"],
-            "burning_houses_2": ["burning_house_1", "burning_house_2"],
+            "burning_houses_3": ["burning_house_1", None],
+            "burning_houses_4": ["burning_house_2", None],
             "rubble_1": ["rubble", "burning_beams", "lion", "burnt_cart"],
             "street_things_1": ["street_lamp", "stall_1", "jars", "broken_pillar"],
             "street_things_2": [None, "stall_2", None, "pillar"],
@@ -208,10 +212,33 @@ PLACES = {
             "street": (["street", "-street"], 1024, 0.9),
         }),
     "nikumbhila": Place(cutouts={
-        "shrine_1": ["shrine_1"], "shrine_2": ["shrine_2"],
+        "shrine_3": ["shrine_1"], "shrine_4": ["shrine_2"],
         "ritual_fire_1": ["fire_1"], "ritual_fire_2": ["fire_2"],
         "grove_things_1": ["trident", "candles", "snake_pillar", "cauldron"],
     }),
+    "patala": Place(
+        cutouts={
+            "patala_pillar_1": ["pillar_1"], "patala_pillar_2": ["pillar_2"],
+            "ritual_lamp_1": ["lamp"],
+            "patala_things_1": ["snake_1", "crystals", "treasure", "green_fire"],
+            "patala_things_2": ["snake_2", None, None, None],
+        },
+        strips={
+            "wall": (["patala_wall_4", "-patala_wall_4"], 1536, 0.6),
+            "path": (["path_patala_3", "-path_patala_3"], 1024, 0.8),
+            "floor": (["patala_floor", "-patala_floor"], 1024, 0.8),
+        }),
+    "palace": Place(
+        cutouts={
+            "palace_bays": ["wall"], "throne_2": ["throne"],
+            "palace_pillar_1": ["pillar_1"], "palace_pillar_2": ["pillar_2"],
+            "palace_things_1": ["torch", "lion_1", "peacock_vase", "parasol"],
+            "palace_things_2": [None, "lion_2", None, None],
+        },
+        strips={
+            "path": (["path_palace_3", "-path_palace_3"], 1024, 0.8),
+            "floor": (["palace_floor", "-palace_floor"], 1024, 0.8),
+        }),
     "magic": Place(glows={
         "arrow_fire_2": "arrow_fire", "arrow_water_1": "arrow_water",
         "arrow_wind_1": "arrow_wind", "arrow_light_1": "arrow_light",
