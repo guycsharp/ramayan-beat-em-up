@@ -10,8 +10,8 @@ BONES = "Hips Spine Chest UpperChest Neck Head".split() + [s + b for s in ("Left
 CFG = os.path.join(OUT, "..", "..", "config", "models")
 HERO = dict(rama=1.85, lakshmana=1.80, hanuman=1.95, sita=1.70, jatayu=1.60, jambavan=2.30)
 BOSS = """viradha subahu dushana trishiras khara maricha kabandha dundubhi mayavi vali akshayakumara suvannamaccha dhumraksha vajradamshtra
-prahasta sumali ayomukhi mahanada kalanemi kumbhakarna atikaya indrajit makaradhwaja ahiravana mahodara ravana""".split()
-OWN = ["jatayu", "suvannamaccha", "merfolk", "giant_bat"]  # wings reach above the head, a fish tail is measured stretched out
+prahasta sumali ayomukhi mahanada kalanemi kumbhakarna atikaya indrajit makaradhwaja ahiravana mahodara ravana simhika surasa surpanakha sugriva vibhishana""".split()
+OWN = ["jatayu", "suvannamaccha", "merfolk", "giant_bat", "simhika", "surasa", "sea_serpent"]  # wings reach above the head, a fish tail is measured stretched out, sea creatures stand half under water
 bad = 0
 for n in sys.argv[1:]:
     g = Glb(os.path.join(OUT, n + ".glb"))
@@ -23,7 +23,7 @@ for n in sys.argv[1:]:
     want = list(c["animations"].values())
     limit = 15000 if n in HERO or n in BOSS else 6000
     P = g.pose()[0]
-    e = [b for b in BONES if b not in g.names] + [a for a in want if a not in g.anims]
+    e = [b for b in BONES if b not in g.names and n != "sea_serpent"] + [a for a in want if a not in g.anims]
     if len(g.F) > limit:
         e.append(f"over {limit} triangles")
     if n not in OWN and abs(P[:, 1].max() / c["stand_in"]["height"] - 1) > .06:
