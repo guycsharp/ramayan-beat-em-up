@@ -40,6 +40,8 @@ if __name__ == "__main__":
     length = float(sys.argv[1]) if len(sys.argv) > 1 else 7.
     r = raw(os.path.join(HERE, "sources", "vimana", "body.glb"))
     P, F, UV = r["P"].copy(), r["F"], r["UV"]
+    if np.ptp(P[:, 0]) > np.ptp(P[:, 2]):  # sculpted with the swan's head to -X
+        P = np.c_[P[:, 2], P[:, 1], -P[:, 0]]
     P[:, 0] -= (P[:, 0].min() + P[:, 0].max()) / 2
     P[:, 1] -= P[:, 1].min()
     P *= length / np.ptp(P[:, 2])

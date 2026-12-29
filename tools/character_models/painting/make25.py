@@ -14,5 +14,5 @@ if __name__ == "__main__":
             g["b"] = N("RemoveBackground", bg_removal_model=["bl", 0], image=["i", 0]); g["m"] = N("MaskToImage", mask=["b", 0]); g["s"] = N("SaveImage", images=["m", 0], filename_prefix=n + "_mask"); jobs.append((n, submit(g)))
     else:
         for n in sys.argv[2:] or ("simhika", "surasa", "surpanakha", "sugriva", "vibhishana", "sea_serpent"):
-            shutil.copy(D + n + ".png", f"cin/m_{n}.png"); jobs.append((n, submit(model(f"m_{n}.png", "t_" + n, faces=5900 if n == "sea_serpent" else 12000))))
+            shutil.copy(D + n + ".png", f"cin/m_{n}.png"); jobs.append((n, submit(model(f"m_{n}.png", "t_" + n, faces={"sea_serpent": 5900, "vimana": 16000}.get(n, 12000)))))
     for n, j in jobs: t = time.time(); r = wait(j, 1500); print(n, r and r["status"]["status_str"], round(time.time() - t), flush=True)

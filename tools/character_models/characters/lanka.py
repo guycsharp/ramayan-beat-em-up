@@ -2,6 +2,8 @@
 import copy
 import os
 import numpy as np
+from PIL import Image
+from scipy.ndimage import distance_transform_edt
 from kit import clips as k
 from kit.field import rot
 from kit.turned import Turned
@@ -48,6 +50,31 @@ def akshayakumara():
                       attack_3=lambda s: timed(k.thrust(s), .8, (.44, .40), (.60, .52)), throw=lambda s: spell(s, .9, .52)), w
 
 
+def _buckle(b, src, at=(-.009, .427), size=.076, rim=.140, bulge=.022):
+    """A round sun buckle laid over the front of the belt."""
+    im = np.asarray(Image.open(os.path.join(src, "buckle.png")).convert("RGB"), float) / 255
+    off = lambda p: (p[:, :2] - at) / size
+    d = off(b.P)
+    r = np.hypot(*d.T)
+    on = (r < 1.0) & (b.P[:, 2] > .05)
+    b.P[on, 2] = rim + bulge * (1 - r[on] ** 2)
+    b.N[on] = np.c_[d[on] * .5, np.ones(on.sum())]
+    b.N[on] /= np.linalg.norm(b.N[on], axis=1, keepdims=True)
+    d = off(b.pos)
+    t = (np.hypot(*d.T) < 1.02) & (b.pos[:, 2] > .05)
+    h, w = im.shape[:2]
+    x, y = np.clip((d[t] * [.49, -.49] + .5) * [w, h], 0, [w - 1, h - 1]).astype(int).T
+    flat = b.img.reshape(-1, 3)
+    c = flat[b.ids]
+    old = (c.min(1) > .3) & (c[:, 0] - c[:, 2] > .08) & (c[:, 0] - c[:, 2] < .35) & (b.pos[:, 1] > .47) & (np.hypot(*d.T) < 1.6) & (b.pos[:, 2] > .05)
+    flat[b.ids[old]] = c[old] * [.32, .36, .42]  # what is left of the bone colour behind it
+    flat[b.ids[t]] = im[y, x]
+    full = np.zeros(len(flat), bool)
+    full[b.ids] = True
+    _, ix = distance_transform_edt(~full.reshape(b.img.shape[:2]), return_indices=True)
+    b.img = b.img[ix[0], ix[1]]
+
+
 def dhumraksha():
     """Smoke eye: grey skin, iron and orange, a glowing mace. cast breathes out the smoke at .64 of 1.1 s."""
     J = dict(Hips=(0, .425), Spine=(0, .48), Chest=(0, .54), UpperChest=(0, .60), Neck=(0, .69), Head=(0, .73), Shoulder=(.07, .66), UpperArm=(.180, .645),
@@ -58,6 +85,7 @@ def dhumraksha():
                  cloth=lambda P, c: (P[:, 1] > .22) & (P[:, 1] < .48),
                  sash=lambda P, c: (ax(P) < .060) & (P[:, 2] > .09) & (P[:, 1] < .36) & (P[:, 1] > .13), hem=.15,
                  plates=lambda P, c: (ax(P) > .125) & (ax(P) < .285) & (P[:, 1] > .632 + .12 * np.maximum(.2 - ax(P), 0)))
+    _buckle(c.part, c.src)
     hold(c, "mace", "Right", 1.45, .17, thick=.055, bevel=.05, long=True)
     return c, k.moves("club", lie=.42, step=.95, idle_time=2.3, attack_1=lambda s: sweep(s, .95, .47, .62), attack_2=lambda s: smash(s, 1.2, .66), cast=lambda s: spell(s, 1.1, .64)), w
 
