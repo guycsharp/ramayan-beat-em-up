@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/rakshasa_torch_thrower.glb",
-  "scale": 1.02,
-  "hue_shift_degrees": -140,
+  "file": "res://assets/models/sorcerer.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",
