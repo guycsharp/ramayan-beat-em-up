@@ -29,7 +29,7 @@ func _init(definition: ModelDefinition) -> void:
 func attach_to(actor: Actor) -> void:
 	actor.add_child(self)
 	_actor = actor
-	ContactShadow.new().attach_to(actor, _height)
+	ContactShadow.new().attach_to(actor, _height, actor.definition.body_metres)
 	actor.animation_requested.connect(_body.play)
 	actor.faced.connect(_on_faced)
 	actor.resized.connect(func(factor: float) -> void: scale = Vector3.ONE * factor)

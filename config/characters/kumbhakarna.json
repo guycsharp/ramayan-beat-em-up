@@ -13,6 +13,7 @@
       "blunt": 0.2
     }
   },
+  "body_metres": 0.4,
   "combo": [
     "kumbhakarna_swat",
     "kumbhakarna_stamp",

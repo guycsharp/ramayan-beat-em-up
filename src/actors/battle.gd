@@ -57,5 +57,6 @@ func surroundings_of(actor: Actor) -> Surroundings:
 			nearest = distance
 			result.has_target = true
 			result.target_position = opponent.ground_position()
+			result.reach = actor.combo.next_reach() + Vector2(opponent.definition.body_metres, 0.0)
 			result.target_can_be_hit = opponent.can_be_hit()
 	return result

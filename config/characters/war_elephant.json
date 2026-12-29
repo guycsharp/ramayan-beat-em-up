@@ -13,6 +13,7 @@
       "blunt": 0.2
     }
   },
+  "body_metres": 1.3,
   "combo": [
     "war_elephant_charge",
     "war_elephant_stamp"

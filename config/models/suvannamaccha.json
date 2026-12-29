@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/sita.glb",
-  "scale": 1.12,
-  "hue_shift_degrees": 40,
+  "file": "res://assets/models/suvannamaccha.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",
@@ -11,7 +10,7 @@
     "knocked_down": "knocked_down",
     "get_up": "get_up",
     "dead": "dead",
-    "yield": "hurt"
+    "yield": "yield"
   },
   "stand_in": {
     "height": 1.9,

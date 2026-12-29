@@ -10,11 +10,11 @@ const SHAPE := Vector2(1.5, 0.75)
 var _actor: Node3D
 
 
-## height is how tall the character is.
-func attach_to(actor: Node3D, height: float) -> void:
+## height is how tall the character is, and body_metres how far a long body sticks out.
+func attach_to(actor: Node3D, height: float, body_metres := 0.0) -> void:
 	_actor = actor
 	var plane := PlaneMesh.new()
-	plane.size = SHAPE * height / 1.85
+	plane.size = SHAPE * height / 1.85 + Vector2(body_metres, 0.0)
 	mesh = plane
 	var look := ShaderMaterial.new()
 	look.shader = SHADER

@@ -257,6 +257,8 @@ func _load_character(file: String, result: ConfigResult) -> void:
 		character.magic.append(StringName(magic_id))
 	if reader.has("fury"):
 		character.fury = _read_fury(reader.section("fury"))
+	if reader.has("body_metres"):
+		character.body_metres = reader.number("body_metres")
 	if reader.has("unseen_beyond_metres"):
 		character.unseen_beyond_metres = reader.number("unseen_beyond_metres")
 	if reader.has("on_defeat"):

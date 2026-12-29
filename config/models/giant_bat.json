@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/jatayu.glb",
-  "scale": 0.55,
-  "hue_shift_degrees": -90,
+  "file": "res://assets/models/giant_bat.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",

@@ -21,6 +21,7 @@ Move with W A S D or the arrow keys, jump with Space, attack with J, and use mag
 | Attacks that charge forward, shake the ground or fire several shots | `lunge_metres`, `"delivery": "shockwave"` and `projectile_count` in `config/attacks/` |
 | What a boss does when badly hurt | `fury` in `config/characters/` |
 | Who gives up instead of dying, and who hides until you are near | `on_defeat` and `unseen_beyond_metres` in `config/characters/` |
+| How far a long body can be hit in front and behind | `body_metres` in `config/characters/` |
 | Gravity, combo timing, knockdown time, what fruit gives, what each difficulty does | `config/balance.json` |
 | Playable heroes, the first difficulty and the ending | `config/game.json` |
 | Who plays a level in story mode | `story_hero` in its file in `config/levels/` |

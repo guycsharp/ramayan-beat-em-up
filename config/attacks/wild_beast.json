@@ -7,10 +7,10 @@
     "duration_seconds": 0.9,
     "hit_from_seconds": 0.45,
     "hit_to_seconds": 0.59,
-    "reach_metres": 1.0,
+    "reach_metres": 1.5,
     "depth_metres": 0.6,
     "knockback_metres": 0.6,
     "reaction": "stagger",
-    "lunge_metres": 1.7
+    "lunge_metres": 1.2
   }
 }

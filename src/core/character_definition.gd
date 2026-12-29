@@ -22,6 +22,8 @@ var combo: Array[StringName] = []
 var magic: Array[StringName] = []
 ## Null for someone who fights the same way to the end.
 var fury: FuryDefinition
+## How far a long body, such as an elephant's, sticks out in front and behind. It can be hit there.
+var body_metres := 0.0
 ## Farther than this from an opponent only the shadow can be seen. 0 for someone always in sight.
 var unseen_beyond_metres := 0.0
 ## Kneels and gives up instead of dying.

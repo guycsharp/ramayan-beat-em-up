@@ -25,7 +25,7 @@ func strike() -> void:
 func _reaches(target: Actor) -> bool:
 	var offset := target.position - _actor.position
 	return (
-		absf(offset.x) <= _attack.reach_metres
+		absf(offset.x) <= _attack.reach_metres + target.definition.body_metres
 		and absf(offset.z) <= _attack.depth_metres
 		and offset.y < JUMP_OVER_HEIGHT
 	)

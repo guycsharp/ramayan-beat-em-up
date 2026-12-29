@@ -10,6 +10,7 @@
     "hits_to_stagger": 2,
     "resistances": {}
   },
+  "body_metres": 0.4,
   "combo": [
     "maricha_deer_charge",
     "maricha_deer_kick"

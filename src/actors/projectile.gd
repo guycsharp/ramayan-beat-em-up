@@ -54,7 +54,7 @@ func advance(delta: float) -> void:
 
 func _touches(target: Actor) -> bool:
 	return (
-		absf(target.position.x - position.x) <= HIT_RADIUS
+		absf(target.position.x - position.x) <= HIT_RADIUS + target.definition.body_metres
 		and absf(target.position.z - position.z) <= _attack.depth_metres
 		and target.position.y < JUMP_OVER_HEIGHT
 	)

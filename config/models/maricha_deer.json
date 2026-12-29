@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/jatayu.glb",
-  "scale": 0.72,
-  "hue_shift_degrees": 45,
+  "file": "res://assets/models/maricha_deer.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",

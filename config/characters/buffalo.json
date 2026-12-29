@@ -12,6 +12,7 @@
       "blade": 0.2
     }
   },
+  "body_metres": 0.7,
   "combo": [
     "buffalo_charge"
   ],

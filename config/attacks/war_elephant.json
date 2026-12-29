@@ -5,13 +5,13 @@
     "damage": 15,
     "damage_type": "blunt",
     "duration_seconds": 1.5,
-    "hit_from_seconds": 0.75,
-    "hit_to_seconds": 0.98,
-    "reach_metres": 1.8,
+    "hit_from_seconds": 0.68,
+    "hit_to_seconds": 0.84,
+    "reach_metres": 2.8,
     "depth_metres": 0.6,
     "knockback_metres": 1.8,
     "reaction": "knock_down",
-    "lunge_metres": 3.0
+    "lunge_metres": 1.6
   },
   "war_elephant_stamp": {
     "animation": "attack_3",
@@ -21,7 +21,7 @@
     "duration_seconds": 1.4,
     "hit_from_seconds": 0.84,
     "hit_to_seconds": 0.98,
-    "reach_metres": 3.0,
+    "reach_metres": 3.4,
     "depth_metres": 3.2,
     "knockback_metres": 1.2,
     "reaction": "knock_down"

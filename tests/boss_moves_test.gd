@@ -44,6 +44,19 @@ func test_a_charge_carries_the_attacker_forward() -> void:
 	_free_actors()
 
 
+func test_a_long_body_can_be_hit_at_its_head() -> void:
+	var elephant := _spawn(&"war_elephant", 2.4)
+	_boss.position.x = 8.0
+	var attack := Intent.new()
+	attack.attack = true
+	_hero.advance(attack, TICK)
+	for tick in 24:
+		_hero.advance(Intent.new(), TICK)
+	check(elephant.health.is_hurt(), "the elephant's head was out of reach")
+	elephant.free()
+	_free_actors()
+
+
 func test_a_boss_grows_furious_once() -> void:
 	var count := [0]
 	_boss.enraged.connect(func() -> void: count[0] += 1)

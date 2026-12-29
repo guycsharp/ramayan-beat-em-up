@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/jambavan.glb",
-  "scale": 0.62,
-  "hue_shift_degrees": -20,
+  "file": "res://assets/models/wild_beast.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",

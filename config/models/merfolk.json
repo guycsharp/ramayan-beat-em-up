@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/rakshasa_grunt.glb",
-  "scale": 0.92,
-  "hue_shift_degrees": 120,
+  "file": "res://assets/models/merfolk.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",
@@ -10,7 +9,7 @@
     "knocked_down": "knocked_down",
     "get_up": "get_up",
     "dead": "dead",
-    "yield": "hurt"
+    "yield": "yield"
   },
   "stand_in": {
     "height": 1.7,
