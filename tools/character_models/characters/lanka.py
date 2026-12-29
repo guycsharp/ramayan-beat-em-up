@@ -90,6 +90,13 @@ def prahasta():
     return c, k.moves("club", lie=.42, step=1.0, idle_time=2.4, attack_1=lambda s: sweep(s, .95, .47, .62), attack_2=lambda s: smash(s, 1.2, .66)), w
 
 
+def _past_belly(clip):
+    """A hand that crosses the body swings out in front of a big belly, not through it."""
+    loop, keys = clip
+    far = lambda v: (v[0] * .45, v[1] * .5, max(v[2], .90)) if v[0] < .12 and v[2] > 0 else v
+    return loop, [(t, {**d, **{h: far(d[h]) for h in ("rh", "lh") if h in d}}) for t, d in keys]
+
+
 def kumbhakarna():
     """The sleeping giant: bare hands big enough to pick up a horse. stamp is an extra move, lands at 1.0 of 1.6 s."""
     J = dict(Hips=(0, .355), Spine=(0, .42), Chest=(0, .49), UpperChest=(0, .565), Neck=(0, .665), Head=(0, .71), Shoulder=(.085, .655), UpperArm=(.235, .640),
@@ -99,7 +106,7 @@ def kumbhakarna():
                  head=lambda P, c: (P[:, 1] > .765) | (P[:, 1] > .695) & (ax(P) < .165) & (P[:, 2] > -.02) | beard(P, c),
                  cloth=lambda P, c: (P[:, 1] > .18) & (P[:, 1] < .39) & (ax(P) < .29) | (P[:, 1] > .07) & (P[:, 1] < .25) & (P[:, 2] < -.12),
                  sash=lambda P, c: (ax(P) < .080) & (P[:, 2] > .10) & (P[:, 1] < .27) & (P[:, 1] > .08), hem=.10)
-    return c, k.moves("fist", lie=.56, step=1.3, idle_time=3.0, attack_1=lambda s: swipe(s, 1.2, .60, .78), attack_2=lambda s: pound(s, 1.6, 1.0), stamp=lambda s: _stamp(s, 1.6, 1.0)), w
+    return c, k.moves("fist", lie=.56, step=1.3, idle_time=3.0, attack_1=lambda s: _past_belly(swipe(s, 1.2, .60, .78)), attack_2=lambda s: pound(s, 1.6, 1.0), stamp=lambda s: _stamp(s, 1.6, 1.0)), w
 
 
 def _dark_back(c, met, pos, n):
@@ -177,7 +184,7 @@ def mahodara():
                  head=lambda P, c: (P[:, 1] > .735) | (P[:, 1] > .69) & (ax(P) < .095) & (P[:, 2] > .02),
                  cloth=lambda P, c: (P[:, 1] > .18) & (P[:, 1] < .44) & (ax(P) < .29),
                  sash=lambda P, c: (ax(P) < .080) & (P[:, 2] > .10) & (P[:, 1] < .27) & (P[:, 1] > .10), hem=.12)
-    return c, k.moves("fist", lie=.48, idle_time=2.3, attack_1=lambda s: swipe(s, .7, .35, .45), attack_2=lambda s: swipe(s, .7, .35, .45, "l"), attack_3=roll), w
+    return c, k.moves("fist", lie=.48, idle_time=2.3, attack_1=lambda s: _past_belly(swipe(s, .7, .35, .45)), attack_2=lambda s: _past_belly(swipe(s, .7, .35, .45, "l")), attack_3=roll), w
 
 
 class _Head:

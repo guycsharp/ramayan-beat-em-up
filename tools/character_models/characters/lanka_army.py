@@ -1,7 +1,6 @@
 """Ordinary enemies of levels 6 to 20 that walk on two legs. Original designs from the traditional descriptions."""
 import numpy as np
 from kit import clips as k
-from kit.turned import Turned
 from ._rakshasa import demon, hold, timed, sweep, swipe, smash, spell
 from .level6_9 import back, furry_tail
 
@@ -66,7 +65,7 @@ def sorcerer():
 def cave_demon():
     """Stone skinned demon of the cave with fists like boulders."""
     J = dict(Hips=(0, .415), Spine=(0, .49), Chest=(0, .57), UpperChest=(0, .66), Neck=(0, .745), Head=(0, .785), Shoulder=(.10, .75), UpperArm=(.270, .735),
-             LowerArm=(.350, .545), Hand=(.392, .375), UpperLeg=(.09, .32), LowerLeg=(.150, .17), Foot=(.165, .075), Toes=(.195, .020))
+             LowerArm=(.335, .545), Hand=(.392, .375), UpperLeg=(.09, .32), LowerLeg=(.150, .17), Foot=(.165, .075), Toes=(.195, .020))
     c, w = demon("cave_demon", 1.8, J, (.385, .265), reach=.145, cuff=.04, paw=True,
                  head=lambda P, c: (P[:, 1] > .80) & (ax(P) < .165) & (P[:, 1] > .80 + .55 * np.maximum(ax(P) - .10, 0)) | (P[:, 1] > .735) & (ax(P) < .09) & (P[:, 2] > .06),
                  cloth=lambda P, c: (P[:, 1] > .24) & (P[:, 1] < .46) & (ax(P) < .235),
@@ -105,6 +104,6 @@ def vanara_guard():
                  cloth=lambda P, c: (P[:, 1] > .24) & (P[:, 1] < .44),
                  sash=lambda P, c: (ax(P) < .062) & (P[:, 2] > .08) & (P[:, 1] < .36) & (P[:, 1] > .15), hem=.16,
                  plates=lambda P, c: (ax(P) > .108) & (ax(P) < .245) & (P[:, 1] > .575) & (c[:, 0] > c[:, 2] * 1.35) & (dark(c) > .2))
-    hold(c, "mace", "Right", .98, .18, make=lambda *a: Turned(*a, sides=8, rings=18), long=True)
+    hold(c, "mace", "Right", .98, .18, thick=.07, bevel=.06, step=.06, long=True)
     _tail(c, H, .38)
     return c, k.moves("club", end="yield", lie=.36, attack_1=lambda s: sweep(s, .8, .40, .52), attack_3=lambda s: timed(k.leap_slam(s), .9, (.448, .45))), w

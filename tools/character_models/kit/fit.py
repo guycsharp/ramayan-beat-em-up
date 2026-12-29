@@ -36,14 +36,15 @@ def arm_masks(P, j, head, reach, m, grip=None):
     near = np.linalg.norm(Q - a - t[:, None] * u, axis=1)
     arm = smoothstep(-m, m, t) * (1 - smoothstep(reach, reach * 1.2, near)) * (1 - head)
     arm = arm * np.maximum(smoothstep(a[0] - .006, a[0] + .014, Q[:, 0]), smoothstep(a[1] - .07, a[1] - .04, Q[:, 1]))
+    low = .29 if grip is None else min(.29, grip[1] - .16)
     # everything out past the elbow is arm, however big the fist
-    arm = np.maximum(arm, smoothstep(b[0] - .01, b[0] + .03, Q[:, 0]) * (Q[:, 1] > .29) * (1 - head))
+    arm = np.maximum(arm, smoothstep(b[0] - .01, b[0] + .03, Q[:, 0]) * (Q[:, 1] > low) * (1 - head))
     l1, l2 = np.linalg.norm(b - a), np.linalg.norm(h - b)
     parts = limb(t, [l1, l1 + l2], .02)
     if grip is not None:  # a hanging paw: everything past the wrist, seen along the paw itself, is hand
         k = smoothstep(-.012, .012, (Q - h) @ unit(np.asarray(grip) - h)) * smoothstep(l1 * .9, l1 * 1.1, t)
         parts = [parts[0] * (1 - k), (parts[1] + parts[2]) * (1 - k), k]
-        arm = np.maximum(arm, k * smoothstep(b[0] - .055, b[0] - .045, Q[:, 0]) * (Q[:, 1] > .29) * (1 - head))
+        arm = np.maximum(arm, k * smoothstep(b[0] - .055, b[0] - .045, Q[:, 0]) * (Q[:, 1] > low) * (1 - head))
     return arm, parts
 
 
