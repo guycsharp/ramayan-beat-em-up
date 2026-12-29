@@ -1,9 +1,11 @@
 """Four-legged animals. They use the humanoid bone names: arms are front legs, legs are hind legs."""
 import numpy as np
+from scipy.spatial.transform import Rotation
 from scipy.interpolate import PchipInterpolator, CubicSpline
 from .body import Figure
 from .field import rot
-from .pose import FPS, frame, two_bone, swing, bake
+from .pose import FPS, two_bone, swing, bake
+from .steady import Steady, limb, LEG
 from .sculpt import smoothstep
 from .sculptfig import SculptFigure
 
@@ -59,6 +61,15 @@ class Beast(SculptFigure):
         for k in BASE:
             Y = np.array([r[k] for r in rows], float)
             q[k] = CubicSpline(times, Y, bc_type="periodic")(x) if loop and len(times) > 2 else PchipInterpolator(times, Y)(x)
+        st = Steady(loop)
+        for stage in ("bend", "done"):
+            st.begin(stage)
+            G, T = self._solve(q, n, st)
+            st.end()
+        swing(self.rig, G, T, loop, self.u * .5)
+        return G, T
+
+    def _solve(self, q, n, st):
         r, I, H = self.rig, self.rig.index, self.H
         rest, nb = np.array(r.pos), len(r.names)
         G, T = np.zeros((n, nb, 3, 3)), np.zeros((n, nb, 3))
@@ -92,17 +103,18 @@ class Beast(SculptFigure):
                 foot = (p2 + g[c] * [k, 1, 1] * H) * (1 - s) + (A + G[f, pr] @ (p2 - p0 + g[c] * [k, 1, 1] * H)) * s
                 base = np.array([0, 0, 1. if a == "UpperArm" else -1.])
                 pole = G[f, pr] @ base
-                E, F = two_bone(A, foot, l1, l2, pole)
-                put(side + a, frame(E - A, pole) @ frame(p1 - p0, base).T, A)
-                put(side + b, frame(F - E, pole) @ frame(p2 - p1, base).T, E)
+                E, F, R1, R2 = limb(st, side + a, f, G[f, pr], (p0, p1, p2), base, A, foot, pole, LEG, two_bone)
+                put(side + a, R1, A)
+                put(side + b, R2, E)
                 flat = rot(g[c + "t"][0], 0, 0)
-                put(side + e, G[f, pr] @ flat if s > .5 else flat, F)
+                # from standing on the ground to moving with the body, by way of the shortest turn
+                K = Rotation.from_matrix(G[f, pr]).as_rotvec() * s
+                put(side + e, Rotation.from_rotvec(K).as_matrix() @ flat, F)
             for b in r.names:
                 if b not in done:
                     put(b, G[f, r.parent[I[b]]])
             Rr = rot(*g["root"])
             G[f], T[f] = Rr @ G[f], T[f] @ Rr.T
-        swing(r, G, T, loop, self.u * .5)
         return G, T
 
 

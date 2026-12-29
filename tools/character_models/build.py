@@ -5,7 +5,7 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.normpath(os.path.join(HERE, "..", "..", "assets", "models"))
+OUT = os.environ.get("MODELS_OUT") or os.path.normpath(os.path.join(HERE, "..", "..", "assets", "models"))
 
 
 def registry():

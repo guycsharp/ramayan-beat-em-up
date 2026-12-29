@@ -2,6 +2,7 @@
 import numpy as np
 from scipy.interpolate import PchipInterpolator, CubicSpline
 from .field import rot
+from .steady import Steady, limb, arc, turn, angle, soft, directions, clear_of_shoulder, ARM, LEG, WRIST
 
 FPS = 30
 BASE = dict(
@@ -55,6 +56,18 @@ def two_bone(a, t, l1, l2, pole):
 
 def solve(rig, keys, loop, u, grip=None, feet=True, extra=()):
     q, n = sample(keys, loop, extra)
+    for c in "rl":
+        q[c + "w"] = directions(q[c + "w"], loop)
+        q[c + "h"] = clear_of_shoulder(q[c + "h"])
+    st = Steady(loop)
+    for stage in st.STAGES:
+        st.begin(stage)
+        G, T = _solve(rig, q, n, u, grip, feet, st)
+        st.end()
+    return G, T, q
+
+
+def _solve(rig, q, n, u, grip, feet, st):
     nb = len(rig.names)
     has = lambda b: b in rig.index
     rest = np.array(rig.pos)
@@ -106,19 +119,16 @@ def solve(rig, keys, loop, u, grip=None, feet=True, extra=()):
                 Rh = np.stack([xh, np.cross(W, xh), W], 1)
                 tgt = tgt * (1 - w2) + (rp + rw * g["off"][0] * u - Rh @ gl) * w2
             pole = Rc @ (g[c + "e"] * m)
-            E, H = two_bone(A, tgt, l1, l2, pole)
-            R1 = frame(E - A, pole) @ frame(la - ua, np.array([0, 0, -1.])).T
-            R2 = frame(H - E, pole) @ frame(hh - la, np.array([0, 0, -1.])).T
+            E, H, R1, R2 = limb(st, side + "Arm", f, Rc, (ua, la, hh), np.array([0, 0, -1.]), A, tgt, pole, ARM, two_bone)
             put(side + "UpperArm", R1, A)
-            d = unit(H - E)
-            xh = d - W * (d @ W)
-            xh = unit(xh) if np.linalg.norm(xh) > .05 else unit(R2 @ np.array([k, 0, 0]) - W * (R2 @ np.array([k, 0, 0]) @ W) + 1e-3)
-            X = xh * k
-            Rh = np.stack([X, np.cross(W, X), W], 1)
+            # the hand points as asked, and rolls about that direction to line up with the forearm
+            Rh = st.carry(side, R2, W)
+            roll, trust = angle(Rh[:, 0] * k, H - E, W)
+            Rh = turn(W, st("roll", side, f, roll, trust)) @ Rh
             # share the wrist twist with the forearm
-            rel = R2.T @ Rh
-            z = rel @ np.array([0, 0, 1.])
-            ang = np.arctan2(-z[1], z[2]) * .5
+            z = R2.T @ Rh[:, 2]
+            ang = st("wrist", side, f, np.arctan2(-z[1], z[2]), np.hypot(z[1], z[2]))
+            ang = soft(st.follow((side, "wrist"), ang) * .5, WRIST)
             R2 = R2 @ rot(np.degrees(ang), 0, 0)
             put(side + "LowerArm", R2, E)
             put(side + "Hand", Rh, H)
@@ -134,10 +144,9 @@ def solve(rig, keys, loop, u, grip=None, feet=True, extra=()):
                 toe = rest[I[side + "Toes"]] - ft
                 p = ft + g[c + "f"] * [k, 1, 1] * (l1 + l2) + [0, max(np.sin(np.radians(pt)), 0) * toe[2], 0]
                 pole = rot(0, k * yw + g["hr"][1] * .3, 0) @ np.array([k * .12, 0, 1.])
-                E, H = two_bone(A, p, l1, l2, pole)
-                fwd = np.array([0, 0, 1.])
-                put(side + "UpperLeg", frame(E - A, pole) @ frame(ll - ul, fwd).T, A)
-                put(side + "LowerLeg", frame(H - E, pole) @ frame(ft - ll, fwd).T, E)
+                E, H, R1, R2 = limb(st, side + "Leg", f, G[f, pr], (ul, ll, ft), np.array([0, 0, 1.]), A, p, pole, LEG, two_bone)
+                put(side + "UpperLeg", R1, A)
+                put(side + "LowerLeg", R2, E)
                 Rf = rot(0, k * yw, 0) @ rot(pt, 0, 0)
                 put(side + "Foot", Rf, H)
                 put(side + "Toes", rot(0, k * yw, 0) @ rot(min(pt * .25, pt), 0, 0))
@@ -150,7 +159,7 @@ def solve(rig, keys, loop, u, grip=None, feet=True, extra=()):
         Rr, rp = rot(*g["root"]), g["rp"] * u
         G[f] = Rr @ G[f]
         T[f] = T[f] @ Rr.T + rp
-    return G, T, q
+    return G, T
 
 
 def swing(rig, G, T, loop, u, floor=True):
