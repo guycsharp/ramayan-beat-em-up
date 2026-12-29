@@ -3,7 +3,7 @@
   "intro": "Drums, elephants and a thousand jars of wine wake the sleeping giant.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/lanka_streets.tscn",
-  "lighting": "dusty",
+  "lighting": "night",
   "music": "lanka",
   "length_metres": 84,
   "fruit": [32, 48, 65],

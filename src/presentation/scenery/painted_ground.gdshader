@@ -17,6 +17,8 @@ uniform float meadow_length = 30.0;
 // The painted path shows this much of the ground, in metres from the middle of the path.
 uniform float path_far = -3.7;
 uniform float path_near = 2.55;
+// How much of the painted path it takes to blend into the meadow.
+uniform float path_blend = 0.1;
 uniform float meadow_far = -30.0;
 
 global uniform vec4 scenery_light : source_color;
@@ -39,6 +41,6 @@ void fragment() {
 	vec3 grass = texture(meadow, vec2(at.x / meadow_length, clamp(meadow_row, 0.01, 0.99))).rgb;
 	float path_row = row(at.z, path_far, path_near);
 	vec3 earth = texture(path, vec2(at.x / path_length, clamp(path_row, 0.01, 0.99))).rgb;
-	vec3 color = mix(grass, earth, smoothstep(0.0, 0.1, path_row)) * tint;
+	vec3 color = mix(grass, earth, smoothstep(0.0, path_blend, path_row)) * tint;
 	ALBEDO = mix(color, haze, clamp(-at.z * haze_per_metre, 0.0, 1.0)) * scenery_light.rgb;
 }

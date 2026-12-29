@@ -48,6 +48,7 @@ PARTS = {
     "sea_rocks_a": ("sea_rocks_3", (0.0, 0.0, 0.51, 0.485)),
     "sea_rocks_b": ("sea_rocks_3", (0.51, 0.0, 1.0, 0.485)),
     "sea_rocks_c": ("sea_rocks_4", (0.0, 0.0, 1.0, 0.6)),
+    "street": ("path_lanka_4", (0.0, 0.25, 1.0, 0.75)),
     "sand_1": ("path_sand_3", (0.0, 0.25, 1.0, 0.75)),
     "sand_2": ("path_sand_4", (0.0, 0.25, 1.0, 0.75)),
 }
@@ -187,6 +188,30 @@ PLACES = {
             "path": (["path_sand_3", "path_sand_4", "-path_sand_3", "-path_sand_4"], 1024, 0.6),
             "sand": (["sand_1", "sand_2", "-sand_1", "-sand_2"], 1024, 0.6),
         }),
+    "lanka": Place(
+        cutouts={
+            "city_wall_1": ["wall"], "wall_tower_1": ["wall_tower_1"],
+            "wall_tower_2": ["wall_tower_2"],
+            "siege_things_1": ["ladder", "catapult", "stones", "shield_1"],
+            "siege_things_2": [None, None, None, "shield_2"],
+            "great_gate_3": ["gate_1"], "great_gate_4": ["gate_2"],
+            "lanka_houses_1": ["house_1", "house_2"], "lanka_houses_2": ["house_3", None],
+            "lanka_tower_1": ["tower_1"], "lanka_tower_2": ["tower_2"],
+            "burning_houses_2": ["burning_house_1", "burning_house_2"],
+            "rubble_1": ["rubble", "burning_beams", "lion", "burnt_cart"],
+            "street_things_1": ["street_lamp", "stall_1", "jars", "broken_pillar"],
+            "street_things_2": [None, "stall_2", None, "pillar"],
+        },
+        strips={
+            "sky_smoke": (["sky_smoke_1", "-sky_smoke_1"], 1024, 0.0),
+            "path": (["path_lanka_4", "-path_lanka_4"], 1024, 0.9),
+            "street": (["street", "-street"], 1024, 0.9),
+        }),
+    "nikumbhila": Place(cutouts={
+        "shrine_1": ["shrine_1"], "shrine_2": ["shrine_2"],
+        "ritual_fire_1": ["fire_1"], "ritual_fire_2": ["fire_2"],
+        "grove_things_1": ["trident", "candles", "snake_pillar", "cauldron"],
+    }),
     "magic": Place(glows={
         "arrow_fire_2": "arrow_fire", "arrow_water_1": "arrow_water",
         "arrow_wind_1": "arrow_wind", "arrow_light_1": "arrow_light",

@@ -32,6 +32,10 @@ FRONT = ("Architectural front elevation, orthographic, flat like a stage backdro
 GROUND = STYLE.replace(
     "high contrast, warm sunlight from the upper left with pale yellow highlights, deep cool "
     "blue-green shadows", "flat even overcast light without any shadows")
+# The back wall of a hall, repeated along a level.
+HALL = FRONT + GROUND.replace("no buildings, ", "") + (
+    "The whole picture is filled edge to edge. No sunbeams, no floor, no furniture, no throne, no "
+    "white margin. ")
 
 MAGIC = (
     "Premium mobile fantasy game magic effect art, hand painted digital painting, bold stylised "
@@ -338,9 +342,11 @@ PICTURES = {
         "broken bronze gate shield with arrows in it."),
 
     # Levels 15 and 16, the gate and the streets of Lanka.
-    "great_gate": (1152, 1216, HUT +
-        "One single enormous golden city gate between two high square towers, closed "
-        "bronze doors with carved demon faces, layered golden roofs, crimson flags."),
+    "great_gate": (1152, 1216, FRONT + HUT +
+        "One single enormous ancient South Indian temple gateway tower, a gopuram: a tall "
+        "stepped golden pyramid of many carved tiers with a rounded barrel top and small "
+        "golden finials, closed bronze doors with carved demon faces in the middle at the "
+        "bottom, crimson banners. No curved pagoda roofs, not Chinese, not Japanese."),
     "lanka_houses": (1536, 1024, HUT +
         "Two separate tall rich houses of ancient golden Lanka with wide empty space "
         "between them: golden domes, carved balconies, dark red walls, glowing orange "
@@ -387,7 +393,7 @@ PICTURES = {
         "with carved snakes, a stack of black pots."),
 
     # Level 19, Patala.
-    "patala_wall": (1536, 864, FRONT + HUT.replace(CUTOUT, "") +
+    "patala_wall": (1536, 864, HALL +
         "The whole picture is filled edge to edge with the back wall of a vast "
         "underground palace hall, dark emerald and violet carved stone, giant carved "
         "snakes, pillars and arches, glowing green windows. Flat straight front view, "
@@ -410,7 +416,7 @@ PICTURES = {
         "edge and along the bottom edge. No sky, no trees."),
 
     # Level 20, the throne room of Ravana.
-    "palace_wall": (1536, 864, FRONT + HUT.replace(CUTOUT, "") +
+    "palace_wall": (1536, 864, HALL +
         "The whole picture is filled edge to edge with the back wall of a magnificent "
         "ancient golden throne hall, rows of carved golden pillars and arches, crimson "
         "silk curtains, jewelled panels, warm lamp light. Flat straight front view, no "

@@ -116,7 +116,15 @@ func _add_sky_piece(painting: Texture2D, at: Vector3) -> PaintedSprite:
 	return sky
 
 
-func _add_ground(path: String, meadow: String, length: float) -> void:
+## A path in a street or a hall has painted edges that stay in sight. On other paths they lie under
+## the grass.
+func _add_paved_ground(path: String, beside: String, length: float) -> void:
+	var look := _add_ground(path, beside, length)
+	look.set_shader_parameter(&"path_near", 3.7)
+	look.set_shader_parameter(&"path_blend", 0.008)
+
+
+func _add_ground(path: String, meadow: String, length: float) -> ShaderMaterial:
 	var look := ShaderMaterial.new()
 	look.shader = GROUND_SHADER
 	look.set_shader_parameter(&"path", _painting(path))
@@ -132,3 +140,4 @@ func _add_ground(path: String, meadow: String, length: float) -> void:
 	ground.material_override = look
 	ground.position = Vector3(length / 2.0, 0.0, SideCamera.OFFSET.z - GROUND_DEPTH / 2.0)
 	add_child(ground)
+	return look
