@@ -1,0 +1,185 @@
+{
+  "needs_hero": "rama",
+  "cast": {
+    "giant": {
+      "model": "kumbhakarna",
+      "at": [
+        9.0,
+        0,
+        -1.6
+      ],
+      "facing": "left"
+    },
+    "drummer": {
+      "model": "rakshasa_drummer",
+      "at": [
+        4.6,
+        0,
+        0.2
+      ],
+      "facing": "right"
+    },
+    "drummer_2": {
+      "model": "rakshasa_drummer",
+      "at": [
+        13.4,
+        0,
+        0.4
+      ],
+      "facing": "left"
+    }
+  },
+  "steps": [
+    {
+      "seconds": 3.4,
+      "text": "Ravana’s brother Kumbhakarna sleeps for six months at a time. Now Ravana needs him.",
+      "look_at": [
+        "giant"
+      ],
+      "zoom": 0.95,
+      "look_height": 1.6,
+      "cues": [
+        {
+          "who": "hero",
+          "visibility": "hidden"
+        },
+        {
+          "who": "giant",
+          "animation": "dead",
+          "animation_seconds": 0.05
+        }
+      ]
+    },
+    {
+      "seconds": 3.2,
+      "text": "They beat their drums right beside his ears. He only snores.",
+      "look_at": [
+        "giant"
+      ],
+      "zoom": 1.0,
+      "look_height": 1.6,
+      "cues": [
+        {
+          "who": "drummer",
+          "animation": "attack_1",
+          "sound": "hit_blunt"
+        },
+        {
+          "who": "drummer_2",
+          "after_seconds": 0.5,
+          "animation": "attack_1",
+          "sound": "hit_blunt"
+        },
+        {
+          "who": "drummer",
+          "after_seconds": 1.3,
+          "animation": "attack_1",
+          "sound": "hit_blunt"
+        },
+        {
+          "who": "drummer_2",
+          "after_seconds": 1.8,
+          "animation": "attack_1",
+          "sound": "hit_blunt"
+        },
+        {
+          "who": "drummer",
+          "after_seconds": 2.5,
+          "animation": "attack_1",
+          "sound": "hit_blunt"
+        }
+      ]
+    },
+    {
+      "seconds": 3.4,
+      "speaker": "Kumbhakarna",
+      "text": "Who is making that noise?",
+      "look_at": [
+        "giant"
+      ],
+      "zoom": 0.9,
+      "look_height": 1.9,
+      "cues": [
+        {
+          "who": "giant",
+          "animation": "get_up",
+          "animation_seconds": 2.2,
+          "shake": 1
+        },
+        {
+          "who": "drummer",
+          "after_seconds": 1.6,
+          "animation": "run_off",
+          "face": "left",
+          "move": [
+            9,
+            0,
+            0
+          ],
+          "over_seconds": 1.8
+        },
+        {
+          "who": "drummer_2",
+          "after_seconds": 1.6,
+          "animation": "run_off",
+          "face": "right",
+          "move": [
+            9,
+            0,
+            0
+          ],
+          "over_seconds": 1.8
+        },
+        {
+          "who": "giant",
+          "after_seconds": 2.3,
+          "animation": "idle"
+        }
+      ]
+    },
+    {
+      "seconds": 3.2,
+      "speaker": "Kumbhakarna",
+      "text": "I am hungry! Bring me a mountain of food. Then I will see to this Rama.",
+      "look_at": [
+        "giant"
+      ],
+      "zoom": 1.0,
+      "look_height": 2.4,
+      "cues": [
+        {
+          "who": "drummer",
+          "visibility": "hidden"
+        },
+        {
+          "who": "drummer_2",
+          "visibility": "hidden"
+        },
+        {
+          "who": "giant",
+          "after_seconds": 0.4,
+          "animation": "stamp",
+          "shake": 1
+        }
+      ]
+    },
+    {
+      "seconds": 0.4,
+      "look_at": [
+        "hero"
+      ],
+      "zoom": 1.0,
+      "look_height": 1.4,
+      "cues": [
+        {
+          "who": "giant",
+          "visibility": "hidden"
+        },
+        {
+          "who": "hero",
+          "visibility": "shown"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "needs_hero": "rama",
+  "cast": {
+    "sugriva": {
+      "model": "sugriva",
+      "at": [
+        3.0,
+        0,
+        0
+      ],
+      "facing": "left"
+    },
+    "hanuman": {
+      "model": "hanuman",
+      "at": [
+        4.3,
+        0,
+        -1.0
+      ],
+      "facing": "left"
+    },
+    "lakshmana": {
+      "model": "lakshmana",
+      "at": [
+        -1.2,
+        0,
+        -1.0
+      ],
+      "facing": "right"
+    }
+  },
+  "steps": [
+    {
+      "seconds": 3.4,
+      "text": "Hanuman brings the brothers to his king, who lives in hiding on the hill.",
+      "look_at": [
+        "hero",
+        "sugriva"
+      ],
+      "zoom": 1.4,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "hero",
+          "animation": "peace"
+        },
+        {
+          "who": "sugriva",
+          "animation": "peace"
+        },
+        {
+          "who": "hanuman",
+          "animation": "peace"
+        },
+        {
+          "who": "lakshmana",
+          "animation": "peace"
+        }
+      ]
+    },
+    {
+      "seconds": 3.6,
+      "speaker": "Sugriva",
+      "text": "My brother Vali took my crown and my wife, and drove me out. No one dares to face him.",
+      "look_at": [
+        "sugriva",
+        "hanuman"
+      ],
+      "zoom": 1.8,
+      "look_height": 1.1
+    },
+    {
+      "seconds": 3.2,
+      "speaker": "Rama",
+      "text": "I will help you win back your home. Will you help me find Sita?",
+      "look_at": [
+        "hero",
+        "lakshmana"
+      ],
+      "zoom": 1.8,
+      "look_height": 1.1
+    },
+    {
+      "seconds": 3.0,
+      "speaker": "Sugriva",
+      "text": "Every monkey in the world will look for her. From today we are friends!",
+      "look_at": [
+        "hero",
+        "sugriva"
+      ],
+      "zoom": 1.7,
+      "look_height": 1.1,
+      "cues": [
+        {
+          "who": "sugriva",
+          "animation": "walk",
+          "move": [
+            1.2,
+            0,
+            0
+          ],
+          "over_seconds": 0.8
+        },
+        {
+          "who": "sugriva",
+          "after_seconds": 0.85,
+          "animation": "peace",
+          "sparks": "#ffe9a0"
+        }
+      ]
+    },
+    {
+      "seconds": 0.6,
+      "look_at": [
+        "hero"
+      ],
+      "zoom": 1.2,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "hero",
+          "animation": "idle"
+        }
+      ]
+    }
+  ]
+}

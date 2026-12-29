@@ -48,10 +48,9 @@ class Place:
 # Parts of raw pictures that are used as if they were pictures of their own: left, top, right and
 # bottom as shares of the whole.
 PARTS = {
-    "sumeru_flying": ("sumeru_lifted_12", (0.0, 0.0, 1.0, 0.86)),
+    "sumeru_flying": ("sumeru_lifted_13", (0.0, 0.0, 1.0, 1.0)),
     "sea_near_1": ("sea_high_11", (0.0, 0.35, 1.0, 1.0)),
     "sea_near_2": ("sea_high_12", (0.0, 0.35, 1.0, 1.0)),
-    "burning_house_b": ("burning_houses_12", (0.62, 0.0, 1.0, 1.0)),
     "sea_open": ("sea_2", (0.27, 0.0, 1.0, 1.0)),
     "sea_water": ("sea_2", (0.0, 0.62, 1.0, 1.0)),
     "sea_rocks_a": ("sea_rocks_3", (0.0, 0.0, 0.51, 0.485)),
@@ -173,18 +172,18 @@ PLACES = {
     "ashoka_grove": Place(
         cutouts={
             "tree_ashoka_11": ["ashoka_1"], "tree_ashoka_12": ["ashoka_2"],
-            "pavilion_11": ["pavilion_1"], "pavilion_12": ["pavilion_2"],
+            "pavilion_11": ["pavilion_1"], "pavilion_13": ["pavilion_2"],
             "garden_things_1": ["fountain", "flower_pot", "peacock_1", "bench"],
             "garden_things_2": [None, None, "peacock_2", None],
             "garden_wall_2": ["wall"],
         },
         white=("fountain", "bench", "wall"),
-        pale=("pavilion_11", "pavilion_12"),
+        pale=("pavilion_11", "pavilion_13"),
         strips={"path": (["path_garden_11", "-path_garden_11"], 1024, 0.6)}),
     "setu": Place(
         cutouts={
             "sea_rocks_a": ["rocks_1"], "sea_rocks_b": ["rocks_2"], "sea_rocks_c": ["rocks_3"],
-            "golden_city_11": ["lanka_1"], "golden_city_12": ["lanka_2"],
+            "golden_city_13": ["lanka_1"], "golden_city_12": ["lanka_2"],
         },
         faded=("lanka_1", "lanka_2"),
         skylines={"sea": (["sea_open", "-sea_open"], 1536)},
@@ -216,14 +215,14 @@ PLACES = {
         }),
     "lanka": Place(
         cutouts={
-            "city_wall_12": ["wall"], "war_flags_11": ["flag_1", "flag_2", "flag_3"],
+            "city_wall_13": ["wall"], "war_flags_11": ["flag_1", "flag_2", "flag_3"],
             "siege_things_1": ["ladder", "catapult", "stones", "shield_1"],
             "siege_things_2": [None, None, None, "shield_2"],
             "great_gate_11": ["gate_1"], "great_gate_12": ["gate_2"],
             "lanka_houses_12": ["house_1", "house_2"], "lanka_houses_11": ["house_3", None],
             "lanka_tower_11": ["tower_1"], "lanka_tower_12": ["tower_2"],
-            "burning_houses_11": [None, "burning_house_1"],
-            "burning_house_b": ["burning_house_2"],
+            "burning_houses_13": ["burning_house_1"],
+            "burning_houses_14": ["burning_house_2"],
             "rubble_1": ["rubble", "burning_beams", "lion", "burnt_cart"],
             "street_things_1": [None, None, "jars", None],
             "street_things_11": ["street_lamp", "broken_pillar", "stall_1"],
@@ -264,14 +263,14 @@ PLACES = {
         }),
     "heaven": Place(
         cutouts={
-            "heaven_palace_11": ["palace_1"], "heaven_palace_12": ["palace_2"],
+            "heaven_palace_11": ["palace_1"], "heaven_palace_14": ["palace_2"],
             "heaven_tower_1": ["fire_pillar"],
             "heaven_tree_1": ["tree_1"], "heaven_tree_2": ["tree_2"],
             "heaven_rail_1": ["rail"],
             "heaven_things_11": ["lamp", "broken_pillar", "lotus_pot", "banner"],
         },
         white=("broken_pillar", "fire_pillar"),
-        pale=("heaven_palace_11", "heaven_palace_12", "heaven_rail_1"),
+        pale=("heaven_palace_11", "heaven_palace_14", "heaven_rail_1"),
         strips={
             "sky": (["sky_heaven_1", "sky_heaven_2", "-sky_heaven_1", "-sky_heaven_2"], 1024, 0.0),
         },
@@ -281,7 +280,7 @@ PLACES = {
         cloud_banks={"clouds": (["cloud_bank_1", "cloud_bank_2", "-cloud_bank_1",
                                  "-cloud_bank_2"], 1024)},
         strips={
-            "sky": (["sky_high_1", "sky_high_2", "-sky_high_1", "-sky_high_2"], 1024, 0.0),
+            "sky": (["sky_high_1", "sky_high_2", "-sky_high_2", "-sky_high_1"], 1024, 0.0),
             "land": (["land_below_1", "land_below_2", "-land_below_1", "-land_below_2"],
                      1024, 0.6),
         }),
@@ -314,11 +313,11 @@ PLACES = {
         }),
     "ayodhya": Place(
         cutouts={
-            "ayodhya_palace_11": ["palace_1"], "ayodhya_palace_12": ["palace_2"],
+            "ayodhya_palace_13": ["palace_1"], "ayodhya_palace_12": ["palace_2"],
             "ayodhya_street_11": ["house_1", "house_2"], "ayodhya_street_12": ["house_3", "house_4"],
         },
         strips={
-            "sky": (["sky_diwali_11", "sky_diwali_12", "-sky_diwali_11", "-sky_diwali_12"], 1024, 0.0),
+            "sky": (["sky_diwali_13", "sky_diwali_14", "-sky_diwali_13", "-sky_diwali_14"], 1024, 0.0),
         },
         hanging={"lamps": (["lamps_row_12"], 1024)},
         tiled={"path": "path_ayodhya_11"}),
@@ -341,6 +340,7 @@ PLACES = {
         "burst_smash_1": "burst_smash", "burst_vines_1": "burst_vines",
         "rift_2": "rift", "falling_rock_2": "falling_rock",
         "burst_roar_1": "burst_roar", "burst_feathers_1": "burst_feathers",
+        "-brahmastra_14": "brahmastra", "brahmastra_burst_14": "burst_brahmastra",
     }),
 }
 PALE_LIMITS = (246, 14)
@@ -522,7 +522,9 @@ def prepare(place, folder):
         bank[..., 3] *= np.clip(from_bottom, 0, 1)[:, None]
         Image.fromarray(bank.astype("u1")).save(os.path.join(folder, name + ".png"))
     for raw, name in place.glows.items():
-        glow = trimmed(without_black(load(raw)))
+        glow = trimmed(without_black(load(raw.removeprefix("-"))))
+        if raw.startswith("-"):
+            glow = glow[:, ::-1]
         Image.fromarray(glow).save(os.path.join(folder, name + ".png"))
     for name, (raw, corners) in place.walls.items():
         wall = without_white(straight_wall(load(raw), corners))

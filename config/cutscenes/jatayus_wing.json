@@ -13,11 +13,22 @@
       "look_height": 1.9,
       "cues": [
         {
+          "who": "hero",
+          "stand_at": "beaten",
+          "face": "right",
+          "move": [
+            -3.4,
+            0,
+            0
+          ]
+        },
+        {
           "who": "beaten",
           "face": "hero",
           "distance_metres": 3.4,
           "over_seconds": 0.6,
-          "animation": "idle"
+          "animation": "idle",
+          "after_seconds": 0.05
         },
         {
           "who": "hero",

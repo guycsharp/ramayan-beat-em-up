@@ -2,7 +2,7 @@
   "needs_hero": "rama",
   "cast": {
     "arrow": {
-      "picture": "res://assets/effects/magic/arrow_light.png",
+      "picture": "res://assets/effects/magic/brahmastra.png",
       "picture_metres": 1.1,
       "at": [
         0,
@@ -25,11 +25,22 @@
       "look_height": 1.7,
       "cues": [
         {
+          "who": "hero",
+          "stand_at": "beaten",
+          "face": "right",
+          "move": [
+            -4.6,
+            0,
+            0
+          ]
+        },
+        {
           "who": "beaten",
           "animation": "get_up",
           "face": "hero",
           "distance_metres": 4.6,
-          "over_seconds": 0.7
+          "over_seconds": 0.7,
+          "after_seconds": 0.05
         },
         {
           "who": "hero",
@@ -128,7 +139,7 @@
         {
           "who": "beaten",
           "after_seconds": 0.33,
-          "burst": "res://assets/effects/magic/burst_light.png",
+          "burst": "res://assets/effects/magic/burst_brahmastra.png",
           "burst_metres": 6.5,
           "shake": 1,
           "animation": "hurt",

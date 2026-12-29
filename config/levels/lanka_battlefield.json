@@ -1,7 +1,7 @@
 {
   "display_name": "Battlefield of Lanka",
   "intro": "Ravana sends out his son Atikaya, as big as a hill and armed by Brahma himself.",
-  "outro": "Atikaya falls. Now Indrajit, the most dangerous of Ravana’s sons, takes up his bow.",
+  "outro": "Atikaya is beaten, but Lakshmana will not wake. Hanuman is already on his way north.",
   "story_hero": "lakshmana",
   "scenery": "res://assets/environments/battlefield.tscn",
   "lighting": "sunset",
@@ -51,5 +51,6 @@
       "at_metres": 74,
       "character": "atikaya"
     }
-  ]
+  ],
+  "closing_scene": "lakshmana_is_struck"
 }

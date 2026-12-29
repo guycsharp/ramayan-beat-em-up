@@ -1,0 +1,146 @@
+{
+  "needs_hero": "lakshmana",
+  "cast": {
+    "rama": {
+      "model": "rama",
+      "at": [
+        -1.6,
+        0,
+        -0.8
+      ],
+      "facing": "right"
+    },
+    "vibhishana": {
+      "model": "vibhishana",
+      "at": [
+        -2.9,
+        0,
+        -1.2
+      ],
+      "facing": "right"
+    },
+    "hanuman": {
+      "model": "hanuman",
+      "at": [
+        1.9,
+        0,
+        -0.6
+      ],
+      "facing": "left"
+    }
+  },
+  "steps": [
+    {
+      "seconds": 3.0,
+      "text": "Hanuman is back in time, and the herbs of the mountain fill the air.",
+      "look_at": [
+        "hero",
+        "hanuman"
+      ],
+      "zoom": 1.6,
+      "look_height": 1.0,
+      "cues": [
+        {
+          "who": "hero",
+          "animation": "dead",
+          "animation_seconds": 0.05
+        },
+        {
+          "who": "hanuman",
+          "animation": "peace"
+        },
+        {
+          "who": "vibhishana",
+          "animation": "peace"
+        }
+      ]
+    },
+    {
+      "seconds": 2.8,
+      "look_at": [
+        "hero"
+      ],
+      "zoom": 1.8,
+      "look_height": 0.9,
+      "cues": [
+        {
+          "who": "hero",
+          "burst": "res://assets/effects/magic/burst_light.png",
+          "burst_metres": 3.0,
+          "sparks": "#9affc0",
+          "sound": "magic_light"
+        },
+        {
+          "who": "hero",
+          "after_seconds": 0.8,
+          "animation": "get_up"
+        },
+        {
+          "who": "hero",
+          "after_seconds": 2.0,
+          "animation": "idle"
+        }
+      ]
+    },
+    {
+      "seconds": 3.0,
+      "speaker": "Lakshmana",
+      "text": "Brother! I slept so deeply. Where is Indrajit?",
+      "look_at": [
+        "hero",
+        "rama"
+      ],
+      "zoom": 1.7,
+      "look_height": 1.1,
+      "cues": [
+        {
+          "who": "hero",
+          "face": "rama",
+          "animation": "peace"
+        },
+        {
+          "who": "rama",
+          "animation": "peace"
+        }
+      ]
+    },
+    {
+      "seconds": 3.8,
+      "speaker": "Vibhishana",
+      "text": "In the secret grove, at his ritual. If he ends it, no one can beat him. I will show you the way.",
+      "look_at": [
+        "vibhishana",
+        "rama"
+      ],
+      "zoom": 1.6,
+      "look_height": 1.2
+    },
+    {
+      "seconds": 0.6,
+      "look_at": [
+        "hero"
+      ],
+      "zoom": 1.2,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "hero",
+          "animation": "idle",
+          "face": "right"
+        },
+        {
+          "who": "rama",
+          "visibility": "hidden"
+        },
+        {
+          "who": "vibhishana",
+          "visibility": "hidden"
+        },
+        {
+          "who": "hanuman",
+          "visibility": "hidden"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "needs_hero": "hanuman",
+  "cast": {
+    "sita": {
+      "model": "sita",
+      "at": [
+        3.2,
+        0,
+        -0.8
+      ],
+      "facing": "left"
+    },
+    "tree": {
+      "picture": "res://assets/environments/ashoka_grove/ashoka_1.png",
+      "picture_metres": 5.0,
+      "at": [
+        4.0,
+        0,
+        -2.2
+      ]
+    }
+  },
+  "steps": [
+    {
+      "seconds": 3.4,
+      "text": "In Ravana’s garden Sita sits under a tree and waits. She will never say yes to him.",
+      "look_at": [
+        "sita"
+      ],
+      "zoom": 1.5,
+      "look_height": 1.0,
+      "cues": [
+        {
+          "who": "sita",
+          "animation": "sit"
+        },
+        {
+          "who": "hero",
+          "visibility": "hidden"
+        }
+      ]
+    },
+    {
+      "seconds": 3.6,
+      "speaker": "Hanuman",
+      "text": "Do not be afraid, mother. I am Hanuman, and Rama sends me. This is his ring.",
+      "look_at": [
+        "hero",
+        "sita"
+      ],
+      "zoom": 1.7,
+      "look_height": 0.7,
+      "cues": [
+        {
+          "who": "hero",
+          "visibility": "shown",
+          "size": 0.45,
+          "move": [
+            1.2,
+            2.2,
+            -0.6
+          ]
+        },
+        {
+          "who": "hero",
+          "after_seconds": 0.05,
+          "move": [
+            0,
+            -2.2,
+            0
+          ],
+          "over_seconds": 0.7,
+          "face": "sita"
+        },
+        {
+          "who": "hero",
+          "after_seconds": 0.8,
+          "animation": "peace"
+        }
+      ]
+    },
+    {
+      "seconds": 3.4,
+      "speaker": "Sita",
+      "text": "His ring! Then he is alive, and he is looking for me!",
+      "look_at": [
+        "sita",
+        "hero"
+      ],
+      "zoom": 2.0,
+      "look_height": 0.8,
+      "cues": [
+        {
+          "who": "hero",
+          "sparks": "#ffd45a",
+          "sound": "fruit"
+        },
+        {
+          "who": "sita",
+          "after_seconds": 0.6,
+          "animation": "peace"
+        }
+      ]
+    },
+    {
+      "seconds": 3.2,
+      "speaker": "Sita",
+      "text": "Take this jewel from my hair to him. And tell him to come soon.",
+      "look_at": [
+        "sita",
+        "hero"
+      ],
+      "zoom": 1.8,
+      "look_height": 0.9
+    },
+    {
+      "seconds": 3.0,
+      "speaker": "Hanuman",
+      "text": "He will come. But first I want to see how strong Ravana’s soldiers are!",
+      "look_at": [
+        "hero"
+      ],
+      "zoom": 1.6,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "hero",
+          "size": 1.0,
+          "over_seconds": 0.8,
+          "sparks": "#ffe9a0",
+          "sound": "magic_begin",
+          "animation": "idle",
+          "face": "right"
+        },
+        {
+          "who": "sita",
+          "after_seconds": 2.9,
+          "visibility": "hidden"
+        },
+        {
+          "who": "tree",
+          "after_seconds": 2.9,
+          "visibility": "hidden"
+        }
+      ]
+    }
+  ]
+}

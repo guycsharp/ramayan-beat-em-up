@@ -1,0 +1,16 @@
+{
+  "file": "res://assets/models/surpanakha.glb",
+  "scale": 1.0,
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack_1": "attack_1",
+    "hurt": "hurt"
+  },
+  "stand_in": {
+    "height": 1.9,
+    "skin": "#7a8a4a",
+    "cloth": "#7a2a5a",
+    "accent": "#ffc94d"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "needs_hero": "jatayu",
+  "cast": {
+    "chariot": {
+      "model": "ravana_in_flight",
+      "at": [
+        -9,
+        1.5,
+        -6
+      ],
+      "facing": "right"
+    }
+  },
+  "steps": [
+    {
+      "seconds": 3.6,
+      "text": "While Rama and Lakshmana are away, Ravana takes Sita and flies off with her.",
+      "look_at": [
+        "chariot"
+      ],
+      "zoom": 1.0,
+      "look_height": 1.6,
+      "cues": [
+        {
+          "who": "hero",
+          "visibility": "hidden"
+        },
+        {
+          "who": "chariot",
+          "move": [
+            7,
+            0.3,
+            0
+          ],
+          "over_seconds": 3.6,
+          "sound": "magic_wind"
+        }
+      ]
+    },
+    {
+      "seconds": 3.0,
+      "speaker": "Sita",
+      "text": "Rama! Lakshmana! Can anyone hear me?",
+      "look_at": [
+        "chariot"
+      ],
+      "zoom": 1.6,
+      "look_height": 1.8,
+      "cues": [
+        {
+          "who": "chariot",
+          "move": [
+            5,
+            0.2,
+            0
+          ],
+          "over_seconds": 3.0
+        }
+      ]
+    },
+    {
+      "seconds": 3.4,
+      "speaker": "Jatayu",
+      "text": "That is Sita! I am old, but my wings still carry me. Stop, Ravana!",
+      "look_at": [
+        "hero"
+      ],
+      "zoom": 1.7,
+      "look_height": 1.5,
+      "cues": [
+        {
+          "who": "chariot",
+          "move": [
+            12,
+            0.5,
+            0
+          ],
+          "over_seconds": 2.0
+        },
+        {
+          "who": "hero",
+          "visibility": "shown",
+          "move": [
+            -4,
+            0,
+            0
+          ]
+        },
+        {
+          "who": "hero",
+          "after_seconds": 0.05,
+          "face": "right",
+          "move": [
+            4,
+            0,
+            0
+          ],
+          "over_seconds": 1.8,
+          "sound": "magic_wind"
+        },
+        {
+          "who": "chariot",
+          "after_seconds": 2.1,
+          "visibility": "hidden"
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "mount": {
     "file": "res://assets/models/vimana.glb",
     "scale": 1.0,
-    "deck_metres": 0.74,
+    "deck_metres": 0.89,
     "passenger": {
       "file": "res://assets/models/sita.glb",
       "scale": 0.78,

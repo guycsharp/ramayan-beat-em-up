@@ -1,0 +1,232 @@
+{
+  "needs_hero": "lakshmana",
+  "cast": {
+    "indrajit": {
+      "model": "indrajit",
+      "at": [
+        6.0,
+        1.6,
+        -2.5
+      ],
+      "facing": "left",
+      "visibility": "hidden"
+    },
+    "arrow": {
+      "picture": "res://assets/effects/magic/arrow_wind.png",
+      "picture_metres": 0.8,
+      "at": [
+        5.0,
+        2.0,
+        -1.0
+      ],
+      "facing": "left",
+      "visibility": "hidden"
+    },
+    "rama": {
+      "model": "rama",
+      "at": [
+        -7.0,
+        0,
+        -0.6
+      ],
+      "facing": "right"
+    },
+    "jambavan": {
+      "model": "jambavan",
+      "at": [
+        -8.4,
+        0,
+        -1.0
+      ],
+      "facing": "right"
+    },
+    "hanuman": {
+      "model": "hanuman",
+      "at": [
+        -9.6,
+        0,
+        0.2
+      ],
+      "facing": "right"
+    }
+  },
+  "steps": [
+    {
+      "seconds": 3.2,
+      "speaker": "Indrajit",
+      "text": "You cannot fight what you cannot see, prince!",
+      "look_at": [
+        "hero",
+        "indrajit"
+      ],
+      "zoom": 1.2,
+      "look_height": 0.7,
+      "cues": [
+        {
+          "who": "hero",
+          "animation": "idle",
+          "face": "right"
+        },
+        {
+          "who": "indrajit",
+          "after_seconds": 0.5,
+          "visibility": "shown",
+          "sparks": "#b9a0ff",
+          "sound": "magic_begin"
+        }
+      ]
+    },
+    {
+      "seconds": 2.6,
+      "text": "A magic arrow strikes him, and Lakshmana falls into a deep sleep.",
+      "look_at": [
+        "hero"
+      ],
+      "zoom": 1.4,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "indrajit",
+          "sparks": "#b9a0ff",
+          "visibility": "hidden"
+        },
+        {
+          "who": "arrow",
+          "visibility": "shown",
+          "after_seconds": 0.4,
+          "move": [
+            4.7,
+            -1.2,
+            1.0
+          ],
+          "over_seconds": 0.4,
+          "sound": "magic_wind"
+        },
+        {
+          "who": "arrow",
+          "after_seconds": 0.82,
+          "visibility": "hidden"
+        },
+        {
+          "who": "hero",
+          "after_seconds": 0.8,
+          "animation": "dead",
+          "sparks": "#b9a0ff",
+          "shake": 1
+        }
+      ]
+    },
+    {
+      "seconds": 3.0,
+      "speaker": "Rama",
+      "text": "Lakshmana! My brother, wake up!",
+      "look_at": [
+        "hero",
+        "rama"
+      ],
+      "zoom": 1.5,
+      "look_height": 1.0,
+      "cues": [
+        {
+          "who": "rama",
+          "animation": "walk",
+          "move": [
+            5.6,
+            0,
+            0
+          ],
+          "over_seconds": 1.4
+        },
+        {
+          "who": "jambavan",
+          "animation": "walk",
+          "move": [
+            5.6,
+            0,
+            0
+          ],
+          "over_seconds": 1.8
+        },
+        {
+          "who": "hanuman",
+          "animation": "walk",
+          "move": [
+            5.6,
+            0,
+            0
+          ],
+          "over_seconds": 2.0
+        },
+        {
+          "who": "rama",
+          "after_seconds": 1.45,
+          "animation": "idle"
+        },
+        {
+          "who": "jambavan",
+          "after_seconds": 1.85,
+          "animation": "idle"
+        },
+        {
+          "who": "hanuman",
+          "after_seconds": 2.05,
+          "animation": "idle"
+        }
+      ]
+    },
+    {
+      "seconds": 3.8,
+      "speaker": "Jambavan",
+      "text": "Only the herb Sanjivani can wake him. It grows in the Himalaya. Hurry, Hanuman!",
+      "look_at": [
+        "jambavan",
+        "rama"
+      ],
+      "zoom": 1.6,
+      "look_height": 1.1
+    },
+    {
+      "seconds": 3.0,
+      "speaker": "Hanuman",
+      "text": "Then I will be back before sunrise.",
+      "look_at": [
+        "hanuman"
+      ],
+      "zoom": 1.5,
+      "look_height": 1.3,
+      "cues": [
+        {
+          "who": "hanuman",
+          "animation": "peace"
+        },
+        {
+          "who": "hanuman",
+          "after_seconds": 1.5,
+          "animation": "fly",
+          "move": [
+            3,
+            6,
+            0
+          ],
+          "over_seconds": 1.4,
+          "sound": "magic_wind"
+        }
+      ]
+    },
+    {
+      "seconds": 0.6,
+      "look_at": [
+        "rama",
+        "hero"
+      ],
+      "zoom": 1.3,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "hanuman",
+          "visibility": "hidden"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "file": "res://assets/models/sugriva.glb",
+  "scale": 1.0,
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "peace": "peace"
+  },
+  "stand_in": {
+    "height": 1.7,
+    "skin": "#c98a4a",
+    "cloth": "#2a6a8a",
+    "accent": "#ffd45a"
+  }
+}

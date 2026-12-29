@@ -1,6 +1,6 @@
 {
   "display_name": "Ashoka grove",
-  "intro": "Hanuman has found Sita. Now Lanka has found Hanuman.",
+  "intro": "Hanuman has found Sita. Now Ravana’s guards have found Hanuman.",
   "outro": "Hanuman lets himself be caught, to look Ravana in the face.",
   "story_hero": "hanuman",
   "scenery": "res://assets/environments/ashoka_grove.tscn",
@@ -51,5 +51,6 @@
         "garden_guard": 1
       }
     }
-  ]
+  ],
+  "opening_scene": "ring_for_sita"
 }

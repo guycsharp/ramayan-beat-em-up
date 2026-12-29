@@ -1,6 +1,6 @@
 {
   "display_name": "Waking of Kumbhakarna",
-  "intro": "Drums, elephants and a mountain of food wake the sleeping giant.",
+  "intro": "The giant is awake, and he is on his way. Rama goes to meet him.",
   "outro": "The giant falls, and all Lanka shakes.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/lanka_streets.tscn",
@@ -48,5 +48,6 @@
       "at_metres": 74,
       "character": "kumbhakarna"
     }
-  ]
+  ],
+  "opening_scene": "kumbhakarna_wakes"
 }

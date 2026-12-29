@@ -1,0 +1,155 @@
+{
+  "needs_hero": "hanuman",
+  "cast": {
+    "rama": {
+      "model": "rama",
+      "at": [
+        -0.2,
+        0,
+        -0.6
+      ],
+      "facing": "right"
+    },
+    "sugriva": {
+      "model": "sugriva",
+      "at": [
+        -2.5,
+        0,
+        -0.8
+      ],
+      "facing": "right"
+    },
+    "vibhishana": {
+      "model": "vibhishana",
+      "at": [
+        7.0,
+        0,
+        0
+      ],
+      "facing": "left"
+    }
+  },
+  "steps": [
+    {
+      "seconds": 3.6,
+      "text": "Someone has come over the sea from Lanka, alone and without a weapon.",
+      "look_at": [
+        "hero",
+        "vibhishana"
+      ],
+      "zoom": 1.4,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "hero",
+          "move": [
+            -0.9,
+            0,
+            0.3
+          ]
+        },
+        {
+          "who": "rama",
+          "animation": "peace"
+        },
+        {
+          "who": "sugriva",
+          "animation": "idle"
+        },
+        {
+          "who": "vibhishana",
+          "animation": "walk",
+          "move": [
+            4.4,
+            0,
+            0
+          ],
+          "over_seconds": 2.6
+        },
+        {
+          "who": "vibhishana",
+          "after_seconds": 2.65,
+          "animation": "peace"
+        }
+      ]
+    },
+    {
+      "seconds": 3.8,
+      "speaker": "Vibhishana",
+      "text": "I am Vibhishana, Ravana’s brother. I told him to give Sita back, and he drove me out.",
+      "look_at": [
+        "vibhishana"
+      ],
+      "zoom": 1.9,
+      "look_height": 1.3
+    },
+    {
+      "seconds": 2.6,
+      "speaker": "Sugriva",
+      "text": "A brother of Ravana? It could be a trick!",
+      "look_at": [
+        "sugriva",
+        "rama"
+      ],
+      "zoom": 1.8,
+      "look_height": 1.1
+    },
+    {
+      "seconds": 3.6,
+      "speaker": "Rama",
+      "text": "Whoever comes to me for shelter, I will never send away. Welcome, my friend.",
+      "look_at": [
+        "rama",
+        "vibhishana"
+      ],
+      "zoom": 1.7,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "rama",
+          "move": [
+            0.8,
+            0,
+            0.3
+          ],
+          "over_seconds": 0.6
+        }
+      ]
+    },
+    {
+      "seconds": 3.0,
+      "speaker": "Hanuman",
+      "text": "Then let us build our bridge. Stones with Rama’s name on them float on the water!",
+      "look_at": [
+        "hero"
+      ],
+      "zoom": 1.6,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "hero",
+          "animation": "peace"
+        }
+      ]
+    },
+    {
+      "seconds": 0.5,
+      "look_at": [
+        "hero"
+      ],
+      "zoom": 1.2,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "hero",
+          "animation": "idle",
+          "move": [
+            0.9,
+            0,
+            -0.3
+          ]
+        }
+      ]
+    }
+  ]
+}

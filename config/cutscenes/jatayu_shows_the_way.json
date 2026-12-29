@@ -1,0 +1,133 @@
+{
+  "needs_hero": "lakshmana",
+  "cast": {
+    "rama": {
+      "model": "rama",
+      "at": [
+        -0.6,
+        0,
+        -0.6
+      ],
+      "facing": "right"
+    },
+    "jatayu": {
+      "model": "jatayu",
+      "at": [
+        2.6,
+        0,
+        -0.2
+      ],
+      "facing": "left"
+    }
+  },
+  "steps": [
+    {
+      "seconds": 3.6,
+      "text": "Under the trees the brothers find Jatayu, too weak to fly.",
+      "look_at": [
+        "hero",
+        "jatayu"
+      ],
+      "zoom": 1.5,
+      "look_height": 0.9,
+      "cues": [
+        {
+          "who": "jatayu",
+          "animation": "dead",
+          "animation_seconds": 0.05
+        },
+        {
+          "who": "hero",
+          "animation": "idle"
+        },
+        {
+          "who": "rama",
+          "animation": "walk",
+          "move": [
+            1.3,
+            0,
+            0.5
+          ],
+          "over_seconds": 1.2
+        },
+        {
+          "who": "rama",
+          "after_seconds": 1.25,
+          "animation": "idle"
+        }
+      ]
+    },
+    {
+      "seconds": 3.8,
+      "speaker": "Jatayu",
+      "text": "Ravana has taken Sita. He flew south, across the forest. I could not hold him.",
+      "look_at": [
+        "jatayu",
+        "rama"
+      ],
+      "zoom": 1.9,
+      "look_height": 0.8
+    },
+    {
+      "seconds": 3.4,
+      "speaker": "Rama",
+      "text": "You were as brave as a king, and as dear to me as my own father. Rest now.",
+      "look_at": [
+        "rama",
+        "jatayu"
+      ],
+      "zoom": 1.8,
+      "look_height": 1.0,
+      "cues": [
+        {
+          "who": "rama",
+          "animation": "peace"
+        },
+        {
+          "who": "hero",
+          "animation": "peace"
+        }
+      ]
+    },
+    {
+      "seconds": 2.6,
+      "text": "And Jatayu goes up to the heavens in golden light.",
+      "look_at": [
+        "jatayu",
+        "rama"
+      ],
+      "zoom": 1.4,
+      "look_height": 1.4,
+      "cues": [
+        {
+          "who": "jatayu",
+          "burst": "res://assets/effects/magic/burst_light.png",
+          "burst_metres": 4.0,
+          "sparks": "#ffe9a0",
+          "sound": "magic_light"
+        },
+        {
+          "who": "jatayu",
+          "after_seconds": 0.3,
+          "move": [
+            0,
+            4.5,
+            0
+          ],
+          "over_seconds": 1.7,
+          "size": 0.5
+        },
+        {
+          "who": "jatayu",
+          "after_seconds": 2.0,
+          "visibility": "hidden"
+        },
+        {
+          "who": "rama",
+          "after_seconds": 2.0,
+          "animation": "idle"
+        }
+      ]
+    }
+  ]
+}

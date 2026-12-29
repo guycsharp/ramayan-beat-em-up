@@ -1,0 +1,204 @@
+{
+  "needs_hero": "rama",
+  "cast": {
+    "sita": {
+      "model": "sita",
+      "at": [
+        -1.5,
+        0,
+        -0.5
+      ],
+      "facing": "right"
+    },
+    "lakshmana": {
+      "model": "lakshmana",
+      "at": [
+        -0.6,
+        0,
+        -1.2
+      ],
+      "facing": "right"
+    },
+    "surpanakha": {
+      "model": "surpanakha",
+      "at": [
+        7.5,
+        0,
+        0
+      ],
+      "facing": "left"
+    }
+  },
+  "steps": [
+    {
+      "seconds": 3.6,
+      "text": "Surpanakha, the sister of Ravana, comes to the hut by the river.",
+      "look_at": [
+        "hero",
+        "surpanakha"
+      ],
+      "zoom": 1.4,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "hero",
+          "animation": "peace"
+        },
+        {
+          "who": "lakshmana",
+          "animation": "peace"
+        },
+        {
+          "who": "sita",
+          "animation": "peace"
+        },
+        {
+          "who": "surpanakha",
+          "animation": "walk",
+          "move": [
+            4.6,
+            0,
+            0
+          ],
+          "over_seconds": 2.6
+        },
+        {
+          "who": "surpanakha",
+          "after_seconds": 2.65,
+          "animation": "idle"
+        }
+      ]
+    },
+    {
+      "seconds": 3.2,
+      "speaker": "Surpanakha",
+      "text": "Handsome prince, marry me, and leave that little princess!",
+      "look_at": [
+        "surpanakha",
+        "hero"
+      ],
+      "zoom": 1.7,
+      "look_height": 1.2
+    },
+    {
+      "seconds": 2.8,
+      "speaker": "Rama",
+      "text": "I am married, and I love my wife. Please go home.",
+      "look_at": [
+        "hero",
+        "sita"
+      ],
+      "zoom": 1.9,
+      "look_height": 1.1
+    },
+    {
+      "seconds": 2.8,
+      "speaker": "Surpanakha",
+      "text": "Then I will get rid of her myself!",
+      "look_at": [
+        "surpanakha",
+        "sita"
+      ],
+      "zoom": 1.6,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "surpanakha",
+          "animation": "attack_1",
+          "move": [
+            0.8,
+            0,
+            0
+          ],
+          "over_seconds": 0.6,
+          "sound": "swing"
+        },
+        {
+          "who": "sita",
+          "after_seconds": 0.3,
+          "move": [
+            -0.6,
+            0,
+            0
+          ],
+          "over_seconds": 0.4
+        },
+        {
+          "who": "lakshmana",
+          "after_seconds": 0.4,
+          "animation": "idle",
+          "move": [
+            1.5,
+            0,
+            1.2
+          ],
+          "over_seconds": 0.4
+        }
+      ]
+    },
+    {
+      "seconds": 2.4,
+      "speaker": "Lakshmana",
+      "text": "Stay away from her!",
+      "look_at": [
+        "lakshmana",
+        "surpanakha"
+      ],
+      "zoom": 1.7,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "lakshmana",
+          "animation": "attack_1",
+          "sound": "swing"
+        },
+        {
+          "who": "surpanakha",
+          "after_seconds": 0.35,
+          "animation": "hurt",
+          "sparks": "#fff1d0",
+          "shake": 1,
+          "sound": "hit_blade",
+          "move": [
+            -0.7,
+            0,
+            0
+          ],
+          "over_seconds": 0.4
+        }
+      ]
+    },
+    {
+      "seconds": 3.2,
+      "speaker": "Surpanakha",
+      "text": "You will be sorry! My brother Khara will come with all his warriors!",
+      "look_at": [
+        "surpanakha"
+      ],
+      "zoom": 1.4,
+      "look_height": 1.2,
+      "cues": [
+        {
+          "who": "lakshmana",
+          "animation": "idle"
+        },
+        {
+          "who": "surpanakha",
+          "face": "right",
+          "animation": "walk",
+          "move": [
+            8,
+            0,
+            0
+          ],
+          "over_seconds": 3.0
+        },
+        {
+          "who": "surpanakha",
+          "after_seconds": 3.1,
+          "visibility": "hidden"
+        }
+      ]
+    }
+  ]
+}

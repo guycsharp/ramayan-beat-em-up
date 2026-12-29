@@ -1,0 +1,15 @@
+{
+  "file": "res://assets/models/vibhishana.glb",
+  "scale": 1.0,
+  "animations": {
+    "idle": "idle",
+    "walk": "walk",
+    "peace": "peace"
+  },
+  "stand_in": {
+    "height": 1.9,
+    "skin": "#5a7ab0",
+    "cloth": "#e8e0c8",
+    "accent": "#ffd45a"
+  }
+}

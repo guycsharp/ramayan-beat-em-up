@@ -1,0 +1,19 @@
+{
+  "display_name": "Mayavi’s cave",
+  "intro": "The pit swallows the light. His elder brother waits below.",
+  "story_hero": "jambavan",
+  "scenery": "res://assets/environments/cave.tscn",
+  "lighting": "cave",
+  "music": "cave",
+  "length_metres": 80,
+  "fruit": [31, 62],
+  "waves": [
+    { "at_metres": 10, "spawn": { "cave_demon": 2 } },
+    { "at_metres": 24, "spawn": { "cave_demon": 2, "boulder_thrower": 1 } },
+    { "at_metres": 38, "spawn": { "cave_demon": 3, "giant_bat": 2 }, "at_once": 3 },
+    { "at_metres": 53, "spawn": { "boulder_thrower": 2, "cave_demon": 3 }, "at_once": 3 }
+  ],
+  "bosses": [
+    { "at_metres": 70, "character": "mayavi" }
+  ]
+}
