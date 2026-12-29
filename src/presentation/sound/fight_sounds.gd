@@ -20,6 +20,6 @@ static func listen_to(actor: Actor, player: SoundPlayer) -> void:
 		if animation == &"jump":
 			player.play(SoundDefinition.JUMP))
 	actor.enraged.connect(player.play.bind(SoundDefinition.FURY))
-	actor.died.connect(player.play.bind(
-		SoundDefinition.DEFEAT if actor.definition.on_defeat == CharacterDefinition.DIE
-		else SoundDefinition.YIELD))
+	actor.died.connect(func() -> void:
+		var gives_up := actor.is_boss and actor.definition.on_defeat != CharacterDefinition.DIE
+		player.play(SoundDefinition.YIELD if gives_up else SoundDefinition.DEFEAT))

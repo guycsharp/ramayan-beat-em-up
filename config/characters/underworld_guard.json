@@ -15,6 +15,7 @@
   "combo": [
     "underworld_guard_blade"
   ],
+  "on_defeat": "surrender",
   "magic": [],
   "controller": {
     "type": "surround_and_strike",

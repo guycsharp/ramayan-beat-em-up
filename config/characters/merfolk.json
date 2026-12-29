@@ -14,7 +14,7 @@
     "merfolk_trident"
   ],
   "magic": [],
-  "on_defeat": "yield",
+  "on_defeat": "surrender",
   "controller": {
     "type": "surround_and_strike",
     "attack_every_seconds": 1.7

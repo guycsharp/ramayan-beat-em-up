@@ -18,6 +18,7 @@
     "war_elephant_charge",
     "war_elephant_stamp"
   ],
+  "on_defeat": "flee",
   "magic": [],
   "controller": {
     "type": "surround_and_strike",

@@ -9,6 +9,7 @@
     "knocked_down": "knocked_down",
     "get_up": "get_up",
     "dead": "dead",
+    "run_off": "walk",
     "yield": "yield"
   },
   "stand_in": {

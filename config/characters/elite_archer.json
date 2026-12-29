@@ -13,6 +13,7 @@
   "combo": [
     "elite_archer_fire_arrow"
   ],
+  "on_defeat": "surrender",
   "magic": [],
   "controller": {
     "type": "keep_distance_and_shoot",

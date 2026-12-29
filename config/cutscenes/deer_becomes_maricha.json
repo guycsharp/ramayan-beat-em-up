@@ -1,0 +1,59 @@
+{
+  "steps": [
+    {
+      "seconds": 2.8,
+      "text": "The golden deer sinks to the ground, and its gold begins to fade.",
+      "look_at": ["hero", "beaten"],
+      "zoom": 1.55,
+      "look_height": 1.0,
+      "cues": [
+        { "who": "beaten", "animation": "dead", "face": "hero", "distance_metres": 2.6, "over_seconds": 0.7 },
+        { "who": "hero", "after_seconds": 0.75, "face": "beaten", "distance_metres": 2.6, "over_seconds": 0.6, "animation": "walk" },
+        { "who": "hero", "after_seconds": 1.4, "animation": "idle" }
+      ]
+    },
+    {
+      "seconds": 1.5,
+      "look_at": ["hero", "beaten"],
+      "zoom": 1.8,
+      "look_height": 0.9,
+      "cues": [
+        { "who": "beaten", "sparks": "#ffd45a", "sound": "magic_begin" },
+        { "who": "beaten", "after_seconds": 0.5, "sparks": "#ffe9a0" },
+        { "who": "beaten", "after_seconds": 0.9, "sparks": "#ffd45a", "size": 0.6, "over_seconds": 0.6 }
+      ]
+    },
+    {
+      "seconds": 1.7,
+      "look_at": ["hero", "arriving"],
+      "zoom": 1.5,
+      "look_height": 1.25,
+      "cues": [
+        { "who": "arriving", "stand_at": "beaten", "face": "hero", "size": 0.4 },
+        { "who": "beaten", "burst": "res://assets/effects/magic/burst_light.png", "burst_metres": 4.2, "sound": "magic_light", "shake": 1 },
+        { "who": "beaten", "after_seconds": 0.15, "visibility": "hidden" },
+        { "who": "arriving", "after_seconds": 0.15, "visibility": "shown", "size": 1.0, "over_seconds": 0.5, "animation": "idle" },
+        { "who": "arriving", "after_seconds": 0.75, "animation": "attack_2", "sound": "fury" }
+      ]
+    },
+    {
+      "seconds": 3.6,
+      "speaker": "Maricha",
+      "text": "There was never a deer, prince. Only Maricha, sent to lead you far away from Sita.",
+      "look_at": ["hero", "arriving"],
+      "zoom": 1.75,
+      "look_height": 1.25,
+      "cues": [
+        { "who": "arriving", "after_seconds": 0.6, "animation": "idle" }
+      ]
+    },
+    {
+      "seconds": 2.6,
+      "speaker": "Rama",
+      "text": "Then this is the last shape you will ever take.",
+      "look_at": ["hero", "arriving"],
+      "zoom": 1.85,
+      "look_height": 1.2
+    }
+  ]
+}

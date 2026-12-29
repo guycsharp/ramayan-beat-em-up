@@ -11,6 +11,7 @@
     "resistances": { "blade": 0.25 }
   },
   "combo": ["rakshasa_club_swing"],
+  "on_defeat": "surrender",
   "magic": [],
   "controller": {
     "type": "surround_and_strike",

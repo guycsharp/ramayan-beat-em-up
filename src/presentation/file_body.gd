@@ -2,7 +2,9 @@
 class_name FileBody
 extends ModelBody
 
-const LOOPING: Array[StringName] = [&"idle", &"walk"]
+const LOOPING: Array[StringName] = [
+	&"idle", &"walk", &"run_off", &"fly", &"carry", &"glide_hurt", &"peace", &"sit",
+]
 const BLEND_SECONDS := 0.1
 
 var _definition: ModelDefinition
@@ -22,7 +24,7 @@ func _init(definition: ModelDefinition) -> void:
 
 
 func play(animation: StringName, seconds: float) -> void:
-	var in_file := _definition.animations[animation]
+	var in_file: StringName = _definition.animations.get(animation, &"")
 	if _player == null or not _player.has_animation(in_file):
 		return
 	var speed := 1.0

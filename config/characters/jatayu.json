@@ -1,5 +1,7 @@
 {
   "display_name": "Jatayu",
+  "about": "The king of the vultures. Leaps highest and strikes with his wings.",
+  "portrait": "res://assets/ui/portraits/jatayu.png",
   "team": "heroes",
   "model": "jatayu",
   "stats": {

@@ -13,6 +13,7 @@
   "combo": [
     "giant_bat_dive"
   ],
+  "on_defeat": "flee",
   "magic": [],
   "controller": {
     "type": "surround_and_strike",

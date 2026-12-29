@@ -12,16 +12,28 @@ var _catalog: DefinitionCatalog
 var _level: LevelDefinition
 var _hero: Actor
 var _gathered: Array[StringName] = []
+var _page: MenuPage
 
 
-func _init(catalog: DefinitionCatalog, level: LevelDefinition, menu: ChoiceMenu) -> void:
+func _init(catalog: DefinitionCatalog, level: LevelDefinition) -> void:
 	_catalog = catalog
 	_level = level
 	var scenery := (load(level.scenery) as PackedScene).instantiate() as Scenery
 	scenery.build(level.length_metres, catalog.lighting[level.lighting])
 	add_child(scenery)
 	add_child(_camera())
-	add_child(menu)
+
+
+func shows(level: LevelDefinition) -> bool:
+	return level == _level and _gathered.is_empty()
+
+
+## Takes the place of the page that is there now.
+func show_page(page: MenuPage) -> void:
+	if _page != null:
+		_page.queue_free()
+	_page = page
+	add_child(page)
 
 
 ## For the end of the story, where several stand together. Call it before showing the screen.

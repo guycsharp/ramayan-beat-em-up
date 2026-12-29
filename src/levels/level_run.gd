@@ -4,6 +4,8 @@ extends Node3D
 
 signal hero_spawned(hero: Actor)
 signal boss_appeared(boss: Actor)
+## A beaten boss has turned into another one, who stands on the same spot.
+signal boss_changed(beaten: Actor, arriving: Actor, scene: StringName)
 signal wave_announced(title: String)
 ## The part of the level the camera may show has changed. The values are its centre's limits.
 signal view_changed(left: float, right: float)
@@ -112,12 +114,27 @@ func _spawn_next(place: int) -> void:
 	var lane := LANE_FAR / 2.0 if index % 2 == 0 else LANE_NEAR / 2.0
 	var enemy := _factory.spawn(_waiting.pop_front(), self, Vector3(x, 0.0, lane))
 	enemy.is_boss = _encounter.is_boss and index == 0
+	if enemy.is_boss and _encounter.changes_into != &"":
+		# Before the usual end of an enemy, so that the way stays closed for the new boss.
+		enemy.died.connect(_change_boss.bind(enemy, _encounter))
+	_let_fight(enemy)
+	if enemy.is_boss:
+		boss_appeared.emit(enemy)
+
+
+func _let_fight(enemy: Actor) -> void:
 	_limit(enemy, _fight_center - HALF_VIEW, _fight_center + HALF_VIEW)
 	enemy.died.connect(_on_enemy_died.bind(enemy))
 	enemy.finished_dying.connect(enemy.queue_free)
 	_enemies.append(enemy)
-	if enemy.is_boss:
-		boss_appeared.emit(enemy)
+
+
+func _change_boss(beaten: Actor, encounter: EncounterDefinition) -> void:
+	var arriving := _factory.spawn(encounter.changes_into, self, beaten.position * Vector3(1, 0, 1))
+	arriving.is_boss = true
+	arriving.face(_hero.position.x - arriving.position.x)
+	_let_fight(arriving)
+	boss_changed.emit(beaten, arriving, encounter.change_scene)
 
 
 func _on_enemy_died(enemy: Actor) -> void:

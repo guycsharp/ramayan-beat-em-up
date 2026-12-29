@@ -28,6 +28,8 @@ static func _show(actor: Actor, shown_text: String, color: Color) -> void:
 
 
 func _init() -> void:
+	# Does not hang in the air while a cutscene stops the fight.
+	process_mode = Node.PROCESS_MODE_PAUSABLE
 	billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	no_depth_test = true
 	font_size = 96

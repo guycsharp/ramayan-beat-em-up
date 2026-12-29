@@ -23,6 +23,9 @@ signal shook_ground(reach_metres: float)
 signal finished_dying
 
 const MAGIC_PUSH_METRES := 0.8
+## How long someone beaten stays before running away, and before running with their hands up.
+const STAGGER_SECONDS := 0.5
+const SURRENDER_SECONDS := 1.5
 
 var definition: CharacterDefinition
 var movement: MovementComponent
@@ -211,7 +214,9 @@ func _grow_furious() -> void:
 func _defeated_state(on_defeat: StringName, seconds: float) -> ActorState:
 	match on_defeat:
 		CharacterDefinition.FLEE:
-			return FleeState.new(self)
+			return FleeState.new(self, &"hurt", STAGGER_SECONDS, &"walk")
+		CharacterDefinition.SURRENDER:
+			return FleeState.new(self, &"yield", SURRENDER_SECONDS, &"run_off")
 		CharacterDefinition.YIELD:
 			return DeadState.new(self, &"yield", seconds)
 	return DeadState.new(self, &"dead", seconds)

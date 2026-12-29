@@ -6,6 +6,8 @@ extends RefCounted
 const MENU_ACTIONS: Dictionary[StringName, StringName] = {
 	&"ui_up": &"move_away",
 	&"ui_down": &"move_closer",
+	&"ui_left": &"move_left",
+	&"ui_right": &"move_right",
 	&"ui_accept": &"confirm",
 }
 

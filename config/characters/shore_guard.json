@@ -15,6 +15,7 @@
   "combo": [
     "shore_guard_sword"
   ],
+  "on_defeat": "surrender",
   "magic": [],
   "controller": {
     "type": "surround_and_strike",

@@ -10,6 +10,7 @@ var attacks: Dictionary[StringName, AttackDefinition] = {}
 var magic: Dictionary[StringName, MagicDefinition] = {}
 var models: Dictionary[StringName, ModelDefinition] = {}
 var levels: Dictionary[StringName, LevelDefinition] = {}
+var cutscenes: Dictionary[StringName, CutsceneDefinition] = {}
 var lighting: Dictionary[StringName, LightingDefinition] = {}
 ## Level ids in the order they are played.
 var campaign: Array[StringName] = []

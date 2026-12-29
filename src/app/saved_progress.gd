@@ -1,4 +1,4 @@
-## What the game remembers between runs: how far the story has come, and the player's settings.
+## What the game remembers between runs: how far each way of playing has come, and the settings.
 class_name SavedProgress
 extends RefCounted
 
@@ -6,9 +6,17 @@ const FILE := "user://progress.json"
 
 ## The level the story goes on with. Empty when no story has been begun.
 var story_level: StringName
+## The same for free play, which has its own progress.
+var free_level: StringName
+## The warrior last chosen in free play.
+var free_hero: StringName
+## Whether free play was the last thing played.
+var was_free_play := false
 ## Empty until the player has picked one.
 var difficulty: StringName
-var is_sound_on := true
+## From 0 to 1, of the loudness set in config/sounds.json.
+var music_volume := 1.0
+var effects_volume := 1.0
 
 var _file: String
 
@@ -25,8 +33,12 @@ func load_from_disk() -> void:
 	if data is not Dictionary:
 		return
 	story_level = StringName(str(data.get("story_level", "")))
+	free_level = StringName(str(data.get("free_level", "")))
+	free_hero = StringName(str(data.get("free_hero", "")))
+	was_free_play = data.get("was_free_play", false) == true
 	difficulty = StringName(str(data.get("difficulty", "")))
-	is_sound_on = data.get("is_sound_on", true) != false
+	music_volume = _share(data.get("music_volume"))
+	effects_volume = _share(data.get("effects_volume"))
 
 
 func save() -> void:
@@ -35,5 +47,16 @@ func save() -> void:
 		push_warning("The progress could not be saved in %s" % _file)
 		return
 	file.store_string(JSON.stringify({
-		"story_level": story_level, "difficulty": difficulty, "is_sound_on": is_sound_on,
+		"story_level": story_level, "free_level": free_level, "free_hero": free_hero,
+		"was_free_play": was_free_play, "difficulty": difficulty,
+		"music_volume": music_volume, "effects_volume": effects_volume,
 	}, "  "))
+
+
+## The level to go on with in the way of playing that was used last. Empty for none.
+func last_level() -> StringName:
+	return free_level if was_free_play else story_level
+
+
+func _share(value: Variant) -> float:
+	return clampf(value, 0.0, 1.0) if value is float else 1.0

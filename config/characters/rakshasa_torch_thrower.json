@@ -15,6 +15,7 @@
   "combo": [
     "rakshasa_torch_throw"
   ],
+  "on_defeat": "surrender",
   "magic": [],
   "controller": {
     "type": "keep_distance_and_shoot",

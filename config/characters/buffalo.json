@@ -16,6 +16,7 @@
   "combo": [
     "buffalo_charge"
   ],
+  "on_defeat": "flee",
   "magic": [],
   "controller": {
     "type": "surround_and_strike",

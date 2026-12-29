@@ -12,7 +12,9 @@ const SILENT_DECIBELS := -50.0
 const PITCH_CHANGE := 0.06
 
 var _sounds: SoundDefinition
-var _is_on := true
+## The player's own choice, from 0 to 1, of the loudness in the config.
+var _music_share := 1.0
+var _effects_share := 1.0
 var _music := AudioStreamPlayer.new()
 var _playing: StringName
 var _fade: Tween
@@ -37,17 +39,19 @@ func use(sounds: SoundDefinition) -> void:
 	_playing = &""
 
 
-func turn(is_on: bool) -> void:
-	_is_on = is_on
-	_music.stream_paused = not is_on
-	if not is_on:
-		for voice in _voices:
-			voice.stop()
+func set_music_volume(share: float) -> void:
+	_music_share = share
+	if _sounds != null and _music.playing and (_fade == null or not _fade.is_running()):
+		_music.volume_linear = _sounds.music_volume * share
+
+
+func set_effects_volume(share: float) -> void:
+	_effects_share = share
 
 
 func play(effect: StringName) -> void:
 	var now := Time.get_ticks_msec()
-	if not _is_on or now - _last_heard.get(effect, -1000) < CLOSEST_SECONDS * 1000.0:
+	if _effects_share <= 0.0 or now - _last_heard.get(effect, -1000) < CLOSEST_SECONDS * 1000.0:
 		return
 	_last_heard[effect] = now
 	var files := _sounds.effects[effect]
@@ -56,7 +60,7 @@ func play(effect: StringName) -> void:
 	var voice := _voices[_next_voice]
 	_next_voice = (_next_voice + 1) % VOICES
 	voice.stream = load(files[turn_number % files.size()]) as AudioStream
-	voice.volume_linear = _sounds.effects_volume
+	voice.volume_linear = _sounds.effects_volume * _effects_share
 	voice.pitch_scale = randf_range(1.0 - PITCH_CHANGE, 1.0 + PITCH_CHANGE)
 	voice.play()
 
@@ -78,6 +82,5 @@ func _start_music(file: String) -> void:
 	var stream := load(file) as AudioStreamOggVorbis
 	stream.loop = true
 	_music.stream = stream
-	_music.volume_linear = _sounds.music_volume
+	_music.volume_linear = _sounds.music_volume * _music_share
 	_music.play()
-	_music.stream_paused = not _is_on

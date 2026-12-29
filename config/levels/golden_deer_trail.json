@@ -10,7 +10,7 @@
   "fruit": [
     30,
     54,
-    64
+    57
   ],
   "waves": [
     {
@@ -45,12 +45,10 @@
   ],
   "bosses": [
     {
-      "at_metres": 60,
-      "character": "maricha_deer"
-    },
-    {
-      "at_metres": 69,
-      "character": "maricha"
+      "at_metres": 64,
+      "character": "maricha_deer",
+      "changes_into": "maricha",
+      "change_scene": "deer_becomes_maricha"
     }
   ]
 }

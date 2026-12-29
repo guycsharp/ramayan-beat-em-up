@@ -13,6 +13,7 @@
   "combo": [
     "invisible_fighter_stab"
   ],
+  "on_defeat": "surrender",
   "magic": [],
   "unseen_beyond_metres": 2.0,
   "controller": {

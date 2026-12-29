@@ -13,6 +13,7 @@
   "combo": [
     "chariot_archer_arrows"
   ],
+  "on_defeat": "surrender",
   "magic": [],
   "controller": {
     "type": "keep_distance_and_shoot",

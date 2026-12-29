@@ -36,15 +36,33 @@ func _init(definition: ModelDefinition) -> void:
 
 
 func attach_to(actor: Actor, casts_shadow := true) -> void:
-	actor.add_child(self)
 	_actor = actor
-	if casts_shadow:
-		ContactShadow.new().attach_to(actor, _height, actor.definition.body_metres)
+	stand_on(actor, casts_shadow, actor.definition.body_metres)
 	actor.animation_requested.connect(_body.play)
-	actor.faced.connect(_on_faced)
+	actor.faced.connect(turn)
 	actor.resized.connect(func(factor: float) -> void: scale = Vector3.ONE * factor)
 	_target_angle = SIDE_ANGLE * actor.facing
 	rotation.y = _target_angle
+
+
+## For anyone who is not in the fight.
+func stand_on(place: Node3D, casts_shadow := true, body_metres := 0.0) -> void:
+	# Goes on moving in a cutscene, while the fight stands still.
+	process_mode = Node.PROCESS_MODE_PAUSABLE
+	place.add_child(self)
+	if casts_shadow:
+		var shadow := ContactShadow.new()
+		shadow.process_mode = Node.PROCESS_MODE_PAUSABLE
+		shadow.attach_to(place, _height, body_metres)
+
+
+func play(animation: StringName, seconds := 0.0) -> void:
+	_body.play(animation, seconds)
+
+
+## direction is 1 for right and -1 for left.
+func turn(direction: int) -> void:
+	_target_angle = SIDE_ANGLE * direction
 
 
 ## Someone without the right bone, such as a tail, goes without.
@@ -64,10 +82,6 @@ func _process(delta: float) -> void:
 		_visible_share = move_toward(
 			_visible_share, 0.0 if _actor.is_unseen() else 1.0, APPEAR_SPEED * delta)
 		_body.show_share(_visible_share)
-
-
-func _on_faced(direction: int) -> void:
-	_target_angle = SIDE_ANGLE * direction
 
 
 ## Larger by as much as it is further away, so that it looks the same size in the same place.

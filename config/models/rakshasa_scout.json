@@ -9,7 +9,9 @@
     "hurt": "hurt",
     "knocked_down": "knocked_down",
     "get_up": "get_up",
-    "dead": "dead"
+    "dead": "dead",
+    "run_off": "run_off",
+    "yield": "yield"
   },
   "stand_in": {
     "height": 1.7,

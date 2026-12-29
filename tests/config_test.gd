@@ -142,7 +142,7 @@ func _repository(folder: String) -> ConfigRepository:
 
 ## Copies the project's config and changes one piece of text in one file.
 func _copy_with(changed_file: String, before: String, after: String) -> void:
-	for folder: String in ["", "characters", "attacks", "magic", "models", "levels"]:
+	for folder: String in ["", "characters", "attacks", "magic", "models", "cutscenes", "levels"]:
 		var target := TEST_CONFIG.path_join(folder)
 		DirAccess.make_dir_recursive_absolute(target)
 		for old_file in DirAccess.get_files_at(target):
@@ -154,3 +154,10 @@ func _copy_with(changed_file: String, before: String, after: String) -> void:
 				check(content.contains(before), "%s does not contain %s" % [path, before])
 				content = content.replace(before, after)
 			FileAccess.open(TEST_CONFIG.path_join(path), FileAccess.WRITE).store_string(content)
+
+
+func test_unknown_name_in_a_cutscene_is_reported() -> void:
+	_copy_with("cutscenes/deer_becomes_maricha.json", "\"look_at\": [\"hero\", \"beaten\"],\n      \"zoom\": 1.55", "\"look_at\": [\"rma\"],\n      \"zoom\": 1.55")
+	_check_errors([
+		"cutscenes/deer_becomes_maricha.json: \"rma\" is neither in cast nor in the level golden_deer_trail",
+	])

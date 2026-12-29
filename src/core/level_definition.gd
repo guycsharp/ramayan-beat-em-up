@@ -8,6 +8,9 @@ var display_name: String
 var intro: String
 ## One line shown when the level is won. Empty for a plain "complete".
 var outro := ""
+## Cutscenes before the first step and after the last fight. Empty for none.
+var opening_scene := &""
+var closing_scene := &""
 ## A scene in assets/effects that the hero carries through the level, such as fire on a tail.
 var hero_wears := ""
 var scenery: String

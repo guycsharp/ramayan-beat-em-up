@@ -6,4 +6,6 @@ extends RefCounted
 var heroes: Array[StringName] = []
 ## Used until the player picks another one in the menu.
 var difficulty: StringName
+## The level whose scenery stands behind the menus.
+var menu_level: StringName
 var ending := EndingDefinition.new()

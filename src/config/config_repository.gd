@@ -32,6 +32,10 @@ func load_all() -> ConfigResult:
 	for file in _files_in("characters"):
 		_load_character(file, result)
 	_load_lighting(result)
+	for file in _files_in("cutscenes"):
+		var scene := _read(file, result.errors)
+		if scene != null:
+			result.catalog.cutscenes[_id_from(file)] = CutsceneReader.read(_id_from(file), scene)
 	for file in _files_in("levels"):
 		_load_level(file, result)
 	_load_campaign(result)
@@ -51,6 +55,7 @@ func _load_game(result: ConfigResult) -> void:
 	if game.heroes.is_empty():
 		reader.report("heroes", "must name at least one hero")
 	game.difficulty = StringName(reader.text("difficulty"))
+	game.menu_level = StringName(reader.text("menu_level"))
 	var ending := reader.section("ending")
 	game.ending.title = ending.text("title")
 	game.ending.text = ending.text("text")
@@ -255,6 +260,10 @@ func _load_character(file: String, result: ConfigResult) -> void:
 	var character := CharacterDefinition.new()
 	character.id = _id_from(file)
 	character.display_name = reader.text("display_name")
+	if reader.has("about"):
+		character.about = reader.text("about")
+	if reader.has("portrait"):
+		character.portrait = reader.text("portrait")
 	character.team = reader.choice(
 		"team", [CharacterDefinition.HEROES, CharacterDefinition.ENEMIES])
 	character.model = StringName(reader.text("model"))
@@ -280,7 +289,8 @@ func _load_character(file: String, result: ConfigResult) -> void:
 		character.unseen_beyond_metres = reader.number("unseen_beyond_metres")
 	if reader.has("on_defeat"):
 		character.on_defeat = reader.choice("on_defeat",
-			[CharacterDefinition.DIE, CharacterDefinition.YIELD, CharacterDefinition.FLEE])
+			[CharacterDefinition.DIE, CharacterDefinition.YIELD, CharacterDefinition.FLEE,
+				CharacterDefinition.SURRENDER])
 	var controller := reader.section("controller")
 	character.controller_type = controller.choice("type", _controller_settings.keys())
 	for setting: StringName in _controller_settings.get(character.controller_type, []):
@@ -328,6 +338,10 @@ func _load_level(file: String, result: ConfigResult) -> void:
 	level.intro = reader.text("intro")
 	if reader.has("outro"):
 		level.outro = reader.text("outro")
+	if reader.has("opening_scene"):
+		level.opening_scene = StringName(reader.text("opening_scene"))
+	if reader.has("closing_scene"):
+		level.closing_scene = StringName(reader.text("closing_scene"))
 	if reader.has("hero_wears"):
 		level.hero_wears = reader.text("hero_wears")
 	level.scenery = reader.text("scenery")
@@ -351,6 +365,10 @@ func _load_level(file: String, result: ConfigResult) -> void:
 		encounter.is_boss = true
 		if boss.has("spawn"):
 			_read_spawn(boss, encounter)
+		if boss.has("changes_into"):
+			encounter.changes_into = StringName(boss.text("changes_into"))
+			if boss.has("change_scene"):
+				encounter.change_scene = StringName(boss.text("change_scene"))
 		boss.report_unknown_fields()
 	reader.report_unknown_fields()
 	level.encounters.sort_custom(func(a: EncounterDefinition, b: EncounterDefinition) -> bool:

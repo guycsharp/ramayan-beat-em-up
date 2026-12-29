@@ -15,6 +15,7 @@
   "combo": [
     "lanka_soldier_sword"
   ],
+  "on_defeat": "surrender",
   "magic": [],
   "controller": {
     "type": "surround_and_strike",

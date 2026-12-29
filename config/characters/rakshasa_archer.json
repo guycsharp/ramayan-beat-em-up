@@ -11,6 +11,7 @@
     "resistances": {}
   },
   "combo": ["rakshasa_arrow"],
+  "on_defeat": "surrender",
   "magic": [],
   "controller": {
     "type": "keep_distance_and_shoot",

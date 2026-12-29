@@ -15,6 +15,7 @@
   "combo": [
     "fire_thrower_fire"
   ],
+  "on_defeat": "surrender",
   "magic": [],
   "controller": {
     "type": "keep_distance_and_shoot",

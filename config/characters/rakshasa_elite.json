@@ -15,6 +15,7 @@
   "combo": [
     "rakshasa_elite_blow"
   ],
+  "on_defeat": "surrender",
   "magic": [],
   "controller": {
     "type": "surround_and_strike",

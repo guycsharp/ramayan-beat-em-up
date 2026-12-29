@@ -9,6 +9,7 @@ signal pause_wanted
 const NAME_SECONDS := 1.8
 const INTRO_SECONDS := 3.2
 const MAGIC_NAME_SECONDS := 0.9
+const DUST := Color("#b59c6c")
 const DEFEAT_LINES: Dictionary[StringName, String] = {
 	CharacterDefinition.YIELD: "%s yields",
 	CharacterDefinition.FLEE: "%s flees",
@@ -24,6 +25,9 @@ var _camera := SideCamera.new()
 var _display := FightDisplay.new()
 var _banner := Banner.new()
 var _hit_pause: HitPause
+var _run: LevelRun
+## Null while nobody is playing one.
+var _cutscene: CutscenePlayer
 
 
 func _init(
@@ -53,7 +57,8 @@ func _ready() -> void:
 	var factory := ActorFactory.new(battle, ControllerTypes.creators())
 	factory.actor_spawned.connect(_show_actor)
 	_add_run(factory)
-	_banner.announce(_level.display_name, _level.intro, INTRO_SECONDS)
+	_play_cutscene(_level.opening_scene, {}, func() -> void:
+		_banner.announce(_level.display_name, _level.intro, INTRO_SECONDS))
 
 
 func _process(_delta: float) -> void:
@@ -63,9 +68,20 @@ func _process(_delta: float) -> void:
 
 ## The pause menu needs the screen for itself.
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_PAUSED or what == NOTIFICATION_UNPAUSED:
-		for layer: CanvasLayer in find_children("*", "CanvasLayer", false, false):
-			layer.visible = what == NOTIFICATION_UNPAUSED
+	if what == NOTIFICATION_PAUSED:
+		_show_layers(func(_layer: CanvasLayer) -> bool: return false)
+	elif what == NOTIFICATION_UNPAUSED:
+		_show_layers_of_play()
+
+
+## A cutscene has the screen for itself too.
+func _show_layers_of_play() -> void:
+	_show_layers(func(layer: CanvasLayer) -> bool: return _cutscene == null or layer == _cutscene)
+
+
+func _show_layers(is_visible: Callable) -> void:
+	for layer: CanvasLayer in find_children("*", "CanvasLayer", false, false):
+		layer.visible = is_visible.call(layer)
 
 
 func announce(title: String, subtitle: String) -> void:
@@ -79,22 +95,23 @@ func _add_scenery() -> void:
 
 
 func _add_run(factory: ActorFactory) -> void:
-	var run := LevelRun.new(_level, factory, _catalog.balance.fruit_health)
-	add_child(run)
-	run.view_changed.connect(_camera.limit)
-	run.boss_appeared.connect(_introduce_boss)
-	run.wave_announced.connect(func(title: String) -> void:
+	_run = LevelRun.new(_level, factory, _catalog.balance.fruit_health)
+	add_child(_run)
+	_run.view_changed.connect(_camera.limit)
+	_run.boss_appeared.connect(_introduce_boss)
+	_run.wave_announced.connect(func(title: String) -> void:
 		_banner.announce(title, "", NAME_SECONDS))
-	run.fruit_placed.connect(_show_fruit)
-	run.path_blocked.connect(_banner.hide_go)
-	run.path_cleared.connect(func() -> void:
+	_run.fruit_placed.connect(_show_fruit)
+	_run.path_blocked.connect(_banner.hide_go)
+	_run.path_cleared.connect(func() -> void:
 		_banner.show_go()
 		_sounds.play(SoundDefinition.GO))
-	run.won.connect(won.emit)
-	run.lost.connect(lost.emit)
-	run.hero_spawned.connect(_camera.follow)
-	run.hero_spawned.connect(func(hero: Actor) -> void: _followed = hero)
-	run.start(_hero)
+	_run.boss_changed.connect(_on_boss_changed)
+	_run.won.connect(func() -> void: _play_cutscene(_level.closing_scene, {}, won.emit))
+	_run.lost.connect(lost.emit)
+	_run.hero_spawned.connect(_camera.follow)
+	_run.hero_spawned.connect(func(hero: Actor) -> void: _followed = hero)
+	_run.start(_hero)
 
 
 func _show_actor(actor: Actor) -> void:
@@ -114,11 +131,23 @@ func _show_actor(actor: Actor) -> void:
 	actor.shook_ground.connect(func(reach_metres: float) -> void:
 		GroundBurst.show_around(actor, reach_metres)
 		_camera.shake())
+	actor.animation_requested.connect(func(animation: StringName, _seconds: float) -> void:
+		if animation == &"run_off":
+			_hide_dropped_weapon(actor))
 	if DEFEAT_LINES.has(actor.definition.on_defeat):
 		actor.died.connect(func() -> void:
+			if not actor.is_boss:
+				return
 			_banner.announce_in_fight(
 				DEFEAT_LINES[actor.definition.on_defeat] % actor.definition.display_name, "",
 				NAME_SECONDS))
+
+
+## The model lets go of it from one picture to the next.
+func _hide_dropped_weapon(actor: Actor) -> void:
+	var dust := MagicSparks.new(DUST, 0.5, 14)
+	dust.position = actor.position + Vector3(0.0, 0.15, 0.4)
+	add_child(dust)
 
 
 func _show_fruit(fruit: Fruit) -> void:
@@ -135,6 +164,55 @@ func _show_magic(caster: Actor, magic: MagicDefinition, battle: Battle) -> void:
 	_sounds.play(SoundDefinition.MAGIC_BEGIN)
 	add_child(effect)
 	_banner.announce_in_fight(magic.display_name, magic.meaning, MAGIC_NAME_SECONDS)
+
+
+func _on_boss_changed(beaten: Actor, arriving: Actor, scene: StringName) -> void:
+	arriving.hide()
+	_play_cutscene(
+		scene, {CutsceneDefinition.BEATEN: beaten, CutsceneDefinition.ARRIVING: arriving},
+		func() -> void:
+			arriving.show()
+			_introduce_boss(arriving))
+
+
+## Lets the fight stand still, plays the scene, and calls what comes next. Goes straight on when
+## there is no such scene or when it is about another hero.
+func _play_cutscene(id: StringName, actors: Dictionary, next: Callable) -> void:
+	var scene: CutsceneDefinition = _catalog.cutscenes.get(id)
+	if scene == null or scene.needs_hero not in [&"", _hero]:
+		next.call()
+		return
+	_run.process_mode = Node.PROCESS_MODE_DISABLED
+	_cutscene = CutscenePlayer.new(
+		scene, _figures_for(scene, actors), _camera, _sounds, _skip_hint())
+	_cutscene.finished.connect(func() -> void:
+		_cutscene.queue_free()
+		_cutscene = null
+		_show_layers_of_play()
+		_run.process_mode = Node.PROCESS_MODE_INHERIT
+		next.call())
+	add_child(_cutscene)
+	_show_layers_of_play()
+
+
+## The fighters it is about, and the cast, who stand around the first of them or the hero.
+func _figures_for(scene: CutsceneDefinition, actors: Dictionary) -> Dictionary[StringName, StageFigure]:
+	var figures: Dictionary[StringName, StageFigure] = {}
+	figures[CutsceneDefinition.HERO] = StageFigure.of_actor(_followed)
+	for role: StringName in actors:
+		figures[role] = StageFigure.of_actor(actors[role])
+	var middle: Node3D = _followed if actors.is_empty() else actors.values()[0]
+	for role in scene.cast:
+		figures[role] = StageFigure.of_member(scene.cast[role], _catalog)
+		figures[role].node.position = scene.cast[role].place + Vector3(middle.position.x, 0.0, 0.0)
+		add_child(figures[role].node)
+	return figures
+
+
+func _skip_hint() -> String:
+	if TouchControls.are_needed():
+		return "Skip"
+	return "Skip (%s)" % " or ".join(_catalog.controls[&"confirm"])
 
 
 func _introduce_boss(boss: Actor) -> void:

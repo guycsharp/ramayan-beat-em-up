@@ -7,9 +7,14 @@ const ENEMIES := &"enemies"
 const DIE := &"die"
 const YIELD := &"yield"
 const FLEE := &"flee"
+const SURRENDER := &"surrender"
 
 var id: StringName
 var display_name: String
+## One line about a hero, for the menu. Empty for everyone else.
+var about := ""
+## The hero's picture in the menu. Empty for everyone else.
+var portrait := ""
 var team: StringName
 var model: StringName
 var max_health: float
@@ -29,7 +34,7 @@ var fury: FuryDefinition
 var body_metres := 0.0
 ## Farther than this from an opponent only the shadow can be seen. 0 for someone always in sight.
 var unseen_beyond_metres := 0.0
-## Whether a beaten one dies, kneels and gives up, or runs away.
+## Whether a beaten one dies, kneels and gives up, runs away, or first gives up and then runs.
 var on_defeat := DIE
 var controller_type: StringName
 ## Extra numbers for this type of controller, such as how often it attacks.

@@ -1,6 +1,7 @@
 {
   "heroes": ["rama", "lakshmana", "hanuman", "sita", "jambavan", "jatayu"],
   "difficulty": "normal",
+  "menu_level": "dandaka_forest",
   "ending": {
     "title": "Rama comes home",
     "text": "Sita is free, and lamps are lit all the way to Ayodhya.",

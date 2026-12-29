@@ -23,6 +23,8 @@ static func check(result: ConfigResult) -> void:
 		if not result.catalog.sounds.effects.has(magic.sound):
 			result.errors.append("magic/%s.json: sound names \"%s\", which is not in sounds.json"
 				% [magic.id, magic.sound])
+	for scene: CutsceneDefinition in result.catalog.cutscenes.values():
+		_check_cutscene(scene, result)
 	for level: LevelDefinition in result.catalog.levels.values():
 		_check_level(level, result)
 
@@ -36,12 +38,18 @@ static func _check_game(result: ConfigResult) -> void:
 		if not catalog.characters.has(hero):
 			result.errors.append("game.json: heroes names \"%s\", which is not in config/characters"
 				% hero)
+		elif not ResourceLoader.exists(catalog.characters[hero].portrait):
+			result.errors.append("characters/%s.json: portrait names \"%s\", which does not exist"
+				% [hero, catalog.characters[hero].portrait])
 	for hero in catalog.game.ending.heroes:
 		if not catalog.game.heroes.has(hero):
 			result.errors.append("game.json: ending.heroes names \"%s\", which is not in heroes" % hero)
 	if not catalog.levels.has(catalog.game.ending.level):
 		result.errors.append("game.json: ending.level names \"%s\", which is not in config/levels"
 			% catalog.game.ending.level)
+	if not catalog.levels.has(catalog.game.menu_level):
+		result.errors.append("game.json: menu_level names \"%s\", which is not in config/levels"
+			% catalog.game.menu_level)
 	for level_id in catalog.campaign:
 		if not catalog.levels.has(level_id):
 			result.errors.append("campaign.json: levels names \"%s\", which is not in config/levels"
@@ -87,10 +95,72 @@ static func _check_level(level: LevelDefinition, result: ConfigResult) -> void:
 	if not result.catalog.game.heroes.has(level.story_hero):
 		result.errors.append("%s: story_hero names \"%s\", which is not in the heroes of game.json"
 			% [file, level.story_hero])
+	_check_scene_of(level, level.opening_scene, [CutsceneDefinition.HERO], result)
+	_check_scene_of(level, level.closing_scene, [CutsceneDefinition.HERO], result)
 	for encounter in level.encounters:
+		if encounter.changes_into != &"" and not result.catalog.characters.has(encounter.changes_into):
+			result.errors.append("%s: changes_into names \"%s\", which is not in config/characters"
+				% [file, encounter.changes_into])
+		_check_scene_of(level, encounter.change_scene, [
+			CutsceneDefinition.HERO, CutsceneDefinition.BEATEN, CutsceneDefinition.ARRIVING], result)
 		for character in encounter.characters:
 			if not result.catalog.characters.has(character):
 				result.errors.append("%s: \"%s\" is not in config/characters" % [file, character])
+
+
+## roles are those the level itself brings to the scene.
+static func _check_scene_of(
+	level: LevelDefinition, scene_id: StringName, roles: Array[StringName], result: ConfigResult
+) -> void:
+	if scene_id == &"":
+		return
+	if not result.catalog.cutscenes.has(scene_id):
+		result.errors.append("levels/%s.json: \"%s\" is not in config/cutscenes" % [level.id, scene_id])
+		return
+	for who in _named_in(result.catalog.cutscenes[scene_id]):
+		if who not in roles and not result.catalog.cutscenes[scene_id].cast.has(who):
+			result.errors.append("cutscenes/%s.json: \"%s\" is neither in cast nor in the level %s"
+				% [scene_id, who, level.id])
+
+
+static func _named_in(scene: CutsceneDefinition) -> Array[StringName]:
+	var names: Array[StringName] = []
+	for step in scene.steps:
+		names.append_array(step.look_at)
+		for cue in step.cues:
+			names.append(cue.who)
+			if cue.stand_at != &"":
+				names.append(cue.stand_at)
+			if cue.face not in [&"", CutsceneCue.LEFT, CutsceneCue.RIGHT]:
+				names.append(cue.face)
+	return names
+
+
+static func _check_cutscene(scene: CutsceneDefinition, result: ConfigResult) -> void:
+	var file := "cutscenes/%s.json" % scene.id
+	var catalog := result.catalog
+	if scene.steps.is_empty():
+		result.errors.append("%s: steps is empty" % file)
+	if scene.needs_hero != &"" and not catalog.game.heroes.has(scene.needs_hero):
+		result.errors.append("%s: needs_hero names \"%s\", which is not in the heroes of game.json"
+			% [file, scene.needs_hero])
+	for member: CastMember in scene.cast.values():
+		if member.picture != "" and not ResourceLoader.exists(member.picture):
+			result.errors.append("%s: picture \"%s\" does not exist" % [file, member.picture])
+		elif member.picture == "" and not catalog.models.has(member.model):
+			result.errors.append("%s: model \"%s\" is not in config/models" % [file, member.model])
+	for step in scene.steps:
+		for cue in step.cues:
+			if cue.burst != "" and not ResourceLoader.exists(cue.burst):
+				result.errors.append("%s: burst \"%s\" does not exist" % [file, cue.burst])
+			if cue.sound != &"" and not catalog.sounds.effects.has(cue.sound):
+				result.errors.append("%s: sound \"%s\" is not in sounds.json" % [file, cue.sound])
+			if cue.animation == &"" or not scene.cast.has(cue.who):
+				continue
+			var model := scene.cast[cue.who].model
+			if catalog.models.has(model) and not catalog.models[model].animations.has(cue.animation):
+				result.errors.append("models/%s.json: animations has no \"%s\", which %s needs"
+					% [model, cue.animation, file])
 
 
 static func _check_character(character: CharacterDefinition, result: ConfigResult) -> void:
@@ -101,6 +171,8 @@ static func _check_character(character: CharacterDefinition, result: ConfigResul
 		needed.append(&"jump")
 	if character.on_defeat == CharacterDefinition.YIELD:
 		needed.append(&"yield")
+	if character.on_defeat == CharacterDefinition.SURRENDER:
+		needed.append_array([&"yield", &"run_off"] as Array[StringName])
 	var attacks := character.combo.duplicate()
 	if character.fury != null:
 		attacks.append_array(character.fury.combo)

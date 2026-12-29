@@ -1,5 +1,7 @@
 {
   "display_name": "Hanuman",
+  "about": "The son of the wind. A heavy mace, high leaps and great strength.",
+  "portrait": "res://assets/ui/portraits/hanuman.png",
   "team": "heroes",
   "model": "hanuman",
   "stats": {

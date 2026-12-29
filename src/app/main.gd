@@ -11,7 +11,9 @@ var _sounds := SoundPlayer.new()
 ## The menu or the level that is on the screen now.
 var _screen: Node
 ## Shown over a paused level. Null while nothing is paused.
-var _pause_menu: ChoiceMenu
+var _pause_menu: MenuPage
+## Where the menu key leads from the page that is shown. Empty for the start menu.
+var _back := Callable()
 ## Empty until the player has chosen one in the start menu.
 var _mode: GameMode
 var _level_index := 0
@@ -25,7 +27,8 @@ func _ready() -> void:
 	_progress.load_from_disk()
 	add_child(_overlay)
 	add_child(_sounds)
-	_sounds.turn(_progress.is_sound_on)
+	_sounds.set_music_volume(_progress.music_volume)
+	_sounds.set_effects_volume(_progress.effects_volume)
 	_load_config()
 
 
@@ -73,29 +76,106 @@ func _load_config() -> void:
 
 func _show_start_menu(focus := &"") -> void:
 	_mode = null
-	_level_index = 0
+	_back = Callable()
 	var menu := _menus.start(focus)
 	menu.chosen.connect(_on_start_choice)
-	_show_menu(MenuScreen.new(_catalog, _level(), menu), menu)
+	_show_menu(menu)
 
 
 func _on_start_choice(choice: StringName) -> void:
 	match choice:
-		GameMenus.CONTINUE_STORY:
-			_start_story(_catalog.campaign.find(_progress.story_level))
-		GameMenus.NEW_STORY:
-			_start_story(0)
+		GameMenus.CONTINUE:
+			if _progress.was_free_play:
+				_start_free_play(_progress.free_level)
+			else:
+				_start_story(_progress.story_level)
+		GameMenus.STORY:
+			if _catalog.campaign.has(_progress.story_level):
+				_show_mode_menu(_menus.story(), choice)
+			else:
+				_start_story(_catalog.campaign[0])
 		GameMenus.FREE_PLAY:
-			_mode = FreePlayMode.new()
+			if _catalog.campaign.has(_progress.free_level):
+				_show_mode_menu(_menus.free_play(), choice)
+			else:
+				_show_level_menu()
+		GameMenus.SETTINGS:
+			_show_settings(_show_menu, _show_start_menu.bind(choice))
+		GameMenus.QUIT:
+			get_tree().quit()
+
+
+## Asks whether to go on or to begin somewhere else. mode is the line of the start menu it is for.
+func _show_mode_menu(menu: ChoiceMenu, mode: StringName) -> void:
+	_back = _show_start_menu.bind(mode)
+	menu.chosen.connect(_on_mode_choice.bind(mode))
+	_show_menu(menu)
+
+
+func _on_mode_choice(choice: StringName, mode: StringName) -> void:
+	match choice:
+		GameMenus.CONTINUE:
+			if mode == GameMenus.STORY:
+				_start_story(_progress.story_level)
+			else:
+				_start_free_play(_progress.free_level)
+		GameMenus.FROM_THE_START:
+			_start_story(_catalog.campaign[0])
+		GameMenus.CHOOSE_LEVEL:
 			_show_level_menu()
-		GameMenus.DIFFICULTY:
+		GameMenus.BACK:
+			_show_start_menu(mode)
+
+
+func _start_story(level: StringName) -> void:
+	_mode = StoryMode.new()
+	_level_index = _catalog.campaign.find(level)
+	_open_level()
+
+
+func _start_free_play(level: StringName) -> void:
+	_mode = FreePlayMode.new()
+	_level_index = _catalog.campaign.find(level)
+	_open_level()
+
+
+func _show_level_menu() -> void:
+	var menu := _menus.levels()
+	menu.chosen.connect(_start_free_play)
+	_back = _show_start_menu.bind(GameMenus.FREE_PLAY)
+	_show_menu(menu)
+
+
+## show is how a page gets on the screen, which differs between the start menu and a paused level.
+func _show_settings(show: Callable, back: Callable, focus := &"") -> void:
+	var menu := _menus.settings(focus)
+	menu.music_changed.connect(func(share: float) -> void:
+		_progress.music_volume = share
+		_sounds.set_music_volume(share))
+	menu.effects_changed.connect(func(share: float) -> void:
+		_progress.effects_volume = share
+		_sounds.set_effects_volume(share)
+		_sounds.play(SoundDefinition.hit_with(&"blade")))
+	var leave := func() -> void:
+		_progress.save()
+		back.call()
+	menu.chosen.connect(func(choice: StringName) -> void:
+		if choice == SettingsMenu.DIFFICULTY:
 			_change_difficulty()
-			_show_start_menu(choice)
-		GameMenus.SOUND:
-			_progress.is_sound_on = not _progress.is_sound_on
-			_progress.save()
-			_sounds.turn(_progress.is_sound_on)
-			_show_start_menu(choice)
+			menu.show_difficulty(_catalog.game.difficulty)
+		elif choice == SettingsMenu.CONTROLS:
+			_show_controls(show, _show_settings.bind(show, back, SettingsMenu.CONTROLS))
+		else:
+			leave.call())
+	_back = leave
+	show.call(menu)
+
+
+func _show_controls(show: Callable, back: Callable) -> void:
+	var page := _menus.controls()
+	page.chosen.connect(func(_choice: StringName) -> void: back.call())
+	_back = back
+	show.call(page)
 
 
 func _change_difficulty() -> void:
@@ -103,28 +183,16 @@ func _change_difficulty() -> void:
 	var next := (names.find(_catalog.game.difficulty) + 1) % names.size()
 	_catalog.game.difficulty = names[next]
 	_progress.difficulty = names[next]
-	_progress.save()
-
-
-func _start_story(level_index: int) -> void:
-	_mode = StoryMode.new()
-	_level_index = level_index
-	_open_level()
-
-
-func _show_level_menu() -> void:
-	var menu := _menus.levels()
-	menu.chosen.connect(func(level: StringName) -> void:
-		_level_index = _catalog.campaign.find(level)
-		_open_level())
-	_show_menu(MenuScreen.new(_catalog, _level(), menu), menu)
 
 
 ## Starts the level, after the player has chosen a hero where the mode asks for one.
 func _open_level() -> void:
+	_progress.was_free_play = not _mode.is_story()
 	if _mode.is_story():
 		_progress.story_level = _level().id
-		_progress.save()
+	else:
+		_progress.free_level = _level().id
+	_progress.save()
 	if _mode.asks_for_hero():
 		_show_hero_menu(_mode as FreePlayMode)
 	else:
@@ -135,10 +203,12 @@ func _show_hero_menu(mode: FreePlayMode) -> void:
 	var menu := _menus.heroes(_level())
 	menu.chosen.connect(func(hero: StringName) -> void:
 		mode.choose(hero)
+		_progress.free_hero = hero
+		_progress.save()
 		_start_level())
-	var screen := MenuScreen.new(_catalog, _level(), menu)
-	menu.highlighted.connect(screen.show_hero)
-	_show_menu(screen, menu)
+	_back = _show_level_menu
+	_show_menu(menu)
+	menu.highlighted.connect((_screen as MenuScreen).show_hero)
 
 
 func _start_level() -> void:
@@ -177,17 +247,27 @@ func _show_ending() -> void:
 	var ending := _catalog.game.ending
 	var menu := _menus.ending()
 	menu.chosen.connect(func(_choice: StringName) -> void: _show_start_menu())
-	var screen := MenuScreen.new(_catalog, _catalog.levels[ending.level], menu)
+	var screen := MenuScreen.new(_catalog, _catalog.levels[ending.level])
 	screen.gather(ending.heroes)
-	_show_menu(screen, menu)
+	_let_be_heard(menu)
+	screen.show_page(menu)
+	_sounds.play_music(_catalog.sounds.menu_music)
+	_show(screen)
 
 
-## From a level to its pause menu and back, and from any other menu to the start menu.
+## From a level to its pause menu and back, and from any other page to the one before it.
 func _go_back() -> void:
-	if _pause_menu != null:
-		_resume()
-	elif _screen is LevelSession and not _next_step.is_valid():
-		_pause()
+	if _screen is LevelSession and not _next_step.is_valid():
+		if _pause_menu == null:
+			_pause()
+		elif _back.is_valid():
+			_back.call()
+		else:
+			_resume()
+	elif _back.is_valid():
+		var back := _back
+		_back = Callable()
+		back.call()
 	else:
 		_show_start_menu()
 
@@ -196,33 +276,59 @@ func _pause() -> void:
 	if _pause_menu != null or _next_step.is_valid():
 		return
 	get_tree().paused = true
-	_pause_menu = _menus.pause()
-	_pause_menu.chosen.connect(func(choice: StringName) -> void:
+	_show_pause_menu()
+
+
+func _show_pause_menu() -> void:
+	_back = Callable()
+	var menu := _menus.pause()
+	menu.chosen.connect(func(choice: StringName) -> void:
+		if choice == GameMenus.SETTINGS:
+			_show_settings(_show_over_level, _show_pause_menu)
+			return
 		_resume()
 		if choice == GameMenus.RESTART:
 			_start_level()
 		elif choice == GameMenus.LEAVE:
 			_show_start_menu())
-	_let_be_heard(_pause_menu)
-	add_child(_pause_menu)
+	_show_over_level(menu)
+
+
+func _show_over_level(page: MenuPage) -> void:
+	if _pause_menu != null:
+		_pause_menu.queue_free()
+	_pause_menu = page
+	_let_be_heard(page)
+	add_child(page)
 
 
 func _resume() -> void:
 	get_tree().paused = false
+	_back = Callable()
 	if _pause_menu != null:
 		_pause_menu.queue_free()
 		_pause_menu = null
 
 
-func _show_menu(screen: MenuScreen, menu: ChoiceMenu) -> void:
+## Turns the page where a menu is on the screen already, so that its scenery stays.
+func _show_menu(page: MenuPage) -> void:
 	_sounds.play_music(_catalog.sounds.menu_music)
-	_let_be_heard(menu)
+	_let_be_heard(page)
+	# The warrior is chosen in the place where the level is played.
+	var place := _level() if page is HeroMenu else _catalog.levels[_catalog.game.menu_level]
+	if _screen is MenuScreen and (_screen as MenuScreen).shows(place):
+		(_screen as MenuScreen).show_page(page)
+		return
+	var back := _back
+	var screen := MenuScreen.new(_catalog, place)
+	screen.show_page(page)
 	_show(screen)
+	_back = back
 
 
-func _let_be_heard(menu: ChoiceMenu) -> void:
-	menu.moved.connect(_sounds.play.bind(SoundDefinition.MENU_MOVE))
-	menu.chosen.connect(_sounds.play.bind(SoundDefinition.MENU_CHOOSE).unbind(1))
+func _let_be_heard(page: MenuPage) -> void:
+	page.moved.connect(_sounds.play.bind(SoundDefinition.MENU_MOVE))
+	page.chosen.connect(_sounds.play.bind(SoundDefinition.MENU_CHOOSE).unbind(1))
 
 
 ## Replaces what is on the screen. The old screen may be the one that asked for this, so it is

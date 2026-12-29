@@ -245,3 +245,13 @@ func _run(actor: Actor, seconds: float) -> void:
 func _free_actors() -> void:
 	_hero.free()
 	_enemy.free()
+
+
+func test_no_ordinary_enemy_dies() -> void:
+	var catalog := ConfigRepository.new("res://config", ControllerTypes.settings()).load_all().catalog
+	for level: LevelDefinition in catalog.levels.values():
+		for encounter in level.encounters:
+			var helpers := encounter.characters.slice(1 if encounter.is_boss else 0)
+			for character in helpers:
+				check(catalog.characters[character].on_defeat != CharacterDefinition.DIE,
+					"%s dies in %s" % [character, level.id])

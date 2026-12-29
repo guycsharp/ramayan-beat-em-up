@@ -16,6 +16,7 @@
   "combo": [
     "shield_bearer_bash"
   ],
+  "on_defeat": "surrender",
   "magic": [],
   "controller": {
     "type": "surround_and_strike",

@@ -13,6 +13,7 @@
   "combo": [
     "rakshasa_drum_beat"
   ],
+  "on_defeat": "surrender",
   "magic": [],
   "controller": {
     "type": "rally_allies",

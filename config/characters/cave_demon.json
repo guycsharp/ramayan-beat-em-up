@@ -15,6 +15,7 @@
   "combo": [
     "cave_demon_claw"
   ],
+  "on_defeat": "surrender",
   "magic": [],
   "controller": {
     "type": "surround_and_strike",

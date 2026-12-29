@@ -1,5 +1,7 @@
 {
   "display_name": "Jambavan",
+  "about": "The old king of the bears. Slow, but hardest to bring down.",
+  "portrait": "res://assets/ui/portraits/jambavan.png",
   "team": "heroes",
   "model": "jambavan",
   "stats": {
