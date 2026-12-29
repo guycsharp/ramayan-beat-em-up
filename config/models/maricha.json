@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/subahu.glb",
-  "scale": 0.96,
-  "hue_shift_degrees": 38,
+  "file": "res://assets/models/maricha.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",

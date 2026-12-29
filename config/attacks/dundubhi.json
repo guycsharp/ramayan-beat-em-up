@@ -27,7 +27,7 @@
     "lunge_metres": 3.6
   },
   "dundubhi_stamp": {
-    "animation": "attack_3",
+    "animation": "stamp",
     "delivery": "shockwave",
     "damage": 13,
     "damage_type": "blunt",

@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/lakshmana.glb",
-  "scale": 1.18,
-  "hue_shift_degrees": -110,
+  "file": "res://assets/models/indrajit.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",

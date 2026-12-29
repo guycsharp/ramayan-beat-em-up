@@ -1,12 +1,14 @@
 {
-  "file": "res://assets/models/viradha.glb",
-  "scale": 1.3,
-  "hue_shift_degrees": -34,
+  "file": "res://assets/models/ravana.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",
     "attack_1": "attack_1",
     "attack_2": "attack_2",
+    "cast": "cast",
+    "pound": "pound",
+    "throw": "throw",
     "hurt": "hurt",
     "knocked_down": "knocked_down",
     "get_up": "get_up",

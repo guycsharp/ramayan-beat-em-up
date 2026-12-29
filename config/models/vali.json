@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/hanuman.glb",
-  "scale": 1.3,
-  "hue_shift_degrees": -14,
+  "file": "res://assets/models/vali.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",

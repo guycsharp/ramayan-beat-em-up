@@ -1,7 +1,6 @@
 {
-  "file": "res://assets/models/viradha.glb",
-  "scale": 0.95,
-  "hue_shift_degrees": 150,
+  "file": "res://assets/models/mayavi.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",

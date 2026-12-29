@@ -13,7 +13,7 @@
     "reaction": "stagger"
   },
   "ravana_arrows": {
-    "animation": "attack_2",
+    "animation": "throw",
     "delivery": "projectile",
     "damage": 12,
     "damage_type": "pierce",
@@ -42,7 +42,7 @@
     "reaction": "knock_down"
   },
   "ravana_fire": {
-    "animation": "attack_2",
+    "animation": "cast",
     "delivery": "projectile",
     "damage": 15,
     "damage_type": "fire",
@@ -58,7 +58,7 @@
     "projectile_count": 3
   },
   "ravana_quake": {
-    "animation": "attack_2",
+    "animation": "pound",
     "delivery": "shockwave",
     "damage": 15,
     "damage_type": "blunt",

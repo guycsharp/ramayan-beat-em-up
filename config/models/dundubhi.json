@@ -1,12 +1,12 @@
 {
-  "file": "res://assets/models/jambavan.glb",
-  "scale": 1.22,
-  "hue_shift_degrees": -120,
+  "file": "res://assets/models/dundubhi.glb",
+  "scale": 1.0,
   "animations": {
     "idle": "idle",
     "walk": "walk",
     "attack_1": "attack_1",
     "attack_3": "attack_3",
+    "stamp": "stamp",
     "hurt": "hurt",
     "knocked_down": "knocked_down",
     "get_up": "get_up",

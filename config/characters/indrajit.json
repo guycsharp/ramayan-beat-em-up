@@ -24,6 +24,7 @@
     "speed_factor": 1.25,
     "combo": [
       "indrajit_lightning",
+      "indrajit_dash",
       "indrajit_arrows"
     ]
   },
