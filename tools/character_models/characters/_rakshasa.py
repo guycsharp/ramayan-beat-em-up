@@ -1,6 +1,7 @@
 """Shared builder for sculpted demons, so each one only states what is different."""
 import os
 import numpy as np
+from kit import clips as k
 from kit import fit
 from kit.cutout import Cutout
 from kit.finish import painter
@@ -16,11 +17,14 @@ def richer(c, met, pos, n):
     return np.clip(lum + (c - lum) * 1.18, 0, 1) * 1.04, met * 0
 
 
-def demon(name, height, joints, grip, head, reach=.10, cuff=.03, cloth=None, sash=None, hem=.2, tail=None, top=None, flat=.12, look=richer, paw=False, plates=None):
+def demon(name, height, joints, grip, head, reach=.10, cuff=.03, cloth=None, sash=None, hem=.2, tail=None, top=None, flat=.12, look=richer, paw=False, plates=None, stretch=1., drop=None, ahead=0.):
     """joints: painted positions, fractions of height. head, cloth, sash, tail, top: masks (points, colours) -> 0..1"""
     src = os.path.join(HERE, "sources", name)
     b = Sculpt(src, "body", BODY[2:], look, flat=flat, finish=painter(src))
+    b.P[:, 2] -= ahead  # long hair pushes the body off the middle; ahead: how far, as a fraction of height
     P, col = b.P.copy(), b.vertex_color
+    if drop:  # stray pieces of the sculpt, such as the stub of a painted-out tail
+        b.F = b.F[~drop(P, col)[b.F].all(1)]
     j = fit.depth(P, joints)
     j["Toes"][2] = j["Foot"][2] + .06
     g = np.array([*grip, fit.depth(P, {"g": grip})["g"][2]])
@@ -32,6 +36,12 @@ def demon(name, height, joints, grip, head, reach=.10, cuff=.03, cloth=None, sas
         guard = fit.soften((m(plates) * (1 - H))[:, None], P, b.F, 3)[:, 0] > .3
         arm = arm * ~guard
     b.P, b.N, jt, g = fit.straighten(P, b.N, j, g, arm, parts)
+    if stretch != 1:  # longer arms, hands keep their size
+        a, h = jt["UpperArm"][0], jt["Hand"][0]
+        far = lambda x: x + (stretch - 1) * np.clip(x - a, 0, h - a)
+        b.P[:, 0] += (far(np.abs(b.P[:, 0])) - np.abs(b.P[:, 0])) * np.sign(b.P[:, 0]) * (arm > .5)
+        jt = {n: np.array([far(v[0]), *v[1:]]) if n in ("LowerArm", "Hand") else v for n, v in jt.items()}
+        g = np.array([far(g[0]), *g[1:]])
     if plates:
         d = j["LowerArm"] - j["UpperArm"]
         half = fit.turn(d, d / np.linalg.norm(d) + [1., 0, 0])
@@ -82,3 +92,36 @@ def retime(clip, *marks):
     T = keys[-1][0]
     a, b = zip((0, 0), *marks, (1, 1))
     return loop, [(float(np.interp(t / T, a, b)) * T, k) for t, k in keys]
+
+
+def timed(clip, length, *marks):
+    """Fit a clip to a length in seconds: marks are (fraction of the old clip, seconds in the new one)."""
+    loop, keys = clip
+    T = keys[-1][0]
+    a, b = zip((0, 0), *marks, (1, length))
+    return loop, [(float(np.interp(t / T, a, b)), k) for t, k in keys]
+
+
+# where the blow lands in the shared clips, as fractions of their length
+def sweep(s, length, start, end):
+    return timed(k.heavy_swing(s), length, (.42, start), (.56, end))
+
+
+def swipe(s, length, start, end, side="r"):
+    return timed(k.claw(s, side), length, (.38, start), (.53, end))
+
+
+def smash(s, length, hit):
+    return timed(k.overhead(s, two=0), length, (.54, hit))
+
+
+def pound(s, length, hit):
+    return timed(k.slam(s), length, (.452, hit))
+
+
+def spell(s, length, release):
+    return timed(k.cast(s), length, (.417, release))
+
+
+def shoot(s, length, release):
+    return timed(k.bow_shot(s), length, (.69, release))

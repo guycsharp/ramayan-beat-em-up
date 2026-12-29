@@ -15,7 +15,7 @@ def one(item):
     name, clip, yaw, x, *feet = item.split(":")
     clip, t = clip.split("@")
     g = Glb(os.path.join(OUT, name + ".glb"))
-    span = max(g.P[:, 1].max() * 1.5, 2.6, np.ptp(g.P[:, 0]) * 1.35 if name == "jatayu" else 0, 4.8 if name in ("subahu", "khara", "dushana", "trishiras") else 0)
+    span = 6.4 if name == "kabandha" else max(g.P[:, 1].max() * 1.5, 2.6, np.ptp(g.P[:, 0]) * 1.35 if name == "jatayu" else 0, 5.4 if name in ("subahu", "khara", "dushana", "trishiras", "kabandha", "ravana") else 0)
     s = int(span * PX)
     return cutout(g, clip, float(t), float(yaw), (s, s), span, (0, span * .43, 0)), float(x), float(feet[0]) if feet else 1235, g.P[:, 1].max()
 

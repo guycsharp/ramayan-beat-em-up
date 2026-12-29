@@ -23,7 +23,8 @@ def overpaint(c, pos, n, H, HF, src, bright=1.06, picture="concept_crop.png"):
         return (im[j, i] * (1 - u) + im[j, i + 1] * u) * (1 - v) + (im[j + 1, i] * (1 - u) + im[j + 1, i + 1] * u) * v
     # nearest surface seen from the front
     G = 420
-    cell = lambda p: (np.clip(((p[:, 0] + .55) / 1.1 * G).astype(int), 0, G - 1), np.clip((p[:, 1] / 1.1 * G).astype(int), 0, G - 1))
+    half = max(.55, np.abs(H[:, 0]).max() + .02)
+    cell = lambda p: (np.clip(((p[:, 0] + half) / (2 * half) * G).astype(int), 0, G - 1), np.clip((p[:, 1] / 1.1 * G).astype(int), 0, G - 1))
     T = np.concatenate([H, H[HF].mean(1)])
     z = np.full((G, G), -9.)
     np.maximum.at(z, cell(T), T[:, 2])
@@ -32,6 +33,10 @@ def overpaint(c, pos, n, H, HF, src, bright=1.06, picture="concept_crop.png"):
     q = np.flatnonzero((seen > .9) & (n[:, 2] > .6))
     q = q[:: max(len(q) // 9000, 1)]
     best = (9, None)
+    box = np.argwhere(im.max(2) > .06)
+    lo, up = box.min(0), box.max(0) + 1
+    if up[0] - lo[0] < .95 * S:  # wider than tall: the figure does not fill the picture from top to bottom
+        best = (9, ((up[0] - lo[0]) / S, (lo[1] + up[1]) / 2 / S - .5, up[0] / S - 1))
     for step in (.004, .0015, .0006):
         s0, x0, y0 = best[1] or (1.0, 0., .004)
         for s in s0 + np.arange(-3, 4) * step:
