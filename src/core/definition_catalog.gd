@@ -16,6 +16,9 @@ var lighting: Dictionary[StringName, LightingDefinition] = {}
 var campaign: Array[StringName] = []
 ## Input action to the names of the keys that trigger it.
 var controls: Dictionary[StringName, PackedStringArray] = {}
+var touch_layout := TouchLayoutDefinition.new()
+## Kind of device, computer or phone, to how the game is drawn on it.
+var graphics: Dictionary[StringName, GraphicsDefinition] = {}
 
 
 func attacks_named(ids: Array[StringName]) -> Array[AttackDefinition]:

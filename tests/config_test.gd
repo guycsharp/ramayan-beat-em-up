@@ -122,6 +122,18 @@ func test_unknown_key_is_reported() -> void:
 	_check_errors(["controls.json: jump names \"Spce\", which is not a key"])
 
 
+func test_touch_button_without_an_action_is_reported() -> void:
+	_copy_with("touch_controls.json", "\"jump\"", "\"jmp\"")
+	_check_errors(["touch_controls.json: buttons.jmp is not an action; "
+		+ "the choices are: attack, jump, magic"])
+
+
+func test_impossible_smoothing_is_reported() -> void:
+	_copy_with("graphics.json", "\"smooth_edges\": 2, \"pictures_per_second\": 60",
+		"\"smooth_edges\": 3, \"pictures_per_second\": 60")
+	_check_errors(["graphics.json: phone.smooth_edges must be 0, 2, 4 or 8"])
+
+
 func test_broken_json_names_the_file_and_line() -> void:
 	_copy_with("balance.json", "\"minimum_damage\": 1,", "\"minimum_damage\": 1")
 	var errors := _load_copy().errors

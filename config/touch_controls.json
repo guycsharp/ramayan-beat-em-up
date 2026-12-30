@@ -1,0 +1,20 @@
+{
+  "button_color": "#1c2b458c",
+  "edge_color": "#fff5d6cc",
+  "held_color": "#ffc94dbf",
+  "text_size": 22,
+  "stick": {
+    "from_left": 170,
+    "from_bottom": 170,
+    "radius": 95,
+    "knob_radius": 42,
+    "dead_share": 0.2,
+    "screen_share": 0.45
+  },
+  "buttons": {
+    "attack": { "label": "Attack", "from_right": 140, "from_bottom": 135, "radius": 75 },
+    "jump": { "label": "Jump", "from_right": 300, "from_bottom": 95, "radius": 58 },
+    "magic": { "label": "Magic", "from_right": 265, "from_bottom": 245, "radius": 58 }
+  },
+  "pause": { "from_top": 46, "radius": 32 }
+}

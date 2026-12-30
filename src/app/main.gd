@@ -32,6 +32,22 @@ func _ready() -> void:
 	_load_config()
 
 
+## What a phone tells the game: its back button, and that the player has gone to another app.
+## Deferred, because no node can be added while a notification is going round.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_on_back_button.call_deferred()
+	elif what == NOTIFICATION_APPLICATION_PAUSED and _screen is LevelSession:
+		_pause.call_deferred()
+
+
+func _on_back_button() -> void:
+	if _is_at_start_menu():
+		get_tree().quit()
+	else:
+		_go_back()
+
+
 ## A tap counts when the finger lifts, so that it cannot also press a button of the next menu.
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch and not event.is_pressed() and _next_step.is_valid():
@@ -66,6 +82,7 @@ func _load_config() -> void:
 	_sounds.use(_catalog.sounds)
 	_menus = GameMenus.new(_catalog, _progress)
 	InputBindings.apply(_catalog.controls)
+	GraphicsSettings.apply(_catalog.graphics, get_viewport())
 	_overlay.show_controls(_catalog.controls, OS.is_debug_build())
 	_level_index = mini(_level_index, _catalog.campaign.size() - 1)
 	if _mode == null:
@@ -253,6 +270,7 @@ func _show_ending() -> void:
 	screen.show_page(menu)
 	_sounds.play_music(_catalog.sounds.menu_music)
 	_show(screen)
+	_back = _show_start_menu
 
 
 ## From a level to its pause menu and back, and from any other page to the one before it.
@@ -270,6 +288,10 @@ func _go_back() -> void:
 		back.call()
 	else:
 		_show_start_menu()
+
+
+func _is_at_start_menu() -> bool:
+	return _catalog == null or (_screen is MenuScreen and not _back.is_valid())
 
 
 func _pause() -> void:

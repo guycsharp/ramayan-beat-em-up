@@ -1,0 +1,3 @@
+# The tests compare text over several lines, so every computer gets the same line ends.
+*.gd text eol=lf
+*.json text eol=lf

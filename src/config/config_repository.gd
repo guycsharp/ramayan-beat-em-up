@@ -7,6 +7,10 @@ const ACTIONS: Array[StringName] = [
 	&"magic", &"confirm", &"menu",
 ]
 
+## The actions a button on a phone's screen can be made for.
+const TOUCH_ACTIONS: Array[StringName] = [&"attack", &"jump", &"magic"]
+const SMOOTH_EDGES: Array[int] = [0, 2, 4, 8]
+
 var _root: String
 ## Controller type to the names of the settings it needs.
 var _controller_settings: Dictionary[StringName, Array]
@@ -22,6 +26,8 @@ func load_all() -> ConfigResult:
 	_load_game(result)
 	_load_balance(result)
 	_load_controls(result)
+	_load_touch_layout(result)
+	_load_graphics(result)
 	_load_sounds(result)
 	for file in _files_in("attacks"):
 		_load_attacks(file, result)
@@ -116,6 +122,29 @@ func _load_controls(result: ConfigResult) -> void:
 			if OS.find_keycode_from_string(key_name) == KEY_NONE:
 				reader.report(action, "names \"%s\", which is not a key" % key_name)
 		result.catalog.controls[action] = key_names
+	reader.report_unknown_fields()
+
+
+func _load_touch_layout(result: ConfigResult) -> void:
+	var reader := _read("touch_controls.json", result.errors)
+	if reader != null:
+		result.catalog.touch_layout = TouchLayoutReader.read(reader, TOUCH_ACTIONS)
+
+
+func _load_graphics(result: ConfigResult) -> void:
+	var reader := _read("graphics.json", result.errors)
+	if reader == null:
+		return
+	for device: StringName in [GraphicsDefinition.COMPUTER, GraphicsDefinition.PHONE]:
+		var fields := reader.section(device)
+		var graphics := GraphicsDefinition.new()
+		graphics.sharpness = fields.number("sharpness", 0.25, 1.0)
+		graphics.smooth_edges = int(fields.number("smooth_edges"))
+		if graphics.smooth_edges not in SMOOTH_EDGES:
+			fields.report("smooth_edges", "must be 0, 2, 4 or 8")
+		graphics.pictures_per_second = int(fields.number("pictures_per_second"))
+		fields.report_unknown_fields()
+		result.catalog.graphics[device] = graphics
 	reader.report_unknown_fields()
 
 

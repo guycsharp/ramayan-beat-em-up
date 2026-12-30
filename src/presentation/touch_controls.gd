@@ -4,32 +4,21 @@ extends CanvasLayer
 
 signal pause_pressed
 
-const STICK_RADIUS := 95.0
-const KNOB_RADIUS := 42.0
-const DEAD_SHARE := 0.2
-## Distance from the lower left corner to the middle of the stick.
-const STICK_AT := Vector2(170, 170)
-## A finger this far left of the middle of the screen moves the stick.
-const STICK_SIDE := 0.45
-const FACE := Color(0.11, 0.17, 0.27, 0.55)
-const EDGE := Color(1.0, 0.96, 0.84, 0.8)
-const HELD := Color(1.0, 0.79, 0.3, 0.75)
-const FONT_SIZE := 22
+## A finger may land this much outside a button's edge.
+const BUTTON_MARGIN := 1.15
+const PAUSE_MARGIN := 1.4
+const EDGE_WIDTH := 3.0
+## How far the knob moves, as a share of the stick's radius.
+const KNOB_TRAVEL := 0.6
 
-## Action, label, distance from the lower right corner to the middle, and radius.
-const BUTTONS: Array[Dictionary] = [
-	{"action": &"attack", "label": "Attack", "at": Vector2(140, 135), "radius": 75.0},
-	{"action": &"jump", "label": "Jump", "at": Vector2(300, 95), "radius": 58.0},
-	{"action": &"magic", "label": "Magic", "at": Vector2(265, 245), "radius": 58.0},
-]
-const PAUSE_AT := Vector2(0.5, 46.0)
-const PAUSE_RADIUS := 32.0
-
+var _layout: TouchLayoutDefinition
 var _area := SafeArea.new()
 var _canvas := Control.new()
 var _stick_finger := -1
 var _pause_finger := -1
 var _stick := Vector2.ZERO
+## The middle of the stick while a thumb holds it: the place where the thumb landed.
+var _stick_held_at := Vector2.ZERO
 ## Finger number to the action it holds down.
 var _held: Dictionary[int, StringName] = {}
 
@@ -38,7 +27,8 @@ static func are_needed() -> bool:
 	return DisplayServer.is_touchscreen_available()
 
 
-func _init() -> void:
+func _init(layout: TouchLayoutDefinition) -> void:
+	_layout = layout
 	_canvas.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_canvas.draw.connect(_draw_controls)
@@ -46,13 +36,17 @@ func _init() -> void:
 	add_child(_area)
 
 
+func _ready() -> void:
+	visibility_changed.connect(_let_go_when_hidden)
+
+
 func _exit_tree() -> void:
-	for finger: int in _held.keys():
-		_let_go(finger)
-	_move_stick(Vector2.ZERO)
+	_let_go_of_all()
 
 
 func _input(event: InputEvent) -> void:
+	if not visible:
+		return
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
 		if touch.pressed:
@@ -66,18 +60,24 @@ func _input(event: InputEvent) -> void:
 
 
 func _touch(finger: int, at: Vector2) -> void:
-	if at.distance_to(_pause_place()) <= PAUSE_RADIUS * 1.4:
+	if at.distance_to(_pause_place()) <= _layout.pause_radius * PAUSE_MARGIN:
 		_pause_finger = finger
 		return
-	for button in BUTTONS:
-		if at.distance_to(_canvas.size - button.at) <= button.radius * 1.15:
+	for button in _layout.buttons:
+		if at.distance_to(_canvas.size - button.from_corner) <= button.radius * BUTTON_MARGIN:
 			_held[finger] = button.action
 			Input.action_press(button.action)
 			_canvas.queue_redraw()
 			return
-	if at.x < _canvas.size.x * STICK_SIDE and _stick_finger < 0:
+	if at.x < _canvas.size.x * _layout.stick_screen_share and _stick_finger < 0:
 		_stick_finger = finger
+		_stick_held_at = stick_middle(at, _canvas.size, _layout.stick_radius)
 		_point_stick(at)
+
+
+## Where the stick goes for a thumb that lands here: under the thumb, but never off the screen.
+static func stick_middle(thumb: Vector2, canvas: Vector2, radius: float) -> Vector2:
+	return thumb.clamp(Vector2(radius, radius), canvas - Vector2(radius, radius))
 
 
 ## Pausing waits for the finger to lift, or the same touch would also press a button of the menu.
@@ -94,13 +94,27 @@ func _let_go(finger: int) -> void:
 		_canvas.queue_redraw()
 
 
+## The finger that lifts during a cutscene or the pause menu is not heard here.
+func _let_go_when_hidden() -> void:
+	if not visible:
+		_let_go_of_all()
+
+
+func _let_go_of_all() -> void:
+	_pause_finger = -1
+	_stick_finger = -1
+	for finger: int in _held.keys():
+		_let_go(finger)
+	_move_stick(Vector2.ZERO)
+
+
 func _point_stick(at: Vector2) -> void:
-	_move_stick(((at - _stick_place()) / STICK_RADIUS).limit_length())
+	_move_stick(((at - _stick_place()) / _layout.stick_radius).limit_length())
 
 
 func _move_stick(to: Vector2) -> void:
 	_stick = to
-	var pushed := to if to.length() > DEAD_SHARE else Vector2.ZERO
+	var pushed := to if to.length() > _layout.dead_share else Vector2.ZERO
 	_push(&"move_left", -pushed.x)
 	_push(&"move_right", pushed.x)
 	_push(&"move_away", -pushed.y)
@@ -120,31 +134,35 @@ func _on_canvas(at: Vector2) -> Vector2:
 
 
 func _stick_place() -> Vector2:
-	return Vector2(STICK_AT.x, _canvas.size.y - STICK_AT.y)
+	if _stick_finger >= 0:
+		return _stick_held_at
+	return Vector2(_layout.stick_from_corner.x, _canvas.size.y - _layout.stick_from_corner.y)
 
 
 func _pause_place() -> Vector2:
-	return Vector2(_canvas.size.x * PAUSE_AT.x, PAUSE_AT.y)
+	return Vector2(_canvas.size.x / 2.0, _layout.pause_from_top)
 
 
 func _draw_controls() -> void:
-	_draw_disc(_stick_place(), STICK_RADIUS, FACE)
-	_draw_disc(_stick_place() + _stick * STICK_RADIUS * 0.6, KNOB_RADIUS, HELD)
-	for button in BUTTONS:
-		var at: Vector2 = _canvas.size - button.at
-		_draw_disc(at, button.radius, HELD if button.action in _held.values() else FACE)
+	_draw_disc(_stick_place(), _layout.stick_radius, _layout.button_color)
+	_draw_disc(_stick_place() + _stick * _layout.stick_radius * KNOB_TRAVEL,
+		_layout.knob_radius, _layout.held_color)
+	for button in _layout.buttons:
+		var at := _canvas.size - button.from_corner
+		var is_held := button.action in _held.values()
+		_draw_disc(at, button.radius, _layout.held_color if is_held else _layout.button_color)
 		_draw_label(at, button.label, button.radius)
-	_draw_disc(_pause_place(), PAUSE_RADIUS, FACE)
+	_draw_disc(_pause_place(), _layout.pause_radius, _layout.button_color)
 	for side: float in [-1.0, 1.0]:
-		_canvas.draw_rect(
-			Rect2(_pause_place() + Vector2(side * 8.0 - 3.5, -12.0), Vector2(7.0, 24.0)), EDGE)
+		var bar := Rect2(_pause_place() + Vector2(side * 8.0 - 3.5, -12.0), Vector2(7.0, 24.0))
+		_canvas.draw_rect(bar, _layout.edge_color)
 
 
 func _draw_disc(at: Vector2, radius: float, color: Color) -> void:
 	_canvas.draw_circle(at, radius, color, true, -1.0, true)
-	_canvas.draw_circle(at, radius, EDGE, false, 3.0, true)
+	_canvas.draw_circle(at, radius, _layout.edge_color, false, EDGE_WIDTH, true)
 
 
 func _draw_label(at: Vector2, text: String, radius: float) -> void:
-	_canvas.draw_string(ThemeDB.fallback_font, at + Vector2(-radius, FONT_SIZE * 0.35), text,
-		HORIZONTAL_ALIGNMENT_CENTER, radius * 2.0, FONT_SIZE, Color.WHITE)
+	_canvas.draw_string(ThemeDB.fallback_font, at + Vector2(-radius, _layout.text_size * 0.35),
+		text, HORIZONTAL_ALIGNMENT_CENTER, radius * 2.0, _layout.text_size, Color.WHITE)

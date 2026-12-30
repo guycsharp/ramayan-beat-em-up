@@ -46,7 +46,7 @@ func _ready() -> void:
 	for node: Node in [_camera, _display, _banner, _hit_pause]:
 		add_child(node)
 	if TouchControls.are_needed():
-		var touch := TouchControls.new()
+		var touch := TouchControls.new(_catalog.touch_layout)
 		touch.pause_pressed.connect(pause_wanted.emit)
 		add_child(touch)
 	var battle := Battle.new(_catalog, LevelRun.walkable_area(_level))

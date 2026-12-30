@@ -10,6 +10,13 @@ A side-scrolling fighter in 3D, built in Godot 4.8.
 
 Move with W A S D or the arrow keys, jump with Space, attack with J, and use magic with K when the bar under the health is full. Press J repeatedly for a combo.
 
+## On an Android phone
+
+The app is built with Godot's Android export, set up in `export_presets.cfg`: **Project > Export > Android**, or
+`godot --headless --path . --export-debug Android build/ramayan.apk`. Godot needs its Android export templates for this.
+
+The left thumb moves, and the buttons on the right attack, jump and use magic. The phone's back button pauses a level, and so does going to another app.
+
 ## Change things
 
 | To change | Edit |
@@ -37,6 +44,8 @@ Move with W A S D or the arrow keys, jump with Space, attack with J, and use mag
 | The paintings of a place | Its folder in `assets/environments/`, made by the two scripts in `tools/scenery_paintings/` |
 | Where the paintings stand | The place's file in `src/presentation/scenery/`, such as `war_camp_scenery.gd` |
 | Keys | `config/controls.json` |
+| Place, size, colour and text of the buttons on a phone's screen | `config/touch_controls.json` |
+| How finely the game is drawn on a computer and on a phone; a lower `sharpness` makes a slow phone faster | `config/graphics.json` |
 | The 3D model | Put `rama.glb` in `assets/models/`, or change `file` in `config/models/rama.json` |
 
 With the game window in front, F5 reloads the config files without a restart. A mistake in a file is shown on screen with the file and field to fix. A new model file needs a restart.

@@ -1,0 +1,4 @@
+{
+  "computer": { "sharpness": 1.0, "smooth_edges": 2, "pictures_per_second": 0 },
+  "phone": { "sharpness": 0.75, "smooth_edges": 2, "pictures_per_second": 60 }
+}
