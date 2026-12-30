@@ -14,7 +14,6 @@ const RESUME := &"resume"
 const RESTART := &"restart"
 const LEAVE := &"leave"
 const GAME_TITLE_SIZE := 84
-const LEVEL_COLUMNS := 3
 
 const ACTION_NAMES: Dictionary[StringName, String] = {
 	&"jump": "Jump", &"attack": "Attack", &"magic": "Magic", &"confirm": "Go on, skip a scene",
@@ -23,11 +22,13 @@ const ACTION_NAMES: Dictionary[StringName, String] = {
 
 var _catalog: DefinitionCatalog
 var _progress: SavedProgress
+var _sizes: ScreenSizesDefinition
 
 
 func _init(catalog: DefinitionCatalog, progress: SavedProgress) -> void:
 	_catalog = catalog
 	_progress = progress
+	_sizes = catalog.screen_sizes[Device.kind()]
 
 
 func start(focus: StringName) -> ChoiceMenu:
@@ -39,14 +40,16 @@ func start(focus: StringName) -> ChoiceMenu:
 		MenuChoice.new(STORY, "Story mode", "The story chooses the hero for each level"),
 		MenuChoice.new(FREE_PLAY, "Free play", "You choose the warrior, and any level is open"),
 		MenuChoice.new(SETTINGS, "Settings", "Volume, difficulty and controls"),
-		MenuChoice.new(QUIT, "Quit"),
 	] as Array[MenuChoice])
-	return ChoiceMenu.new("Ramayan", "", choices, focus, 1, GAME_TITLE_SIZE)
+	# On a phone the back button of the phone leaves the game.
+	if not Device.is_phone():
+		choices.append(MenuChoice.new(QUIT, "Quit"))
+	return ChoiceMenu.new(_sizes, "Ramayan", "", choices, focus, false, GAME_TITLE_SIZE)
 
 
 ## Asked only when a story has been begun.
 func story() -> ChoiceMenu:
-	return ChoiceMenu.new("Story mode", "", [
+	return ChoiceMenu.new(_sizes, "Story mode", "", [
 		MenuChoice.new(CONTINUE, "Continue", _place(_progress.story_level)),
 		MenuChoice.new(FROM_THE_START, "Begin again", "From level 1. The old place is forgotten"),
 		MenuChoice.new(BACK, "Back"),
@@ -55,7 +58,7 @@ func story() -> ChoiceMenu:
 
 ## Asked only when free play has been begun.
 func free_play() -> ChoiceMenu:
-	return ChoiceMenu.new("Free play", "", [
+	return ChoiceMenu.new(_sizes, "Free play", "", [
 		MenuChoice.new(CONTINUE, "Continue", _place(_progress.free_level)),
 		MenuChoice.new(CHOOSE_LEVEL, "Choose a level", "Every level is open"),
 		MenuChoice.new(BACK, "Back"),
@@ -68,7 +71,8 @@ func levels() -> ChoiceMenu:
 		var level := _catalog.levels[_catalog.campaign[index]]
 		choices.append(MenuChoice.new(
 			level.id, "%d. %s" % [index + 1, level.display_name], level.intro))
-	return ChoiceMenu.new("Choose a level", "", choices, _progress.free_level, LEVEL_COLUMNS)
+	return _with_way_back(
+		ChoiceMenu.new(_sizes, "Choose a level", "", choices, _progress.free_level, true))
 
 
 func heroes(level: LevelDefinition) -> HeroMenu:
@@ -77,12 +81,13 @@ func heroes(level: LevelDefinition) -> HeroMenu:
 	for hero in _catalog.game.heroes:
 		characters.append(_catalog.characters[hero])
 		magic[hero] = _catalog.magic_for(_catalog.characters[hero])
-	return HeroMenu.new(_place(level.id), characters, magic, _progress.free_hero)
+	return _with_way_back(
+		HeroMenu.new(_sizes, _place(level.id), characters, magic, _progress.free_hero))
 
 
 func settings(focus := &"") -> SettingsMenu:
 	return SettingsMenu.new(
-		_progress.music_volume, _progress.effects_volume, _catalog.game.difficulty, focus)
+		_sizes, _progress.music_volume, _progress.effects_volume, _catalog.game.difficulty, focus)
 
 
 func controls() -> ControlsPage:
@@ -92,7 +97,7 @@ func controls() -> ControlsPage:
 			"Move": "Left thumb, anywhere on the left", "Attack, jump, magic": "Buttons on the right",
 			"Pause": "Button at the top",
 		}
-		return ControlsPage.new(rows)
+		return ControlsPage.new(_sizes, rows)
 	var keys := _catalog.controls
 	var letters := PackedStringArray()
 	for action: StringName in [&"move_away", &"move_left", &"move_closer", &"move_right"]:
@@ -100,11 +105,11 @@ func controls() -> ControlsPage:
 	rows["Move"] = "%s or arrows" % " ".join(letters)
 	for action in ACTION_NAMES:
 		rows[ACTION_NAMES[action]] = " or ".join(keys[action])
-	return ControlsPage.new(rows)
+	return ControlsPage.new(_sizes, rows)
 
 
 func pause() -> ChoiceMenu:
-	return ChoiceMenu.new("Paused", "", [
+	return ChoiceMenu.new(_sizes, "Paused", "", [
 		MenuChoice.new(RESUME, "Go on"),
 		MenuChoice.new(RESTART, "Start the level again"),
 		MenuChoice.new(SETTINGS, "Settings", "Volume, difficulty and controls"),
@@ -113,9 +118,16 @@ func pause() -> ChoiceMenu:
 
 
 func ending() -> ChoiceMenu:
-	return ChoiceMenu.new(_catalog.game.ending.title, _catalog.game.ending.text, [
+	return ChoiceMenu.new(_sizes, _catalog.game.ending.title, _catalog.game.ending.text, [
 		MenuChoice.new(LEAVE, "Return to the menu"),
 	])
+
+
+## For a page without a line that leads back.
+func _with_way_back(page: MenuPage) -> MenuPage:
+	if _sizes.made_for_touch:
+		page.add_back_button()
+	return page
 
 
 func _place(level: StringName) -> String:

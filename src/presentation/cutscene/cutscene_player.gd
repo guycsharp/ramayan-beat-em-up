@@ -8,10 +8,11 @@ const BAR_SHARE := 0.11
 const LOWER_BAR_SHARE := 0.2
 const BAR_COLOR := Color("#0b0d18")
 const FADE_SECONDS := 0.3
-const TEXT_SIZE := 28
-const SPEAKER_SIZE := 25
+## The speaker's name is a little smaller than what is said.
+const SPEAKER_SHARE := 0.9
 const SPEAKER_COLOR := Color("#ffd166")
 const SKIP_SIZE := 20
+const TOUCH_SKIP_SIZE := Vector2(190, 84)
 
 var _scene: CutsceneDefinition
 var _figures: Dictionary[StringName, StageFigure]
@@ -32,7 +33,8 @@ var _text := Label.new()
 ## figures has everyone the cues speak of, already standing in the level.
 func _init(
 	scene: CutsceneDefinition, figures: Dictionary[StringName, StageFigure],
-	camera: SideCamera, sounds: SoundPlayer, skip_hint: String
+	camera: SideCamera, sounds: SoundPlayer, skip_hint: String,
+	sizes: ScreenSizesDefinition
 ) -> void:
 	_scene = scene
 	_figures = figures
@@ -43,8 +45,8 @@ func _init(
 		figure.take_over()
 	add_child(_effects)
 	_add_bars()
-	_add_text()
-	_add_skip_button(skip_hint)
+	_add_text(sizes.cutscene_text)
+	_add_skip_button(skip_hint, sizes.made_for_touch)
 
 
 func _ready() -> void:
@@ -192,7 +194,7 @@ func _add_bars() -> void:
 		add_child(bar)
 
 
-func _add_text() -> void:
+func _add_text(size: int) -> void:
 	var lines := VBoxContainer.new()
 	lines.anchor_left = 0.07
 	lines.anchor_right = 0.93
@@ -200,9 +202,9 @@ func _add_text() -> void:
 	lines.anchor_bottom = 1.0
 	lines.alignment = BoxContainer.ALIGNMENT_CENTER
 	lines.add_theme_constant_override("separation", 0)
-	ScreenText.style(_speaker, SPEAKER_SIZE)
+	ScreenText.style(_speaker, roundi(size * SPEAKER_SHARE))
 	_speaker.add_theme_color_override("font_color", SPEAKER_COLOR)
-	ScreenText.style(_text, TEXT_SIZE)
+	ScreenText.style(_text, size)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	for label: Label in [_speaker, _text]:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -211,12 +213,13 @@ func _add_text() -> void:
 
 
 ## Also for touch. A tap anywhere else does nothing, because it may have been meant for the fight.
-func _add_skip_button(hint: String) -> void:
-	var button := Button.new()
-	button.text = hint
-	button.flat = true
+func _add_skip_button(hint: String, is_for_touch: bool) -> void:
+	var button := MenuStyle.button(hint, TOUCH_SKIP_SIZE) if is_for_touch else Button.new()
+	if not is_for_touch:
+		button.text = hint
+		button.flat = true
+		button.add_theme_font_size_override("font_size", SKIP_SIZE)
 	button.focus_mode = Control.FOCUS_NONE
-	button.add_theme_font_size_override("font_size", SKIP_SIZE)
 	button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 20)
 	button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	button.pressed.connect(skip)

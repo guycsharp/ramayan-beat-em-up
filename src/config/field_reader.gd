@@ -61,6 +61,16 @@ func number(key: String, minimum := 0.0, maximum := INF) -> float:
 	return value
 
 
+func flag(key: String) -> bool:
+	var value: Variant = _required(key)
+	if value == null:
+		return false
+	if value is not bool:
+		report(key, "must be true or false")
+		return false
+	return value
+
+
 func color(key: String) -> Color:
 	var value := text(key)
 	if value != "" and not Color.html_is_valid(value):

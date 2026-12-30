@@ -128,6 +128,16 @@ func test_touch_button_without_an_action_is_reported() -> void:
 		+ "the choices are: attack, jump, magic"])
 
 
+func test_missing_touch_icon_is_reported() -> void:
+	_copy_with("touch_controls.json", "touch/jump.svg", "touch/leap.svg")
+	_check_errors(["touch_controls.json: the picture res://assets/ui/touch/leap.svg is missing"])
+
+
+func test_text_in_place_of_true_or_false_is_reported() -> void:
+	_copy_with("screen_sizes.json", "\"made_for_touch\": true", "\"made_for_touch\": \"yes\"")
+	_check_errors(["screen_sizes.json: phone.made_for_touch must be true or false"])
+
+
 func test_impossible_smoothing_is_reported() -> void:
 	_copy_with("graphics.json", "\"smooth_edges\": 2, \"pictures_per_second\": 60",
 		"\"smooth_edges\": 3, \"pictures_per_second\": 60")

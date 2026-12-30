@@ -9,6 +9,7 @@ const ACTIONS: Array[StringName] = [
 
 ## The actions a button on a phone's screen can be made for.
 const TOUCH_ACTIONS: Array[StringName] = [&"attack", &"jump", &"magic"]
+const DEVICES: Array[StringName] = [DefinitionCatalog.COMPUTER, DefinitionCatalog.PHONE]
 const SMOOTH_EDGES: Array[int] = [0, 2, 4, 8]
 
 var _root: String
@@ -28,6 +29,7 @@ func load_all() -> ConfigResult:
 	_load_controls(result)
 	_load_touch_layout(result)
 	_load_graphics(result)
+	_load_screen_sizes(result)
 	_load_sounds(result)
 	for file in _files_in("attacks"):
 		_load_attacks(file, result)
@@ -135,7 +137,7 @@ func _load_graphics(result: ConfigResult) -> void:
 	var reader := _read("graphics.json", result.errors)
 	if reader == null:
 		return
-	for device: StringName in [GraphicsDefinition.COMPUTER, GraphicsDefinition.PHONE]:
+	for device in DEVICES:
 		var fields := reader.section(device)
 		var graphics := GraphicsDefinition.new()
 		graphics.sharpness = fields.number("sharpness", 0.25, 1.0)
@@ -145,6 +147,28 @@ func _load_graphics(result: ConfigResult) -> void:
 		graphics.pictures_per_second = int(fields.number("pictures_per_second"))
 		fields.report_unknown_fields()
 		result.catalog.graphics[device] = graphics
+	reader.report_unknown_fields()
+
+
+func _load_screen_sizes(result: ConfigResult) -> void:
+	var reader := _read("screen_sizes.json", result.errors)
+	if reader == null:
+		return
+	for device in DEVICES:
+		var fields := reader.section(device)
+		var sizes := ScreenSizesDefinition.new()
+		sizes.button_height = fields.number("button_height", 20.0)
+		sizes.low_button_height = fields.number("low_button_height", 20.0)
+		sizes.list_button_height = fields.number("list_button_height", 20.0)
+		sizes.list_button_width = fields.number("list_button_width", 100.0)
+		sizes.list_text = int(fields.number("list_text", 8.0))
+		sizes.list_columns = int(fields.number("list_columns", 1.0, 6.0))
+		sizes.small_text = int(fields.number("small_text", 8.0))
+		sizes.slider_height = fields.number("slider_height", 20.0)
+		sizes.cutscene_text = int(fields.number("cutscene_text", 8.0))
+		sizes.made_for_touch = fields.flag("made_for_touch")
+		fields.report_unknown_fields()
+		result.catalog.screen_sizes[device] = sizes
 	reader.report_unknown_fields()
 
 

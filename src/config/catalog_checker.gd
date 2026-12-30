@@ -10,6 +10,9 @@ const SHARED_ANIMATIONS: Array[StringName] = [
 static func check(result: ConfigResult) -> void:
 	_check_game(result)
 	_check_sounds(result)
+	for button in result.catalog.touch_layout.buttons:
+		if not ResourceLoader.exists(button.icon):
+			result.errors.append("touch_controls.json: the picture %s is missing" % button.icon)
 	for character: CharacterDefinition in result.catalog.characters.values():
 		_check_character(character, result)
 	for attack: AttackDefinition in result.catalog.attacks.values():

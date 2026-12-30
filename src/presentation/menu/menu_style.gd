@@ -82,6 +82,14 @@ static func button(text: String, size: Vector2, font_size := BUTTON_FONT_SIZE) -
 	return result
 
 
+## The one button that a page leads to. Always gold.
+static func main_button(text: String, size: Vector2, font_size: int) -> Button:
+	var result := button(text, size, font_size)
+	result.add_theme_stylebox_override("normal", result.get_theme_stylebox("hover"))
+	result.add_theme_color_override("font_color", DARK_RED)
+	return result
+
+
 ## A picture that can be chosen.
 static func card(picture: Texture2D, size: float) -> Button:
 	var result := Button.new()

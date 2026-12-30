@@ -1,0 +1,26 @@
+{
+  "computer": {
+    "button_height": 66,
+    "low_button_height": 62,
+    "list_button_height": 48,
+    "list_button_width": 296,
+    "list_text": 17,
+    "list_columns": 3,
+    "small_text": 18,
+    "slider_height": 52,
+    "cutscene_text": 28,
+    "made_for_touch": false
+  },
+  "phone": {
+    "button_height": 84,
+    "low_button_height": 84,
+    "list_button_height": 84,
+    "list_button_width": 396,
+    "list_text": 25,
+    "list_columns": 2,
+    "small_text": 23,
+    "slider_height": 72,
+    "cutscene_text": 33,
+    "made_for_touch": true
+  }
+}

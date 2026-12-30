@@ -2,6 +2,10 @@
 class_name DefinitionCatalog
 extends RefCounted
 
+## The kinds of device that have a section of their own in some config files.
+const COMPUTER := &"computer"
+const PHONE := &"phone"
+
 var balance := BalanceDefinition.new()
 var game := GameDefinition.new()
 var sounds := SoundDefinition.new()
@@ -19,6 +23,8 @@ var controls: Dictionary[StringName, PackedStringArray] = {}
 var touch_layout := TouchLayoutDefinition.new()
 ## Kind of device, computer or phone, to how the game is drawn on it.
 var graphics: Dictionary[StringName, GraphicsDefinition] = {}
+## The same for the size of its buttons and text.
+var screen_sizes: Dictionary[StringName, ScreenSizesDefinition] = {}
 
 
 func attacks_named(ids: Array[StringName]) -> Array[AttackDefinition]:

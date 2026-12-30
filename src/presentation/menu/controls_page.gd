@@ -7,7 +7,7 @@ const WIDTH := 600.0
 
 
 ## rows has what it does and how, in turn.
-func _init(rows: Dictionary[String, String]) -> void:
+func _init(sizes: ScreenSizesDefinition, rows: Dictionary[String, String]) -> void:
 	super("Controls", WIDTH)
 	var grid := GridContainer.new()
 	grid.columns = 2
@@ -17,14 +17,14 @@ func _init(rows: Dictionary[String, String]) -> void:
 	for action in rows:
 		for text: String in [action, rows[action]]:
 			var label := MenuStyle.line(
-				text, 23, MenuStyle.GOLD if text == action else MenuStyle.PALE)
+				text, maxi(sizes.small_text, 23), MenuStyle.GOLD if text == action else MenuStyle.PALE)
 			label.autowrap_mode = TextServer.AUTOWRAP_OFF
 			grid.add_child(label)
 	body.add_child(grid)
 	var space := Control.new()
 	space.custom_minimum_size.y = 12
 	body.add_child(space)
-	var button := MenuStyle.button("Back", SettingsMenu.BUTTON_SIZE)
+	var button := MenuStyle.button("Back", Vector2(SettingsMenu.BUTTON_WIDTH, sizes.low_button_height))
 	button.pressed.connect(chosen.emit.bind(BACK))
 	_make_choosable(button)
 	body.add_child(button)

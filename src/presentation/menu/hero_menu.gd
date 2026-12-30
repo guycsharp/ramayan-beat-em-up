@@ -9,6 +9,10 @@ const TITLE := 38
 const CARD_SIZE := 138.0
 const COLUMNS := 3
 const BAR_SIZE := Vector2(140, 16)
+## With the pictures on the left and the words on the right, for a phone.
+const WIDE := 900.0
+const SMALL_CARD_SIZE := 130.0
+const WORDS_WIDTH := 380.0
 
 var _heroes: Array[CharacterDefinition] = []
 var _magic: Dictionary[StringName, Array] = {}
@@ -16,32 +20,67 @@ var _name := MenuStyle.title("", 34)
 var _about := _centred("", 19)
 var _powers := _centred("", 18, MenuStyle.FAINT)
 var _bars: Dictionary[String, ProgressBar] = {}
+var _is_wide: bool
+var _small_text: int
+var _shown: StringName
 
 
 func _init(
-	level_name: String, heroes: Array[CharacterDefinition], magic: Dictionary[StringName, Array],
-	focus: StringName
+	sizes: ScreenSizesDefinition, level_name: String, heroes: Array[CharacterDefinition],
+	magic: Dictionary[StringName, Array], focus: StringName
 ) -> void:
-	super("Choose your warrior", WIDTH, TITLE)
+	_is_wide = sizes.made_for_touch
+	_small_text = sizes.small_text
+	super("Choose your warrior", WIDE if _is_wide else WIDTH, TITLE)
 	body.add_theme_constant_override("separation", 4)
 	_heroes = heroes
 	_magic = magic
-	body.add_child(_centred(level_name, 21, MenuStyle.FAINT))
+	body.add_child(_centred(level_name, maxi(sizes.small_text, 21), MenuStyle.FAINT))
 	var grid := GridContainer.new()
 	grid.columns = COLUMNS
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	for hero in heroes:
 		grid.add_child(_card(hero, hero.id == focus))
-	body.add_child(grid)
-	body.add_child(_name)
-	body.add_child(_about)
-	body.add_child(_strengths())
-	body.add_child(_powers)
+	var words := _beside(grid) if _is_wide else body
+	if not _is_wide:
+		body.add_child(grid)
+	for part: Control in [_name, _about, _strengths(), _powers]:
+		words.add_child(part)
+	if _is_wide:
+		_about.add_theme_font_size_override("font_size", sizes.small_text)
+		_powers.add_theme_font_size_override("font_size", sizes.small_text)
+		words.add_child(_fight_button(sizes))
+
+
+## Puts the pictures on the left, and returns the place on their right.
+func _beside(grid: GridContainer) -> VBoxContainer:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 24)
+	grid.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(grid)
+	var words := VBoxContainer.new()
+	words.custom_minimum_size.x = WORDS_WIDTH
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	words.add_theme_constant_override("separation", 0)
+	row.add_child(words)
+	body.add_child(row)
+	return words
+
+
+## A finger cannot point without touching, so a touch only shows the hero and this begins.
+func _fight_button(sizes: ScreenSizesDefinition) -> Button:
+	var button := MenuStyle.main_button(
+		"Fight!", Vector2(WORDS_WIDTH - 60.0, sizes.button_height), 34)
+	button.focus_mode = Control.FOCUS_NONE
+	button.pressed.connect(func() -> void: chosen.emit(_shown))
+	return button
 
 
 func _card(hero: CharacterDefinition, is_first: bool) -> Button:
-	var card := MenuStyle.card(load(hero.portrait) as Texture2D, CARD_SIZE)
-	card.pressed.connect(chosen.emit.bind(hero.id))
+	var card := MenuStyle.card(load(hero.portrait) as Texture2D, SMALL_CARD_SIZE if _is_wide else CARD_SIZE)
+	if not _is_wide:
+		card.pressed.connect(chosen.emit.bind(hero.id))
 	card.focus_entered.connect(func() -> void:
 		_describe(hero)
 		highlighted.emit(hero.id))
@@ -51,12 +90,12 @@ func _card(hero: CharacterDefinition, is_first: bool) -> Button:
 
 func _strengths() -> GridContainer:
 	var grid := GridContainer.new()
-	grid.columns = 4
+	grid.columns = 2 if _is_wide else 4
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 0)
 	for title: String in ["Health", "Strength", "Speed", "Leap"]:
-		grid.add_child(MenuStyle.line(title, 18, MenuStyle.GOLD))
+		grid.add_child(MenuStyle.line(title, _small_text, MenuStyle.GOLD))
 		(grid.get_child(-1) as Label).autowrap_mode = TextServer.AUTOWRAP_OFF
 		var bar := ProgressBar.new()
 		bar.custom_minimum_size = BAR_SIZE
@@ -72,6 +111,7 @@ func _strengths() -> GridContainer:
 
 
 func _describe(hero: CharacterDefinition) -> void:
+	_shown = hero.id
 	_name.text = hero.display_name
 	_about.text = hero.about
 	_show("Health", func(of: CharacterDefinition) -> float: return of.max_health, hero)

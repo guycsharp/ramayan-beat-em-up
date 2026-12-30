@@ -1,20 +1,29 @@
 {
-  "button_color": "#1c2b458c",
-  "edge_color": "#fff5d6cc",
-  "held_color": "#ffc94dbf",
-  "text_size": 22,
+  "button_color": "#1c1233a6",
+  "edge_color": "#f8cd6be6",
+  "held_color": "#ffc94dd9",
+  "text_size": 21,
   "stick": {
-    "from_left": 170,
-    "from_bottom": 170,
-    "radius": 95,
-    "knob_radius": 42,
+    "from_left": 175,
+    "from_bottom": 165,
+    "radius": 105,
+    "knob_radius": 48,
     "dead_share": 0.2,
     "screen_share": 0.45
   },
   "buttons": {
-    "attack": { "label": "Attack", "from_right": 140, "from_bottom": 135, "radius": 75 },
-    "jump": { "label": "Jump", "from_right": 300, "from_bottom": 95, "radius": 58 },
-    "magic": { "label": "Magic", "from_right": 265, "from_bottom": 245, "radius": 58 }
+    "attack": {
+      "label": "Attack", "icon": "res://assets/ui/touch/attack.svg",
+      "from_right": 130, "from_bottom": 130, "radius": 92
+    },
+    "jump": {
+      "label": "Jump", "icon": "res://assets/ui/touch/jump.svg",
+      "from_right": 312, "from_bottom": 92, "radius": 68
+    },
+    "magic": {
+      "label": "Magic", "icon": "res://assets/ui/touch/magic.svg",
+      "from_right": 246, "from_bottom": 262, "radius": 68
+    }
   },
-  "pause": { "from_top": 46, "radius": 32 }
+  "pause": { "from_top": 58, "radius": 42 }
 }

@@ -2,6 +2,8 @@
 extends Node3D
 
 const CONFIG_FOLDER := "res://config"
+## A finger that was still fighting when the level ended must not wipe away the last words.
+const TAPS_WAIT_SECONDS := 1.2
 
 var _catalog: DefinitionCatalog
 var _menus: GameMenus
@@ -19,6 +21,8 @@ var _mode: GameMode
 var _level_index := 0
 ## What the confirm key does while a finished level waits for it.
 var _next_step := Callable()
+## Until this time a tap does not count for the next step.
+var _taps_from_msec := 0
 
 
 func _ready() -> void:
@@ -50,7 +54,8 @@ func _on_back_button() -> void:
 
 ## A tap counts when the finger lifts, so that it cannot also press a button of the next menu.
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventScreenTouch and not event.is_pressed() and _next_step.is_valid():
+	if (event is InputEventScreenTouch and not event.is_pressed() and _next_step.is_valid()
+			and Time.get_ticks_msec() >= _taps_from_msec):
 		_next_step.call()
 
 
@@ -238,6 +243,7 @@ func _start_level() -> void:
 
 
 func _on_won(session: LevelSession) -> void:
+	_let_taps_wait()
 	var finished := _level()
 	if _level_index < _catalog.campaign.size() - 1:
 		_level_index += 1
@@ -251,7 +257,12 @@ func _on_won(session: LevelSession) -> void:
 	session.announce("Victory!", "%s\n%s to go on." % [line, _how_to_confirm()])
 
 
+func _let_taps_wait() -> void:
+	_taps_from_msec = Time.get_ticks_msec() + roundi(TAPS_WAIT_SECONDS * 1000.0)
+
+
 func _on_lost(session: LevelSession, hero: StringName) -> void:
+	_let_taps_wait()
 	_next_step = _start_level
 	_sounds.play(SoundDefinition.FALLEN)
 	session.announce("%s has fallen" % _catalog.characters[hero].display_name,
@@ -336,6 +347,7 @@ func _resume() -> void:
 func _show_menu(page: MenuPage) -> void:
 	_sounds.play_music(_catalog.sounds.menu_music)
 	_let_be_heard(page)
+	page.left.connect(_go_back)
 	# The warrior is chosen in the place where the level is played.
 	var place := _level() if page is HeroMenu else _catalog.levels[_catalog.game.menu_level]
 	if _screen is MenuScreen and (_screen as MenuScreen).shows(place):

@@ -8,6 +8,8 @@ const TITLE_SIZE := 72
 ## Below the feet of the fighters, for text that is shown while the fight goes on.
 const ABOVE_BOTTOM := 150
 const TITLE_SIZE_IN_FIGHT := 46
+## How much higher the word GO stands when there are buttons below it.
+const GO_LIFT := 120.0
 
 var _title := Label.new()
 var _subtitle := Label.new()
@@ -69,6 +71,12 @@ func _show(title: String, subtitle: String, seconds: float) -> void:
 	if seconds > 0.0:
 		_center_fade.tween_interval(seconds)
 		_center_fade.tween_property(_center, "modulate:a", 0.0, FADE_SECONDS)
+
+
+## For a screen with controls on it. Call it once.
+func keep_clear_of_thumbs() -> void:
+	_go.offset_top -= GO_LIFT
+	_go.offset_bottom -= GO_LIFT
 
 
 func show_go() -> void:

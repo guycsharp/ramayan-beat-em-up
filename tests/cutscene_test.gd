@@ -73,7 +73,8 @@ func _player(camera: SideCamera) -> CutscenePlayer:
 		CutsceneDefinition.ARRIVING: StageFigure.of_actor(_arriving),
 	}
 	return CutscenePlayer.new(
-		_catalog.cutscenes[&"deer_becomes_maricha"], figures, camera, null, "Skip")
+		_catalog.cutscenes[&"deer_becomes_maricha"], figures, camera, null, "Skip",
+		_catalog.screen_sizes[DefinitionCatalog.PHONE])
 
 
 func _wait() -> void:

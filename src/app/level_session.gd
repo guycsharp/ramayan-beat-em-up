@@ -28,6 +28,8 @@ var _hit_pause: HitPause
 var _run: LevelRun
 ## Null while nobody is playing one.
 var _cutscene: CutscenePlayer
+## Null on a device without touch.
+var _touch: TouchControls
 
 
 func _init(
@@ -46,9 +48,11 @@ func _ready() -> void:
 	for node: Node in [_camera, _display, _banner, _hit_pause]:
 		add_child(node)
 	if TouchControls.are_needed():
-		var touch := TouchControls.new(_catalog.touch_layout)
-		touch.pause_pressed.connect(pause_wanted.emit)
-		add_child(touch)
+		_touch = TouchControls.new(_catalog.touch_layout)
+		_touch.pause_pressed.connect(pause_wanted.emit)
+		add_child(_touch)
+		_camera.keep_clear_of_thumbs()
+		_banner.keep_clear_of_thumbs()
 	var battle := Battle.new(_catalog, LevelRun.walkable_area(_level))
 	battle.projectile_launched.connect(func(projectile: Projectile) -> void:
 		var look := (load(projectile.look) as PackedScene).instantiate() as ProjectileView
@@ -84,7 +88,11 @@ func _show_layers(is_visible: Callable) -> void:
 		layer.visible = is_visible.call(layer)
 
 
+## The last words of a level. Nothing is left to do for the buttons.
 func announce(title: String, subtitle: String) -> void:
+	if _touch != null:
+		_touch.queue_free()
+		_touch = null
 	_banner.announce(title, subtitle)
 
 
@@ -113,6 +121,8 @@ func _add_run(factory: ActorFactory) -> void:
 	_run.lost.connect(lost.emit)
 	_run.hero_spawned.connect(_camera.follow)
 	_run.hero_spawned.connect(func(hero: Actor) -> void: _followed = hero)
+	if _touch != null:
+		_run.hero_spawned.connect(_touch.watch)
 	_run.start(_hero)
 
 
@@ -188,7 +198,8 @@ func _play_cutscene(id: StringName, actors: Dictionary, next: Callable) -> void:
 		return
 	_run.process_mode = Node.PROCESS_MODE_DISABLED
 	_cutscene = CutscenePlayer.new(
-		scene, _figures_for(scene, actors), _camera, _sounds, _skip_hint())
+		scene, _figures_for(scene, actors), _camera, _sounds, _skip_hint(),
+		_catalog.screen_sizes[Device.kind()])
 	_cutscene.finished.connect(func() -> void:
 		_cutscene.queue_free()
 		_cutscene = null

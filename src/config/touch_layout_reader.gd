@@ -37,6 +37,7 @@ static func _read_button(action: StringName, reader: FieldReader) -> TouchButton
 	var button := TouchButtonDefinition.new()
 	button.action = action
 	button.label = reader.text("label")
+	button.icon = reader.text("icon")
 	button.from_corner = Vector2(reader.number("from_right"), reader.number("from_bottom"))
 	button.radius = reader.number("radius", 1.0)
 	reader.report_unknown_fields()

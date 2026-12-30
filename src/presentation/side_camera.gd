@@ -15,6 +15,9 @@ const ZOOM_SPEED := 3.0
 const SHAKE_METRES := 0.09
 const SHAKE_SECONDS := 0.4
 
+## How far it glides past its limits, so that nobody fights under a thumb. 0 without touch.
+var _spare_metres := 0.0
+var _keeps_clear_of_thumbs := false
 var _target: Node3D
 var _left := 0.0
 var _right := 0.0
@@ -49,10 +52,23 @@ func fit(shape: float) -> void:
 	var half := tan(deg_to_rad(VIEW_DEGREES / 2.0))
 	var half_here := half * maxf(NORMAL_SHAPE / shape, 1.0)
 	fov = rad_to_deg(2.0 * atan(half_here / _zoom))
+	_spare_metres = spare_metres(shape) if _keeps_clear_of_thumbs else 0.0
 	# The lower edge of the picture stays where it is, so that all the extra height is sky.
 	var down := atan2(OFFSET.y - LOOK_HEIGHT, OFFSET.z) + deg_to_rad(VIEW_DEGREES / 2.0)
 	var close_up := atan(_look_slope)
 	rotation.x = lerpf(atan(half_here) - down, close_up, _close_share)
+
+
+## For a screen with controls on it.
+func keep_clear_of_thumbs() -> void:
+	_keeps_clear_of_thumbs = true
+	fit(_shape)
+
+
+## What a wide screen shows on each side beyond a 16:9 one. Gliding this far never hides anyone.
+static func spare_metres(shape: float) -> float:
+	var half_height := tan(deg_to_rad(VIEW_DEGREES / 2.0)) * OFFSET.z
+	return half_height * maxf(shape - NORMAL_SHAPE, 0.0)
 
 
 func follow(target: Node3D) -> void:
@@ -118,7 +134,7 @@ func _middle_of_close_up() -> Vector3:
 func _wanted_x() -> float:
 	if not _close_up.is_empty():
 		return _middle_of_close_up().x
-	return clampf(_target.position.x, _left, _right)
+	return clampf(_target.position.x, _left - _spare_metres, _right + _spare_metres)
 
 
 func _on_screen_changed() -> void:

@@ -6,6 +6,8 @@ extends CanvasLayer
 signal moved
 ## The player has confirmed a choice.
 signal chosen(id: StringName)
+## The player wants the page before this one.
+signal left
 
 const EDGE := 28.0
 const TITLE_SIZE := 50
@@ -52,6 +54,12 @@ func _make_choosable(control: Control, is_first := false) -> void:
 		_has_begun = true)
 	if is_first or _first_focus == null:
 		_first_focus = control
+
+
+func add_back_button() -> void:
+	var button := BackButton.new()
+	button.pressed.connect(left.emit)
+	add_child(button)
 
 
 func _centred(text: String, size: int, color := MenuStyle.PALE) -> Label:
