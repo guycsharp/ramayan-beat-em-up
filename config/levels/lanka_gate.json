@@ -1,7 +1,4 @@
 {
-  "display_name": "City gate",
-  "intro": "Mahanada, commander at Prahasta’s side, holds the gate against the bears.",
-  "outro": "The gate stands open. In fear, Ravana sends for his sleeping brother.",
   "story_hero": "jambavan",
   "scenery": "res://assets/environments/lanka_gate.tscn",
   "lighting": "dusk",

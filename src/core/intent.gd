@@ -8,4 +8,5 @@ var move := Vector2.ZERO
 var look := 0.0
 var jump := false
 var attack := false
+var dodge := false
 var magic := false

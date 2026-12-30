@@ -70,6 +70,11 @@ func slide(distance: float) -> void:
 	_move_by(Vector2(distance, 0.0))
 
 
+## Moves the actor at once in any direction on the ground.
+func dash(step: Vector2) -> void:
+	_move_by(Vector2(step.x, step.y * _balance.depth_speed_factor))
+
+
 ## Slides the actor along the level. A negative distance slides it left.
 func start_push(distance: float) -> void:
 	_push_speed = distance / PUSH_SECONDS

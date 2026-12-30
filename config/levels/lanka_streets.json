@@ -1,9 +1,6 @@
 {
-  "display_name": "Waking of Kumbhakarna",
-  "intro": "The giant is awake, and he is on his way. Rama goes to meet him.",
-  "outro": "The giant falls, and all Lanka shakes.",
   "story_hero": "rama",
-  "scenery": "res://assets/environments/lanka_streets.tscn",
+  "scenery": "res://assets/environments/lanka_field.tscn",
   "lighting": "night",
   "music": "lanka",
   "length_metres": 84,

@@ -1,3 +1,9 @@
 .godot/
 /build/
 /_to_delete/
+# Godot makes these from the models.
+/assets/models/*.glb.import
+/assets/models/*_[0-9].png
+/assets/models/*_[0-9].png.import
+# And these, for scripts and shaders.
+*.uid

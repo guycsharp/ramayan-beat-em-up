@@ -2,8 +2,8 @@
   "steps": [
     {
       "seconds": 3.4,
-      "speaker": "Surasa",
-      "text": "The gods gave me my right: whoever comes this way must pass through my mouth!",
+      "speaker": "surasa",
+      "line": "line_1",
       "look_at": [
         "hero",
         "beaten"
@@ -40,7 +40,7 @@
     },
     {
       "seconds": 2.6,
-      "text": "Quick as a thought, he makes himself as small as a thumb, flies in, and out again.",
+      "line": "line_2",
       "look_at": [
         "beaten"
       ],
@@ -96,8 +96,8 @@
     },
     {
       "seconds": 3.2,
-      "speaker": "Hanuman",
-      "text": "I have been in your mouth, mother of serpents. Now let me go on.",
+      "speaker": "hanuman",
+      "line": "line_3",
       "look_at": [
         "hero",
         "beaten"
@@ -125,8 +125,8 @@
     },
     {
       "seconds": 3.0,
-      "speaker": "Surasa",
-      "text": "Well done, clever one! Go in peace. You will bring Sita and Rama together.",
+      "speaker": "surasa",
+      "line": "line_4",
       "look_at": [
         "hero",
         "beaten"

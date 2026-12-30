@@ -1,7 +1,4 @@
 {
-  "display_name": "Hanuman burns Lanka",
-  "intro": "They set fire to his tail. Now the fire is his.",
-  "outro": "Hanuman cools his tail in the sea, and flies back to Rama with news of Sita.",
   "story_hero": "hanuman",
   "hero_wears": "res://assets/effects/burning_tail.tscn",
   "scenery": "res://assets/environments/lanka_set_alight.tscn",
@@ -52,7 +49,7 @@
         "lanka_soldier": 4
       },
       "at_once": 4,
-      "title": "The palace guards"
+      "title": "palace_guards"
     }
   ],
   "bosses": []

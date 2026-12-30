@@ -2,6 +2,9 @@
 class_name StageFigure
 extends RefCounted
 
+## Whoever lies like this at the end of a level stays down.
+const LYING: Array[StringName] = [&"knocked_down", &"dead"]
+
 var node: Node3D
 var facing := 1
 
@@ -10,6 +13,7 @@ var _view: ModelView
 var _size := 1.0
 ## Whether they were only brought in for the scene.
 var _leaves := false
+var _last_animation := &""
 
 
 static func of_actor(actor: Actor) -> StageFigure:
@@ -48,19 +52,21 @@ func take_over() -> void:
 
 
 ## A fighter goes back to fighting. Those who were only here for the scene leave.
-func give_back() -> void:
+func give_back(ends_level := false) -> void:
 	if _leaves:
 		node.queue_free()
 	if node is not Actor:
 		return
 	resize(1.0)
-	if (node as Actor).health.is_alive():
+	var stays_down := ends_level and _last_animation in LYING
+	if (node as Actor).health.is_alive() and not stays_down:
 		play(&"idle")
 	node.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_INHERIT
 	node.reset_physics_interpolation()
 
 
 func play(animation: StringName, seconds := 0.0) -> void:
+	_last_animation = animation
 	if node is Actor:
 		(node as Actor).show_animation(animation, seconds)
 	elif _view != null:

@@ -13,16 +13,20 @@
   },
   "buttons": {
     "attack": {
-      "label": "Attack", "icon": "res://assets/ui/touch/attack.svg",
+      "icon": "res://assets/ui/touch/attack.svg",
       "from_right": 130, "from_bottom": 130, "radius": 92
     },
     "jump": {
-      "label": "Jump", "icon": "res://assets/ui/touch/jump.svg",
+      "icon": "res://assets/ui/touch/jump.svg",
       "from_right": 312, "from_bottom": 92, "radius": 68
     },
     "magic": {
-      "label": "Magic", "icon": "res://assets/ui/touch/magic.svg",
+      "icon": "res://assets/ui/touch/magic.svg",
       "from_right": 246, "from_bottom": 262, "radius": 68
+    },
+    "dodge": {
+      "icon": "res://assets/ui/touch/dodge.svg",
+      "from_right": 92, "from_bottom": 308, "radius": 62
     }
   },
   "pause": { "from_top": 58, "radius": 42 }

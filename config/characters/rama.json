@@ -1,6 +1,4 @@
 {
-  "display_name": "Rama",
-  "about": "The prince of Ayodhya. Good at everything, and never misses.",
   "portrait": "res://assets/ui/portraits/rama.png",
   "team": "heroes",
   "model": "rama",

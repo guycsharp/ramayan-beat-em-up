@@ -36,7 +36,7 @@ static func _read_stick(reader: FieldReader, layout: TouchLayoutDefinition) -> v
 static func _read_button(action: StringName, reader: FieldReader) -> TouchButtonDefinition:
 	var button := TouchButtonDefinition.new()
 	button.action = action
-	button.label = reader.text("label")
+	button.text_key = StringName("touch.%s" % action)
 	button.icon = reader.text("icon")
 	button.from_corner = Vector2(reader.number("from_right"), reader.number("from_bottom"))
 	button.radius = reader.number("radius", 1.0)

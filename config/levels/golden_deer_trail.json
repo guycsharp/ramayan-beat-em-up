@@ -1,7 +1,4 @@
 {
-  "display_name": "Trail of the golden deer",
-  "intro": "A deer of gold and jewels leads the way, too beautiful to be real.",
-  "outro": "Dying, Maricha cries out in Rama’s own voice: “Sita! Lakshmana!”",
   "story_hero": "rama",
   "scenery": "res://assets/environments/panchavati.tscn",
   "lighting": "golden",

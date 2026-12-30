@@ -10,9 +10,11 @@ const FLEE := &"flee"
 const SURRENDER := &"surrender"
 
 var id: StringName
-var display_name: String
-## One line about a hero, for the menu. Empty for everyone else.
-var about := ""
+var display_name: String:
+	get: return Texts.of(name_key())
+## One line about a hero, for the menu.
+var about: String:
+	get: return Texts.of(about_key())
 ## The hero's picture in the menu. Empty for everyone else.
 var portrait := ""
 var team: StringName
@@ -39,3 +41,16 @@ var on_defeat := DIE
 var controller_type: StringName
 ## Extra numbers for this type of controller, such as how often it attacks.
 var controller_settings: Dictionary[StringName, float] = {}
+
+
+## Also for someone who only speaks in cutscenes and has no file in config/characters.
+static func name_key_of(character: StringName) -> StringName:
+	return StringName("characters.%s.name" % character)
+
+
+func name_key() -> StringName:
+	return name_key_of(id)
+
+
+func about_key() -> StringName:
+	return StringName("characters.%s.about" % id)

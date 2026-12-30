@@ -53,8 +53,8 @@
   "steps": [
     {
       "seconds": 3.2,
-      "speaker": "Indrajit",
-      "text": "You cannot fight what you cannot see, prince!",
+      "speaker": "indrajit",
+      "line": "line_1",
       "look_at": [
         "hero",
         "indrajit"
@@ -78,7 +78,7 @@
     },
     {
       "seconds": 2.6,
-      "text": "A magic arrow strikes him, and Lakshmana falls into a deep sleep.",
+      "line": "line_2",
       "look_at": [
         "hero"
       ],
@@ -118,8 +118,8 @@
     },
     {
       "seconds": 3.0,
-      "speaker": "Rama",
-      "text": "Lakshmana! My brother, wake up!",
+      "speaker": "rama",
+      "line": "line_3",
       "look_at": [
         "hero",
         "rama"
@@ -176,8 +176,8 @@
     },
     {
       "seconds": 3.8,
-      "speaker": "Jambavan",
-      "text": "Only the herb Sanjivani can wake him. It grows in the Himalaya. Hurry, Hanuman!",
+      "speaker": "jambavan",
+      "line": "line_4",
       "look_at": [
         "jambavan",
         "rama"
@@ -187,8 +187,8 @@
     },
     {
       "seconds": 3.0,
-      "speaker": "Hanuman",
-      "text": "Then I will be back before sunrise.",
+      "speaker": "hanuman",
+      "line": "line_5",
       "look_at": [
         "hanuman"
       ],

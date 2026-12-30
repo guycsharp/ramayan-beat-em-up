@@ -24,7 +24,7 @@ func _init() -> void:
 	_bar.add_theme_stylebox_override("fill", _fill)
 	add_child(_bar)
 	ScreenText.style(_ready_text, 20)
-	_ready_text.text = "Magic!"
+	_ready_text.text = Texts.of(&"fight.magic_ready")
 	# Fades instead of hiding, so that the bar never moves.
 	_ready_text.modulate.a = 0.0
 	add_child(_ready_text)
@@ -35,6 +35,11 @@ func watch(hero: Actor) -> void:
 	_hero = hero
 	visible = hero.magic.has_magic()
 	_bar.value = hero.magic.share()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		_ready_text.text = Texts.of(&"fight.magic_ready")
 
 
 func _process(delta: float) -> void:

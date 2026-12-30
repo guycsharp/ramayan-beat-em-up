@@ -12,6 +12,8 @@ var free_level: StringName
 var free_hero: StringName
 ## Whether free play was the last thing played.
 var was_free_play := false
+## Empty until the player has chosen one.
+var language: StringName
 ## Empty until the player has picked one.
 var difficulty: StringName
 ## From 0 to 1, of the loudness set in config/sounds.json.
@@ -36,6 +38,7 @@ func load_from_disk() -> void:
 	free_level = StringName(str(data.get("free_level", "")))
 	free_hero = StringName(str(data.get("free_hero", "")))
 	was_free_play = data.get("was_free_play", false) == true
+	language = StringName(str(data.get("language", "")))
 	difficulty = StringName(str(data.get("difficulty", "")))
 	music_volume = _share(data.get("music_volume"))
 	effects_volume = _share(data.get("effects_volume"))
@@ -48,7 +51,7 @@ func save() -> void:
 		return
 	file.store_string(JSON.stringify({
 		"story_level": story_level, "free_level": free_level, "free_hero": free_hero,
-		"was_free_play": was_free_play, "difficulty": difficulty,
+		"was_free_play": was_free_play, "language": language, "difficulty": difficulty,
 		"music_volume": music_volume, "effects_volume": effects_volume,
 	}, "  "))
 

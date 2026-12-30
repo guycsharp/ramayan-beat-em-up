@@ -32,7 +32,7 @@
   "steps": [
     {
       "seconds": 3.4,
-      "text": "Hanuman brings the brothers to his king, who lives in hiding on the hill.",
+      "line": "line_1",
       "look_at": [
         "hero",
         "sugriva"
@@ -60,8 +60,8 @@
     },
     {
       "seconds": 3.6,
-      "speaker": "Sugriva",
-      "text": "My brother Vali took my crown and my wife, and drove me out. No one dares to face him.",
+      "speaker": "sugriva",
+      "line": "line_2",
       "look_at": [
         "sugriva",
         "hanuman"
@@ -71,8 +71,8 @@
     },
     {
       "seconds": 3.2,
-      "speaker": "Rama",
-      "text": "I will help you win back your home. Will you help me find Sita?",
+      "speaker": "rama",
+      "line": "line_3",
       "look_at": [
         "hero",
         "lakshmana"
@@ -82,8 +82,8 @@
     },
     {
       "seconds": 3.0,
-      "speaker": "Sugriva",
-      "text": "Every monkey in the world will look for her. From today we are friends!",
+      "speaker": "sugriva",
+      "line": "line_4",
       "look_at": [
         "hero",
         "sugriva"

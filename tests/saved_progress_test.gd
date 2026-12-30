@@ -7,6 +7,7 @@ func test_progress_is_read_back() -> void:
 	var progress := SavedProgress.new(FILE)
 	progress.story_level = &"lake_pampa"
 	progress.difficulty = &"hard"
+	progress.language = &"ta"
 	progress.free_level = &"patala"
 	progress.was_free_play = true
 	progress.music_volume = 0.3
@@ -15,6 +16,7 @@ func test_progress_is_read_back() -> void:
 	again.load_from_disk()
 	check_equal(again.story_level, &"lake_pampa")
 	check_equal(again.difficulty, &"hard")
+	check_equal(again.language, &"ta")
 	check_equal(again.last_level(), &"patala")
 	check_near(again.music_volume, 0.3, 0.001)
 	check_near(again.effects_volume, 1.0, 0.001)

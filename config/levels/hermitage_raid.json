@@ -1,7 +1,4 @@
 {
-  "display_name": "Hermitage raid",
-  "intro": "Long before the exile, young Rama guards a holy fire from the demons of the night.",
-  "outro": "Subahu falls, and his brother Maricha is hurled far out into the sea. The holy fire burns on.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/hermitage.tscn",
   "lighting": "night",

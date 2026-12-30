@@ -23,7 +23,7 @@
   "steps": [
     {
       "seconds": 3.4,
-      "text": "In Ravana’s garden Sita sits under a tree and waits. She will never say yes to him.",
+      "line": "line_1",
       "look_at": [
         "sita"
       ],
@@ -42,8 +42,8 @@
     },
     {
       "seconds": 3.6,
-      "speaker": "Hanuman",
-      "text": "Do not be afraid, mother. I am Hanuman, and Rama sends me. This is his ring.",
+      "speaker": "hanuman",
+      "line": "line_2",
       "look_at": [
         "hero",
         "sita"
@@ -81,8 +81,8 @@
     },
     {
       "seconds": 3.4,
-      "speaker": "Sita",
-      "text": "His ring! Then he is alive, and he is looking for me!",
+      "speaker": "sita",
+      "line": "line_3",
       "look_at": [
         "sita",
         "hero"
@@ -104,8 +104,8 @@
     },
     {
       "seconds": 3.2,
-      "speaker": "Sita",
-      "text": "Take this jewel from my hair to him. And tell him to come soon.",
+      "speaker": "sita",
+      "line": "line_4",
       "look_at": [
         "sita",
         "hero"
@@ -115,8 +115,8 @@
     },
     {
       "seconds": 3.0,
-      "speaker": "Hanuman",
-      "text": "He will come. But first I want to see how strong Ravana’s soldiers are!",
+      "speaker": "hanuman",
+      "line": "line_5",
       "look_at": [
         "hero"
       ],

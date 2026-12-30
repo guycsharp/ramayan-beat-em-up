@@ -30,10 +30,19 @@ func watch(actor: Actor) -> void:
 	if actor == _actor:
 		return
 	_actor = actor
-	_title.text = actor.definition.display_name
+	_name_it()
 	_bar.max_value = actor.health.maximum
 	_bar.value = actor.health.current
 	show()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_instance_valid(_actor):
+		_name_it()
+
+
+func _name_it() -> void:
+	_title.text = _actor.definition.display_name
 
 
 func _process(delta: float) -> void:

@@ -1,9 +1,6 @@
 {
-  "display_name": "Kishkindha",
-  "intro": "Vali took his brother’s crown and drove him out. Justice comes to the city of stone.",
-  "outro": "Sugriva is king again, and sends his people out to look for Sita in every direction.",
   "story_hero": "rama",
-  "scenery": "res://assets/environments/kishkindha.tscn",
+  "scenery": "res://assets/environments/kishkindha_gate.tscn",
   "lighting": "day",
   "music": "forest",
   "length_metres": 82,

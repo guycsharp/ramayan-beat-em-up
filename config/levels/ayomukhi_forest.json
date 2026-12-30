@@ -1,7 +1,4 @@
 {
-  "display_name": "Ayomukhi’s forest",
-  "intro": "The brothers search a dark wood for Sita. Someone there wants Lakshmana.",
-  "outro": "Ayomukhi runs howling into the dark.",
   "story_hero": "lakshmana",
   "scenery": "res://assets/environments/witch_forest.tscn",
   "lighting": "deep_forest",

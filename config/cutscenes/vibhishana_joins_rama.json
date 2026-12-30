@@ -32,7 +32,7 @@
   "steps": [
     {
       "seconds": 3.6,
-      "text": "Someone has come over the sea from Lanka, alone and without a weapon.",
+      "line": "line_1",
       "look_at": [
         "hero",
         "vibhishana"
@@ -75,8 +75,8 @@
     },
     {
       "seconds": 3.8,
-      "speaker": "Vibhishana",
-      "text": "I am Vibhishana, Ravana’s brother. I told him to give Sita back, and he drove me out.",
+      "speaker": "vibhishana",
+      "line": "line_2",
       "look_at": [
         "vibhishana"
       ],
@@ -85,8 +85,8 @@
     },
     {
       "seconds": 2.6,
-      "speaker": "Sugriva",
-      "text": "A brother of Ravana? It could be a trick!",
+      "speaker": "sugriva",
+      "line": "line_3",
       "look_at": [
         "sugriva",
         "rama"
@@ -96,8 +96,8 @@
     },
     {
       "seconds": 3.6,
-      "speaker": "Rama",
-      "text": "Whoever comes to me for shelter, I will never send away. Welcome, my friend.",
+      "speaker": "rama",
+      "line": "line_4",
       "look_at": [
         "rama",
         "vibhishana"
@@ -118,8 +118,8 @@
     },
     {
       "seconds": 3.0,
-      "speaker": "Hanuman",
-      "text": "Then let us build our bridge. Stones with Rama’s name on them float on the water!",
+      "speaker": "hanuman",
+      "line": "line_5",
       "look_at": [
         "hero"
       ],

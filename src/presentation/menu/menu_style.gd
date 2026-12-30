@@ -14,6 +14,7 @@ const KNOB := preload("res://assets/ui/menu/knob.png")
 const KNOB_CHOSEN := preload("res://assets/ui/menu/knob_chosen.png")
 
 const PANEL_CORNER := 110
+const PANEL_MARGIN := 42
 const BUTTON_END := 44
 const BUTTON_FONT_SIZE := 28
 const GOLD := Color("#f8cd6b")
@@ -37,6 +38,12 @@ static func title(text: String, size: int) -> Label:
 	return label
 
 
+## The size at which a title still fits, for languages with longer words.
+static func title_size_for(text: String, size: int, width: float) -> int:
+	var own_width := TITLE_FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	return size if own_width <= width else floori(size * width / own_width)
+
+
 static func line(text: String, size: int, color := PALE) -> Label:
 	var label := Label.new()
 	label.text = text
@@ -57,8 +64,8 @@ static func divider() -> TextureRect:
 
 static func panel() -> StyleBoxTexture:
 	var box := _framed(PANEL, PANEL_CORNER, PANEL_CORNER)
-	box.content_margin_left = 42
-	box.content_margin_right = 42
+	box.content_margin_left = PANEL_MARGIN
+	box.content_margin_right = PANEL_MARGIN
 	box.content_margin_top = 26
 	box.content_margin_bottom = 26
 	return box

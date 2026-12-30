@@ -1,7 +1,4 @@
 {
-  "display_name": "Panchavati",
-  "intro": "Khara sends fourteen warriors against the hut by the river.",
-  "outro": "The fourteen are beaten. Surpanakha runs to call the whole army of her brothers.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/panchavati.tscn",
   "lighting": "day",
@@ -39,7 +36,7 @@
         "rakshasa_elite": 6
       },
       "at_once": 5,
-      "title": "Khara's fourteen"
+      "title": "fourteen"
     }
   ],
   "bosses": [],

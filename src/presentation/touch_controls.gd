@@ -190,7 +190,7 @@ func _draw_button(button: TouchButtonDefinition, alpha: float) -> void:
 	var middle := at - Vector2(0.0, button.radius * ICON_UP_SHARE)
 	_canvas.draw_texture_rect(_icons[button.action],
 		Rect2(middle - Vector2(side, side) / 2.0, Vector2(side, side)), false, Color(Color.WHITE, alpha))
-	_draw_label(at + Vector2(0.0, button.radius * LABEL_DOWN_SHARE), button.label, button.radius)
+	_draw_label(at + Vector2(0.0, button.radius * LABEL_DOWN_SHARE), Texts.of(button.text_key), button.radius)
 
 
 ## A ring that closes as magic is gathered, and pulses in gold when it can be used.

@@ -3,8 +3,8 @@
   "steps": [
     {
       "seconds": 3.2,
-      "speaker": "Jatayu",
-      "text": "Let Sita go, Ravana! While I can fly, you will not pass.",
+      "speaker": "jatayu",
+      "line": "line_1",
       "look_at": [
         "hero",
         "beaten"
@@ -90,7 +90,7 @@
     },
     {
       "seconds": 3.4,
-      "text": "Ravana strikes at his wing, and Jatayu can fly no more.",
+      "line": "line_2",
       "look_at": [
         "hero"
       ],
@@ -112,7 +112,7 @@
     },
     {
       "seconds": 3.6,
-      "text": "The chariot flies on to Lanka. But Jatayu has seen the way, and he will wait for Rama.",
+      "line": "line_3",
       "look_at": [
         "beaten"
       ],

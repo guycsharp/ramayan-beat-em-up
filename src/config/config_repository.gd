@@ -4,11 +4,11 @@ extends RefCounted
 
 const ACTIONS: Array[StringName] = [
 	&"move_left", &"move_right", &"move_away", &"move_closer", &"jump", &"attack",
-	&"magic", &"confirm", &"menu",
+	&"dodge", &"magic", &"confirm", &"menu",
 ]
 
 ## The actions a button on a phone's screen can be made for.
-const TOUCH_ACTIONS: Array[StringName] = [&"attack", &"jump", &"magic"]
+const TOUCH_ACTIONS: Array[StringName] = [&"attack", &"jump", &"magic", &"dodge"]
 const DEVICES: Array[StringName] = [DefinitionCatalog.COMPUTER, DefinitionCatalog.PHONE]
 const SMOOTH_EDGES: Array[int] = [0, 2, 4, 8]
 
@@ -40,6 +40,10 @@ func load_all() -> ConfigResult:
 	for file in _files_in("characters"):
 		_load_character(file, result)
 	_load_lighting(result)
+	for file in _files_in("languages"):
+		var language := _read(file, result.errors)
+		if language != null:
+			result.catalog.languages[_id_from(file)] = LanguageReader.read(_id_from(file), language)
 	for file in _files_in("cutscenes"):
 		var scene := _read(file, result.errors)
 		if scene != null:
@@ -50,6 +54,7 @@ func load_all() -> ConfigResult:
 	# Names can only be compared once every file has been read without mistakes.
 	if result.is_ok():
 		CatalogChecker.check(result)
+		LanguageChecker.check(result)
 	return result
 
 
@@ -65,8 +70,6 @@ func _load_game(result: ConfigResult) -> void:
 	game.difficulty = StringName(reader.text("difficulty"))
 	game.menu_level = StringName(reader.text("menu_level"))
 	var ending := reader.section("ending")
-	game.ending.title = ending.text("title")
-	game.ending.text = ending.text("text")
 	game.ending.level = StringName(ending.text("level"))
 	for hero in ending.text_list("heroes"):
 		game.ending.heroes.append(StringName(hero))
@@ -99,6 +102,14 @@ func _load_balance(result: ConfigResult) -> void:
 	balance.get_up_seconds = reactions.number("get_up_seconds", 0.05)
 	balance.dead_seconds = reactions.number("dead_seconds", 0.05)
 	reactions.report_unknown_fields()
+	var dodge := reader.section("dodge")
+	balance.dodge.distance_metres = dodge.number("distance_metres", 0.1)
+	balance.dodge.seconds = dodge.number("seconds", 0.05)
+	balance.dodge.rest_seconds = dodge.number("rest_seconds")
+	dodge.report_unknown_fields()
+	var reading := reader.section("reading")
+	balance.letters_per_second = reading.number("letters_per_second", 1.0)
+	reading.report_unknown_fields()
 	var movement := reader.section("movement")
 	balance.gravity = movement.number("gravity", 0.1)
 	balance.depth_speed_factor = movement.number("depth_speed_factor", 0.0, 1.0)
@@ -166,6 +177,7 @@ func _load_screen_sizes(result: ConfigResult) -> void:
 		sizes.small_text = int(fields.number("small_text", 8.0))
 		sizes.slider_height = fields.number("slider_height", 20.0)
 		sizes.cutscene_text = int(fields.number("cutscene_text", 8.0))
+		sizes.cutscene_bar_share = fields.number("cutscene_bar_share", 0.1, 0.5)
 		sizes.made_for_touch = fields.flag("made_for_touch")
 		fields.report_unknown_fields()
 		result.catalog.screen_sizes[device] = sizes
@@ -248,8 +260,6 @@ func _load_magic(file: String, result: ConfigResult) -> void:
 		return
 	var magic := MagicDefinition.new()
 	magic.id = _id_from(file)
-	magic.display_name = reader.text("display_name")
-	magic.meaning = reader.text("meaning")
 	magic.effect = reader.text("effect")
 	magic.sound = StringName(reader.text("sound"))
 	magic.animation = StringName(reader.text("animation"))
@@ -312,9 +322,6 @@ func _load_character(file: String, result: ConfigResult) -> void:
 		return
 	var character := CharacterDefinition.new()
 	character.id = _id_from(file)
-	character.display_name = reader.text("display_name")
-	if reader.has("about"):
-		character.about = reader.text("about")
 	if reader.has("portrait"):
 		character.portrait = reader.text("portrait")
 	character.team = reader.choice(
@@ -387,10 +394,6 @@ func _load_level(file: String, result: ConfigResult) -> void:
 		return
 	var level := LevelDefinition.new()
 	level.id = _id_from(file)
-	level.display_name = reader.text("display_name")
-	level.intro = reader.text("intro")
-	if reader.has("outro"):
-		level.outro = reader.text("outro")
 	if reader.has("opening_scene"):
 		level.opening_scene = StringName(reader.text("opening_scene"))
 	if reader.has("closing_scene"):
@@ -412,7 +415,7 @@ func _load_level(file: String, result: ConfigResult) -> void:
 		if wave.has("at_once"):
 			encounter.at_once = int(wave.number("at_once", 1.0))
 		if wave.has("title"):
-			encounter.title = wave.text("title")
+			encounter.title_key = level.key("waves.%s" % wave.text("title"))
 		wave.report_unknown_fields()
 	for boss in reader.sections("bosses"):
 		var encounter := _read_encounter(boss, level)

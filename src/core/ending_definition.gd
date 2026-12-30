@@ -2,8 +2,6 @@
 class_name EndingDefinition
 extends RefCounted
 
-var title: String
-var text: String
 ## The level whose scenery it is shown in.
 var level: StringName
 ## Who stands there, from left to right.

@@ -1,11 +1,8 @@
 {
-  "display_name": "Ravana’s throne room",
-  "intro": "The king of Lanka waits on his throne, and one arrow was made for him.",
-  "outro": "Ravana falls, and Sita is free.",
   "story_hero": "rama",
-  "scenery": "res://assets/environments/throne_room.tscn",
-  "lighting": "palace",
-  "music": "lanka",
+  "scenery": "res://assets/environments/last_battle.tscn",
+  "lighting": "golden",
+  "music": "war",
   "length_metres": 92,
   "fruit": [
     32,

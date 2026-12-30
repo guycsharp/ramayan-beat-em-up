@@ -2,13 +2,14 @@
   "computer": {
     "button_height": 66,
     "low_button_height": 62,
-    "list_button_height": 48,
+    "list_button_height": 42,
     "list_button_width": 296,
     "list_text": 17,
     "list_columns": 3,
     "small_text": 18,
     "slider_height": 52,
     "cutscene_text": 28,
+    "cutscene_bar_share": 0.2,
     "made_for_touch": false
   },
   "phone": {
@@ -21,6 +22,7 @@
     "small_text": 23,
     "slider_height": 72,
     "cutscene_text": 33,
+    "cutscene_bar_share": 0.24,
     "made_for_touch": true
   }
 }

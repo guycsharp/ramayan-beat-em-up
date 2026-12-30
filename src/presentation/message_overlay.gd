@@ -2,6 +2,8 @@
 class_name MessageOverlay
 extends CanvasLayer
 
+const RELOAD_KEY := "F5"
+
 var _hint := Label.new()
 var _problems := Label.new()
 var _panel := PanelContainer.new()
@@ -25,18 +27,23 @@ func _init() -> void:
 
 
 func show_controls(controls: Dictionary[StringName, PackedStringArray], development: bool) -> void:
-	var move: Array[String] = []
+	var move := PackedStringArray()
 	for action: StringName in [&"move_away", &"move_left", &"move_closer", &"move_right"]:
 		move.append(controls[action][0] if not controls[action].is_empty() else "-")
-	_hint.text = "Move: %s    Jump: %s    Attack: %s    Magic: %s    Menu: %s" % [
-		" ".join(move), " or ".join(controls[&"jump"]), " or ".join(controls[&"attack"]),
-		" or ".join(controls[&"magic"]), " or ".join(controls[&"menu"])]
+	var keys := {"move": " ".join(move)}
+	for action: StringName in [&"jump", &"attack", &"dodge", &"magic", &"menu"]:
+		keys[String(action)] = Texts.any_of(controls[action])
+	_hint.text = Texts.of(&"controls.hint", keys)
 	if development:
-		_hint.text += "    Reload config: F5"
+		_hint.text += "    " + Texts.of(&"controls.reload", {"key": RELOAD_KEY})
 	_hint.visible = not TouchControls.are_needed()
 	_panel.hide()
 
 
 func show_problems(problems: Array[String]) -> void:
-	_problems.text = "Please fix these config files, then press F5:\n\n" + "\n".join(problems)
+	# Stays in English when the languages themselves could not be read.
+	var title := Texts.if_any(&"problems.title")
+	if title == "":
+		title = "Please fix these config files, then press {key}:"
+	_problems.text = title.format({"key": RELOAD_KEY}) + "\n\n" + "\n".join(problems)
 	_panel.show()

@@ -7,7 +7,7 @@ const TEST_CONFIG := "user://test_config"
 func test_project_config_is_valid() -> void:
 	var result := _repository(PROJECT_CONFIG).load_all()
 	check_equal(result.errors, [] as Array[String])
-	check_equal(result.catalog.characters[&"rama"].display_name, "Rama")
+	check_equal(result.catalog.languages[&"en"].texts[&"characters.rama.name"], "Rama")
 
 
 func test_changed_damage_is_loaded() -> void:
@@ -125,7 +125,7 @@ func test_unknown_key_is_reported() -> void:
 func test_touch_button_without_an_action_is_reported() -> void:
 	_copy_with("touch_controls.json", "\"jump\"", "\"jmp\"")
 	_check_errors(["touch_controls.json: buttons.jmp is not an action; "
-		+ "the choices are: attack, jump, magic"])
+		+ "the choices are: attack, jump, magic, dodge"])
 
 
 func test_missing_touch_icon_is_reported() -> void:
@@ -164,7 +164,7 @@ func _repository(folder: String) -> ConfigRepository:
 
 ## Copies the project's config and changes one piece of text in one file.
 func _copy_with(changed_file: String, before: String, after: String) -> void:
-	for folder: String in ["", "characters", "attacks", "magic", "models", "cutscenes", "levels"]:
+	for folder: String in ["", "characters", "attacks", "magic", "models", "cutscenes", "levels", "languages"]:
 		var target := TEST_CONFIG.path_join(folder)
 		DirAccess.make_dir_recursive_absolute(target)
 		for old_file in DirAccess.get_files_at(target):

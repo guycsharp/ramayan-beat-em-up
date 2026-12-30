@@ -1,6 +1,4 @@
 {
-  "display_name": "Aindrastra",
-  "meaning": "Indra's rain of arrows",
   "effect": "res://assets/effects/aindrastra.tscn",
   "sound": "magic_light",
   "animation": "magic",

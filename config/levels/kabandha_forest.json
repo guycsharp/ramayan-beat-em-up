@@ -1,7 +1,4 @@
 {
-  "display_name": "Kabandha’s forest",
-  "intro": "No bird sings here. Something with endless arms is hungry.",
-  "outro": "Freed from his curse, Kabandha tells the brothers to find Sugriva, the exiled king of the monkeys.",
   "story_hero": "lakshmana",
   "scenery": "res://assets/environments/dead_forest.tscn",
   "lighting": "mist",

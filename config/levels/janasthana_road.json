@@ -1,7 +1,4 @@
 {
-  "display_name": "Road to Janasthana",
-  "intro": "An army marches, and Rama stands against it alone.",
-  "outro": "Dushana is beaten. Only the camp of Khara himself is left.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/war_road.tscn",
   "lighting": "dusty",

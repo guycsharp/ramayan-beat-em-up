@@ -1,7 +1,4 @@
 {
-  "display_name": "Battlefield of Lanka",
-  "intro": "Ravana sends out his son Atikaya, as big as a hill and armed by Brahma himself.",
-  "outro": "Atikaya is beaten, but Lakshmana will not wake. Hanuman is already on his way north.",
   "story_hero": "lakshmana",
   "scenery": "res://assets/environments/battlefield.tscn",
   "lighting": "sunset",

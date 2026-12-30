@@ -66,14 +66,17 @@ func _add_row(
 
 
 ## One painting repeated along the level without gaps, such as a river or a wall. It must join up
-## with itself at the sides. at holds the height of its bottom edge and its depth.
-func _add_band(painting: String, length: float, at: Vector3, height: float) -> void:
+## with itself at the sides. at holds the height of its bottom edge and its depth, and overlap the
+## share of its width that lies behind the next one.
+func _add_band(
+	painting: String, length: float, at: Vector3, height: float, overlap := 0.0
+) -> void:
 	var texture := _painting(painting)
 	var width := height * texture.get_width() / texture.get_height()
 	var x := -MARGIN * 2.0
 	while x < length + MARGIN * 2.0 + width:
 		_add_sprite(painting, Vector3(x, at.y, at.z), height)
-		x += width
+		x += width * (1.0 - overlap)
 
 
 ## Grass in rows across the ground behind the path, up to the given depth.

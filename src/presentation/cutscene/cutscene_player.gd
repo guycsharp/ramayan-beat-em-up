@@ -5,7 +5,6 @@ extends CanvasLayer
 signal finished
 
 const BAR_SHARE := 0.11
-const LOWER_BAR_SHARE := 0.2
 const BAR_COLOR := Color("#0b0d18")
 const FADE_SECONDS := 0.3
 ## The speaker's name is a little smaller than what is said.
@@ -22,10 +21,15 @@ var _sounds: SoundPlayer
 var _effects := Node3D.new()
 var _step := -1
 var _elapsed := 0.0
+## How long this step takes: as the scene says, or longer when its text needs it.
+var _seconds := 0.0
+var _letters_per_second: float
 ## Cues of this step that have not begun.
 var _waiting: Array[CutsceneCue] = []
 var _changes: Array[Change] = []
 var _is_over := false
+## Nobody fights after this scene.
+var _ends_level: bool
 var _speaker := Label.new()
 var _text := Label.new()
 
@@ -34,18 +38,20 @@ var _text := Label.new()
 func _init(
 	scene: CutsceneDefinition, figures: Dictionary[StringName, StageFigure],
 	camera: SideCamera, sounds: SoundPlayer, skip_hint: String,
-	sizes: ScreenSizesDefinition
+	sizes: ScreenSizesDefinition, letters_per_second: float, ends_level := false
 ) -> void:
 	_scene = scene
 	_figures = figures
 	_camera = camera
 	_sounds = sounds
+	_ends_level = ends_level
+	_letters_per_second = letters_per_second
 	_effects.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	for figure: StageFigure in figures.values():
 		figure.take_over()
 	add_child(_effects)
-	_add_bars()
-	_add_text(sizes.cutscene_text)
+	_add_bars(sizes.cutscene_bar_share)
+	_add_text(sizes.cutscene_text, sizes.cutscene_bar_share)
 	_add_skip_button(skip_hint, sizes.made_for_touch)
 
 
@@ -74,7 +80,7 @@ func advance(delta: float) -> void:
 	for change: Change in _changes.duplicate():
 		if change.advance(delta):
 			_changes.erase(change)
-	if _elapsed >= _scene.steps[_step].seconds:
+	if _elapsed >= _seconds:
 		_begin_next_step()
 
 
@@ -103,9 +109,11 @@ func _begin_next_step() -> void:
 	_elapsed = 0.0
 	var step := _scene.steps[_step]
 	_waiting = step.cues.duplicate()
-	_speaker.text = step.speaker
-	_speaker.visible = step.speaker != ""
-	_text.text = step.text
+	_speaker.visible = step.speaker != &""
+	_speaker.text = (
+		Texts.of(CharacterDefinition.name_key_of(step.speaker)) if _speaker.visible else "")
+	_text.text = Texts.of(step.text_key) if step.text_key != &"" else ""
+	_seconds = maxf(step.seconds, Texts.reading_seconds(_text.text, _letters_per_second))
 	if not step.look_at.is_empty():
 		var nodes: Array[Node3D] = []
 		for who in step.look_at:
@@ -118,7 +126,7 @@ func _end() -> void:
 	_waiting.clear()
 	_camera.look_normally()
 	for figure: StageFigure in _figures.values():
-		figure.give_back()
+		figure.give_back(_ends_level)
 	finished.emit()
 
 
@@ -140,6 +148,8 @@ func _begin(cue: CutsceneCue) -> void:
 
 
 func _place(cue: CutsceneCue) -> void:
+	if cue.animation != &"":
+		_figures[cue.who].play(cue.animation, cue.animation_seconds)
 	_start_change(cue).finish()
 
 
@@ -183,22 +193,22 @@ func _show_burst(figure: StageFigure, cue: CutsceneCue) -> void:
 	sprite.burst(from, from)
 
 
-func _add_bars() -> void:
+func _add_bars(lower_share: float) -> void:
 	for top: bool in [true, false]:
 		var bar := ColorRect.new()
 		bar.color = BAR_COLOR
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bar.anchor_right = 1.0
-		bar.anchor_top = 0.0 if top else 1.0 - LOWER_BAR_SHARE
+		bar.anchor_top = 0.0 if top else 1.0 - lower_share
 		bar.anchor_bottom = BAR_SHARE if top else 1.0
 		add_child(bar)
 
 
-func _add_text(size: int) -> void:
+func _add_text(size: int, lower_share: float) -> void:
 	var lines := VBoxContainer.new()
 	lines.anchor_left = 0.07
 	lines.anchor_right = 0.93
-	lines.anchor_top = 1.0 - LOWER_BAR_SHARE
+	lines.anchor_top = 1.0 - lower_share
 	lines.anchor_bottom = 1.0
 	lines.alignment = BoxContainer.ALIGNMENT_CENTER
 	lines.add_theme_constant_override("separation", 0)

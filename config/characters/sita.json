@@ -1,6 +1,4 @@
 {
-  "display_name": "Sita",
-  "about": "The daughter of the earth. Throws daggers from a safe distance.",
   "portrait": "res://assets/ui/portraits/sita.png",
   "team": "heroes",
   "model": "sita",

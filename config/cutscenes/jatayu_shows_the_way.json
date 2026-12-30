@@ -23,7 +23,7 @@
   "steps": [
     {
       "seconds": 3.6,
-      "text": "Under the trees the brothers find Jatayu, too weak to fly.",
+      "line": "line_1",
       "look_at": [
         "hero",
         "jatayu"
@@ -59,8 +59,8 @@
     },
     {
       "seconds": 3.8,
-      "speaker": "Jatayu",
-      "text": "Ravana has taken Sita. He flew south, across the forest. I could not hold him.",
+      "speaker": "jatayu",
+      "line": "line_2",
       "look_at": [
         "jatayu",
         "rama"
@@ -70,8 +70,8 @@
     },
     {
       "seconds": 3.4,
-      "speaker": "Rama",
-      "text": "You were as brave as a king, and as dear to me as my own father. Rest now.",
+      "speaker": "rama",
+      "line": "line_3",
       "look_at": [
         "rama",
         "jatayu"
@@ -91,7 +91,7 @@
     },
     {
       "seconds": 2.6,
-      "text": "And Jatayu goes up to the heavens in golden light.",
+      "line": "line_4",
       "look_at": [
         "jatayu",
         "rama"
