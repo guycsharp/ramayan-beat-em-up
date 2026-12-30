@@ -21,10 +21,15 @@ var _sounds: SoundPlayer
 var _effects := Node3D.new()
 var _step := -1
 var _elapsed := 0.0
+## How long this step takes: as the scene says, or longer when its text needs it.
+var _seconds := 0.0
+var _letters_per_second: float
 ## Cues of this step that have not begun.
 var _waiting: Array[CutsceneCue] = []
 var _changes: Array[Change] = []
 var _is_over := false
+## Nobody fights after this scene.
+var _ends_level: bool
 var _speaker := Label.new()
 var _text := Label.new()
 
@@ -32,12 +37,15 @@ var _text := Label.new()
 ## figures has everyone the cues speak of, already standing in the level.
 func _init(
 	scene: CutsceneDefinition, figures: Dictionary[StringName, StageFigure],
-	camera: SideCamera, sounds: SoundPlayer, skip_hint: String
+	camera: SideCamera, sounds: SoundPlayer, skip_hint: String,
+	letters_per_second: float, ends_level := false
 ) -> void:
 	_scene = scene
 	_figures = figures
 	_camera = camera
 	_sounds = sounds
+	_ends_level = ends_level
+	_letters_per_second = letters_per_second
 	_effects.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	for figure: StageFigure in figures.values():
 		figure.take_over()
@@ -72,7 +80,7 @@ func advance(delta: float) -> void:
 	for change: Change in _changes.duplicate():
 		if change.advance(delta):
 			_changes.erase(change)
-	if _elapsed >= _scene.steps[_step].seconds:
+	if _elapsed >= _seconds:
 		_begin_next_step()
 
 
@@ -101,9 +109,11 @@ func _begin_next_step() -> void:
 	_elapsed = 0.0
 	var step := _scene.steps[_step]
 	_waiting = step.cues.duplicate()
-	_speaker.text = step.speaker
-	_speaker.visible = step.speaker != ""
-	_text.text = step.text
+	_speaker.visible = step.speaker != &""
+	_speaker.text = (
+		Texts.of(CharacterDefinition.name_key_of(step.speaker)) if _speaker.visible else "")
+	_text.text = Texts.of(step.text_key) if step.text_key != &"" else ""
+	_seconds = maxf(step.seconds, Texts.reading_seconds(_text.text, _letters_per_second))
 	if not step.look_at.is_empty():
 		var nodes: Array[Node3D] = []
 		for who in step.look_at:
@@ -116,7 +126,7 @@ func _end() -> void:
 	_waiting.clear()
 	_camera.look_normally()
 	for figure: StageFigure in _figures.values():
-		figure.give_back()
+		figure.give_back(_ends_level)
 	finished.emit()
 
 
@@ -138,6 +148,8 @@ func _begin(cue: CutsceneCue) -> void:
 
 
 func _place(cue: CutsceneCue) -> void:
+	if cue.animation != &"":
+		_figures[cue.who].play(cue.animation, cue.animation_seconds)
 	_start_change(cue).finish()
 
 

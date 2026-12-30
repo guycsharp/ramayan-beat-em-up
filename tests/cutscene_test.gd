@@ -66,6 +66,19 @@ func test_a_skipped_scene_leaves_everyone_where_it_would_have() -> void:
 	_run.free()
 
 
+func test_whoever_is_struck_down_at_the_end_of_a_level_stays_down() -> void:
+	var animations: Array[StringName] = []
+	_hero.animation_requested.connect(
+		func(animation: StringName, _seconds: float) -> void: animations.append(animation))
+	var figure := StageFigure.of_actor(_hero)
+	figure.play(&"knocked_down")
+	figure.give_back(true)
+	check_equal(animations, [&"knocked_down"] as Array[StringName])
+	figure.give_back()
+	check_equal(animations.back(), &"idle")
+	_run.free()
+
+
 func _player(camera: SideCamera) -> CutscenePlayer:
 	var figures: Dictionary[StringName, StageFigure] = {
 		CutsceneDefinition.HERO: StageFigure.of_actor(_hero),
@@ -73,7 +86,7 @@ func _player(camera: SideCamera) -> CutscenePlayer:
 		CutsceneDefinition.ARRIVING: StageFigure.of_actor(_arriving),
 	}
 	return CutscenePlayer.new(
-		_catalog.cutscenes[&"deer_becomes_maricha"], figures, camera, null, "Skip")
+		_catalog.cutscenes[&"deer_becomes_maricha"], figures, camera, null, "Skip", 18.0)
 
 
 func _wait() -> void:

@@ -1,7 +1,4 @@
 {
-  "display_name": "Nikumbhila grove",
-  "intro": "If Indrajit finishes his ritual, no one will ever defeat him.",
-  "outro": "The ritual is broken, and Indrajit is beaten. Only Ravana is left.",
   "story_hero": "lakshmana",
   "scenery": "res://assets/environments/nikumbhila.tscn",
   "lighting": "night",

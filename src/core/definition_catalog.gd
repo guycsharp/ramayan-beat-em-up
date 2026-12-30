@@ -12,6 +12,7 @@ var models: Dictionary[StringName, ModelDefinition] = {}
 var levels: Dictionary[StringName, LevelDefinition] = {}
 var cutscenes: Dictionary[StringName, CutsceneDefinition] = {}
 var lighting: Dictionary[StringName, LightingDefinition] = {}
+var languages: Dictionary[StringName, LanguageDefinition] = {}
 ## Level ids in the order they are played.
 var campaign: Array[StringName] = []
 ## Input action to the names of the keys that trigger it.

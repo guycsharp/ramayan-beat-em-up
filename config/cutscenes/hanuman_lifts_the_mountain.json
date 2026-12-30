@@ -18,8 +18,8 @@
   "steps": [
     {
       "seconds": 3.4,
-      "speaker": "Hanuman",
-      "text": "So many herbs, and all of them shine. Which one will save Lakshmana?",
+      "speaker": "hanuman",
+      "line": "line_1",
       "look_at": [
         "hero"
       ],
@@ -35,8 +35,8 @@
     },
     {
       "seconds": 2.6,
-      "speaker": "Hanuman",
-      "text": "There is no time to search. I will bring them all!",
+      "speaker": "hanuman",
+      "line": "line_2",
       "look_at": [
         "hero"
       ],
@@ -118,7 +118,7 @@
     },
     {
       "seconds": 4.4,
-      "text": "And with the whole mountain on one hand, he flies back through the night.",
+      "line": "line_3",
       "look_at": [
         "lifted"
       ],

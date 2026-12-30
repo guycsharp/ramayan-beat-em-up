@@ -1,7 +1,4 @@
 {
-  "display_name": "War of the gods",
-  "intro": "Ages before Rama, Jambavan fights beside Indra, the king of the gods.",
-  "outro": "Sumali flees to the underworld. The grateful gods grant Jambavan their blessings.",
   "story_hero": "jambavan",
   "scenery": "res://assets/environments/heaven.tscn",
   "lighting": "day",

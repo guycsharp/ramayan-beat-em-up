@@ -3,6 +3,7 @@ extends TestSuite
 const TICK := 1.0 / 60.0
 
 var _level: LevelDefinition
+var _battle: Battle
 var _run: LevelRun
 var _hero: Actor
 var _events: Array[String] = []
@@ -11,13 +12,18 @@ var _events: Array[String] = []
 func _init() -> void:
 	var catalog := ConfigRepository.new("res://config", ControllerTypes.settings()).load_all().catalog
 	_level = catalog.levels[&"dandaka_forest"]
-	var battle := Battle.new(catalog, LevelRun.walkable_area(_level))
-	_run = LevelRun.new(_level, ActorFactory.new(battle, ControllerTypes.creators()), 40.0)
-	_run.hero_spawned.connect(func(hero: Actor) -> void: _hero = hero)
+	_battle = Battle.new(catalog, LevelRun.walkable_area(_level))
+	_run = _new_run()
 	_run.boss_appeared.connect(func(_boss: Actor) -> void: _events.append("boss"))
 	_run.won.connect(func() -> void: _events.append("won"))
 	_run.lost.connect(func() -> void: _events.append("lost"))
 	_run.start(&"rama")
+
+
+func _new_run() -> LevelRun:
+	var run := LevelRun.new(_level, ActorFactory.new(_battle, ControllerTypes.creators()), 40.0)
+	run.hero_spawned.connect(func(hero: Actor) -> void: _hero = hero)
+	return run
 
 
 func test_a_wave_starts_when_the_hero_gets_there() -> void:
@@ -76,6 +82,30 @@ func test_the_hero_dying_loses() -> void:
 		_hero.advance(Intent.new(), TICK)
 		_run.advance(TICK)
 	check_equal(_events, ["lost"] as Array[String])
+	_run.free()
+
+
+func test_another_try_begins_where_the_last_fight_was_won() -> void:
+	check_equal(_run.fights_won(), 0)
+	_go_to(_level.encounters[0].at_metres)
+	check_equal(_run.fights_won(), 0)
+	_beat_enemies()
+	_go_to(_level.encounters[1].at_metres)
+	check_equal(_run.fights_won(), 1)
+	_run.free()
+	var again := _new_run()
+	var fruit: Array[Fruit] = []
+	again.fruit_placed.connect(func(placed: Fruit) -> void: fruit.append(placed))
+	again.start(&"rama", 1)
+	check_near(_hero.position.x, _level.encounters[0].at_metres, 0.01)
+	check_equal(_hero.health.current, _hero.health.maximum)
+	check(fruit.all(func(placed: Fruit) -> bool: return placed.position.x >= _hero.position.x),
+		"fruit lies behind the hero")
+	again.advance(TICK)
+	check_equal(again.fights_won(), 1)
+	_run = again
+	_go_to(_level.encounters[1].at_metres)
+	check(not _enemies().is_empty(), "the second fight did not begin")
 	_run.free()
 
 

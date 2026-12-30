@@ -1,6 +1,4 @@
 {
-  "display_name": "Agneyastra",
-  "meaning": "Agni's arrow of fire",
   "effect": "res://assets/effects/agneyastra.tscn",
   "sound": "magic_fire",
   "animation": "magic",

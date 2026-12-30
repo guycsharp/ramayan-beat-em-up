@@ -8,6 +8,7 @@ var _menus: GameMenus
 var _progress := SavedProgress.new()
 var _overlay := MessageOverlay.new()
 var _sounds := SoundPlayer.new()
+var _languages := Languages.new()
 ## The menu or the level that is on the screen now.
 var _screen: Node
 ## Shown over a paused level. Null while nothing is paused.
@@ -61,17 +62,26 @@ func _load_config() -> void:
 		_overlay.show_problems(result.errors)
 		return
 	_catalog = result.catalog
+	_languages.use(_catalog.languages)
+	_languages.speak(_progress.language if _languages.has(_progress.language)
+		else _languages.of_device())
 	if _catalog.balance.difficulty.has(_progress.difficulty):
 		_catalog.game.difficulty = _progress.difficulty
 	_sounds.use(_catalog.sounds)
 	_menus = GameMenus.new(_catalog, _progress)
 	InputBindings.apply(_catalog.controls)
-	_overlay.show_controls(_catalog.controls, OS.is_debug_build())
+	_show_hint()
 	_level_index = mini(_level_index, _catalog.campaign.size() - 1)
-	if _mode == null:
+	if _mode != null:
+		_open_level()
+	elif _languages.has(_progress.language):
 		_show_start_menu()
 	else:
-		_open_level()
+		_show_languages(_show_menu, _show_start_menu)
+
+
+func _show_hint() -> void:
+	_overlay.show_controls(_catalog.controls, OS.is_debug_build())
 
 
 func _show_start_menu(focus := &"") -> void:
@@ -163,11 +173,26 @@ func _show_settings(show: Callable, back: Callable, focus := &"") -> void:
 		if choice == SettingsMenu.DIFFICULTY:
 			_change_difficulty()
 			menu.show_difficulty(_catalog.game.difficulty)
+		elif choice == SettingsMenu.LANGUAGE:
+			_show_languages(show, _show_settings.bind(show, back, SettingsMenu.LANGUAGE))
 		elif choice == SettingsMenu.CONTROLS:
 			_show_controls(show, _show_settings.bind(show, back, SettingsMenu.CONTROLS))
 		else:
 			leave.call())
 	_back = leave
+	show.call(menu)
+
+
+## The first page of a new player, and later reached from the settings.
+func _show_languages(show: Callable, back: Callable) -> void:
+	var menu := _menus.languages()
+	menu.chosen.connect(func(language: StringName) -> void:
+		_progress.language = language
+		_progress.save()
+		_languages.speak(language)
+		_show_hint()
+		back.call())
+	_back = back
 	show.call(menu)
 
 
@@ -211,9 +236,10 @@ func _show_hero_menu(mode: FreePlayMode) -> void:
 	menu.highlighted.connect((_screen as MenuScreen).show_hero)
 
 
-func _start_level() -> void:
+## fights_won is how far the hero came in an earlier try.
+func _start_level(fights_won := 0) -> void:
 	var hero := _mode.hero_for(_level())
-	var session := LevelSession.new(_catalog, _level(), hero, _sounds)
+	var session := LevelSession.new(_catalog, _level(), hero, _sounds, fights_won)
 	session.pause_wanted.connect(_pause)
 	session.won.connect(_on_won.bind(session))
 	session.lost.connect(_on_lost.bind(session, hero))
@@ -230,15 +256,19 @@ func _on_won(session: LevelSession) -> void:
 	else:
 		_next_step = _show_start_menu
 	_sounds.play(SoundDefinition.VICTORY)
-	var line := finished.outro if finished.outro != "" else "%s: complete." % finished.display_name
-	session.announce("Victory!", "%s\n%s to go on." % [line, _how_to_confirm()])
+	session.announce(finished.victory, "%s\n%s" % [
+		finished.outro, _how_to_confirm(&"fight.tap_to_go_on", &"fight.key_to_go_on")])
 
 
 func _on_lost(session: LevelSession, hero: StringName) -> void:
-	_next_step = _start_level
+	var fights_won := session.fights_won()
+	_next_step = _start_level.bind(fights_won)
 	_sounds.play(SoundDefinition.FALLEN)
-	session.announce("%s has fallen" % _catalog.characters[hero].display_name,
-		"%s to try again." % _how_to_confirm())
+	var how := _how_to_confirm(&"fight.tap_to_try_again", &"fight.key_to_try_again")
+	if fights_won > 0:
+		how = "%s\n%s" % [Texts.of(&"fight.from_here"), how]
+	session.announce(
+		Texts.of(&"fight.fallen", {"name": _catalog.characters[hero].display_name}), how)
 
 
 func _show_ending() -> void:
@@ -348,7 +378,7 @@ func _level() -> LevelDefinition:
 	return _catalog.levels[_catalog.campaign[_level_index]]
 
 
-func _how_to_confirm() -> String:
+func _how_to_confirm(by_touch: StringName, by_key: StringName) -> String:
 	if TouchControls.are_needed():
-		return "Tap the screen"
-	return "Press " + " or ".join(_catalog.controls[&"confirm"])
+		return Texts.of(by_touch)
+	return Texts.of(by_key, {"keys": Texts.any_of(_catalog.controls[&"confirm"])})

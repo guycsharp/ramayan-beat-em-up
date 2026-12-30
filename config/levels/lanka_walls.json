@@ -1,7 +1,4 @@
 {
-  "display_name": "Outer walls",
-  "intro": "Dhumraksha rides out through the western gate, laughing. Hanuman waits for him.",
-  "outro": "Dhumraksha is beaten. The way to the city gate is open.",
   "story_hero": "hanuman",
   "scenery": "res://assets/environments/lanka_walls.tscn",
   "lighting": "dusty",

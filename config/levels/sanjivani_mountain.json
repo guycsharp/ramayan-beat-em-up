@@ -1,7 +1,4 @@
 {
-  "display_name": "Sanjivani mountain",
-  "intro": "Lakshmana lies struck down. Only a herb from the Himalaya can save him.",
-  "outro": "Hanuman cannot tell the herbs apart. So he lifts the whole mountain, and flies.",
   "story_hero": "hanuman",
   "scenery": "res://assets/environments/himalaya.tscn",
   "lighting": "snow_night",

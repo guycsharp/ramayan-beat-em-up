@@ -8,7 +8,7 @@ signal boss_appeared(boss: Actor)
 signal boss_changed(beaten: Actor, arriving: Actor, scene: StringName)
 ## A boss is beaten for good, and there is a cutscene about it.
 signal boss_beaten(beaten: Actor, scene: StringName)
-signal wave_announced(title: String)
+signal wave_announced(title_key: StringName)
 ## The part of the level the camera may show has changed. The values are its centre's limits.
 signal view_changed(left: float, right: float)
 signal fruit_placed(fruit: Fruit)
@@ -54,12 +54,24 @@ func _init(level: LevelDefinition, factory: ActorFactory, fruit_health: float) -
 	_factory = factory
 
 
-func start(hero_id: StringName) -> void:
-	_hero = _factory.spawn(hero_id, self, HERO_START)
+## fights_won is how many encounters already lie behind the hero, who then begins where the last of
+## them was.
+func start(hero_id: StringName, fights_won := 0) -> void:
+	var place := HERO_START
+	if fights_won > 0:
+		place.x = _center_of(_level.encounters[fights_won - 1])
+		_view_left = place.x
+	_next_encounter = fights_won
+	_hero = _factory.spawn(hero_id, self, place)
 	_hero.finished_dying.connect(_finish.bind(lost))
 	hero_spawned.emit(_hero)
 	_place_fruit()
 	_open_path()
+
+
+## How many encounters have been beaten, for start().
+func fights_won() -> int:
+	return _next_encounter if _enemies.is_empty() else _next_encounter - 1
 
 
 func _physics_process(delta: float) -> void:
@@ -82,6 +94,8 @@ func advance(delta: float) -> void:
 
 func _place_fruit() -> void:
 	for place in _level.fruit:
+		if place < _hero.position.x:
+			continue
 		var fruit := Fruit.new(_hero, _fruit_health)
 		fruit.position = Vector3(place, 0.0, 0.0)
 		add_child(fruit)
@@ -90,20 +104,23 @@ func _place_fruit() -> void:
 
 func _begin(encounter: EncounterDefinition) -> void:
 	_next_encounter += 1
-	_fight_center = clampf(
-		encounter.at_metres, HALF_VIEW, _level.length_metres - HALF_VIEW)
+	_fight_center = _center_of(encounter)
 	_view_left = _fight_center
 	_limit(_hero, _fight_center - HALF_VIEW, _fight_center + HALF_VIEW)
 	view_changed.emit(_fight_center, _fight_center)
 	path_blocked.emit()
-	if encounter.title != "":
-		wave_announced.emit(encounter.title)
+	if encounter.title_key != &"":
+		wave_announced.emit(encounter.title_key)
 	_encounter = encounter
 	_spawned_count = 0
 	_waiting = encounter.characters.duplicate()
 	var at_once := encounter.at_once if encounter.at_once > 0 else _waiting.size()
 	for place in mini(at_once, _waiting.size()):
 		_spawn_next(place)
+
+
+func _center_of(encounter: EncounterDefinition) -> float:
+	return clampf(encounter.at_metres, HALF_VIEW, _level.length_metres - HALF_VIEW)
 
 
 ## Enemies come from the right and, from the third on, every other one from the left.

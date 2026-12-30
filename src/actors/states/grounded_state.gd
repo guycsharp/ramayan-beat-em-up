@@ -5,6 +5,8 @@ extends ActorState
 
 func update(intent: Intent, delta: float) -> StringName:
 	actor.combo.rest(delta)
+	if intent.dodge and actor.can_dodge():
+		return DODGE
 	if intent.magic and actor.magic.is_ready():
 		return MAGIC
 	if intent.attack and actor.combo.has_attacks():

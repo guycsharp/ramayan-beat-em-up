@@ -6,7 +6,7 @@ const WIDTH := 540.0
 const WIDE := 1000.0
 const BUTTON_SIZE := Vector2(400, 66)
 ## For long lists, which are shown in several columns.
-const SMALL_BUTTON_SIZE := Vector2(296, 48)
+const SMALL_BUTTON_SIZE := Vector2(296, 42)
 const SMALL_FONT_SIZE := 17
 
 var _description := _centred("", 21, MenuStyle.FAINT)
@@ -26,20 +26,22 @@ func _init(
 	grid.add_theme_constant_override("h_separation", 6)
 	grid.add_theme_constant_override("v_separation", 6 if columns == 1 else 2)
 	for choice in _in_columns(choices, columns):
-		grid.add_child(_button(choice, columns > 1, choice.id == focus))
+		grid.add_child(Control.new() if choice == null
+			else _button(choice, columns > 1, choice.id == focus))
 	body.add_child(grid)
 	_description.custom_minimum_size.y = 60
 	body.add_child(_description)
 
 
-## A grid fills row by row. This puts the choices in the order that lets them read downwards.
+## A grid fills row by row. This puts the choices in the order that lets them read downwards, with
+## null for the places that stay empty.
 func _in_columns(choices: Array[MenuChoice], columns: int) -> Array[MenuChoice]:
 	var result: Array[MenuChoice] = []
 	var rows := ceili(choices.size() / float(columns))
 	for row in rows:
 		for column in columns:
-			if row + column * rows < choices.size():
-				result.append(choices[row + column * rows])
+			var place := row + column * rows
+			result.append(choices[place] if place < choices.size() else null)
 	return result
 
 

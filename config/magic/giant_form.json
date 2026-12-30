@@ -1,6 +1,4 @@
 {
-  "display_name": "Giant form",
-  "meaning": "Hanuman shakes the earth",
   "effect": "res://assets/effects/giant_form.tscn",
   "sound": "magic_earth",
   "animation": "magic",

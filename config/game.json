@@ -10,8 +10,6 @@
   "difficulty": "normal",
   "menu_level": "dandaka_forest",
   "ending": {
-    "title": "Rama comes home",
-    "text": "After fourteen years, lamps burn at every door of Ayodhya.",
     "level": "ayodhya",
     "heroes": [
       "lakshmana",

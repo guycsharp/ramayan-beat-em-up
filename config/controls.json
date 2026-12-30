@@ -5,6 +5,7 @@
   "move_closer": ["S", "Down"],
   "jump": ["Space"],
   "attack": ["J"],
+  "dodge": ["L", "Shift"],
   "magic": ["K"],
   "confirm": ["Enter"],
   "menu": ["Escape"]

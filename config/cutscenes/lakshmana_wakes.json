@@ -32,7 +32,7 @@
   "steps": [
     {
       "seconds": 3.0,
-      "text": "Hanuman is back in time, and the herbs of the mountain fill the air.",
+      "line": "line_1",
       "look_at": [
         "hero",
         "hanuman"
@@ -84,8 +84,8 @@
     },
     {
       "seconds": 3.0,
-      "speaker": "Lakshmana",
-      "text": "Brother! I slept so deeply. Where is Indrajit?",
+      "speaker": "lakshmana",
+      "line": "line_2",
       "look_at": [
         "hero",
         "rama"
@@ -106,8 +106,8 @@
     },
     {
       "seconds": 3.8,
-      "speaker": "Vibhishana",
-      "text": "In the secret grove, at his ritual. If he ends it, no one can beat him. I will show you the way.",
+      "speaker": "vibhishana",
+      "line": "line_3",
       "look_at": [
         "vibhishana",
         "rama"

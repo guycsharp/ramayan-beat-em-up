@@ -15,8 +15,8 @@
   "steps": [
     {
       "seconds": 3.4,
-      "speaker": "Ravana",
-      "text": "No god and no demon can bring me down. Brahma himself gave me his word!",
+      "speaker": "ravana",
+      "line": "line_1",
       "look_at": [
         "beaten",
         "hero"
@@ -58,8 +58,8 @@
     },
     {
       "seconds": 2.8,
-      "speaker": "Rama",
-      "text": "You never asked him to keep you safe from a man.",
+      "speaker": "rama",
+      "line": "line_2",
       "look_at": [
         "hero"
       ],
@@ -74,7 +74,7 @@
     },
     {
       "seconds": 1.75,
-      "text": "The Brahmastra",
+      "line": "line_3",
       "look_at": [
         "hero"
       ],
@@ -154,7 +154,7 @@
     },
     {
       "seconds": 3.2,
-      "text": "The arrow finds its mark, and the long war is over.",
+      "line": "line_4",
       "look_at": [
         "hero",
         "beaten"

@@ -11,6 +11,8 @@ func _init() -> void:
 	var row := HBoxContainer.new()
 	row.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE, Control.PRESET_MODE_MINSIZE, 24)
 	var hero_side := VBoxContainer.new()
+	# Not wider when the word beside the magic bar is long.
+	_hero_bar.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	hero_side.add_child(_hero_bar)
 	hero_side.add_child(_magic_bar)
 	row.add_child(hero_side)

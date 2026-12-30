@@ -2,6 +2,8 @@
 class_name BalanceDefinition
 extends RefCounted
 
+## How fast the texts in cutscenes and at the beginning of a level can be read.
+var letters_per_second: float
 ## How much health one fruit gives back.
 var fruit_health: float
 var minimum_damage: float
@@ -15,5 +17,6 @@ var get_up_seconds: float
 var dead_seconds: float
 var gravity: float
 var depth_speed_factor: float
+var dodge := DodgeRules.new()
 var magic := MagicRules.new()
 var difficulty: Dictionary[StringName, DifficultyDefinition] = {}

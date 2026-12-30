@@ -29,16 +29,23 @@
       "facing": "left"
     }
   },
+  "props": [
+    "street_in_lanka"
+  ],
   "steps": [
     {
       "seconds": 3.4,
-      "text": "Ravana’s brother Kumbhakarna sleeps for six months at a time. Now Ravana needs him.",
+      "line": "line_1",
       "look_at": [
         "giant"
       ],
       "zoom": 0.95,
       "look_height": 1.6,
       "cues": [
+        {
+          "who": "street_in_lanka",
+          "visibility": "shown"
+        },
         {
           "who": "hero",
           "visibility": "hidden"
@@ -52,7 +59,7 @@
     },
     {
       "seconds": 3.2,
-      "text": "They beat their drums right beside his ears. He only snores.",
+      "line": "line_2",
       "look_at": [
         "giant"
       ],
@@ -92,8 +99,8 @@
     },
     {
       "seconds": 3.4,
-      "speaker": "Kumbhakarna",
-      "text": "Who is making that noise?",
+      "speaker": "kumbhakarna",
+      "line": "line_3",
       "look_at": [
         "giant"
       ],
@@ -139,8 +146,8 @@
     },
     {
       "seconds": 3.2,
-      "speaker": "Kumbhakarna",
-      "text": "I am hungry! Bring me a mountain of food. Then I will see to this Rama.",
+      "speaker": "kumbhakarna",
+      "line": "line_4",
       "look_at": [
         "giant"
       ],
@@ -173,6 +180,10 @@
       "cues": [
         {
           "who": "giant",
+          "visibility": "hidden"
+        },
+        {
+          "who": "street_in_lanka",
           "visibility": "hidden"
         },
         {

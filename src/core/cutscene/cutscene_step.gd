@@ -3,9 +3,10 @@ class_name CutsceneStep
 extends RefCounted
 
 var seconds: float
-## Who says the text. Empty for the storyteller.
-var speaker := ""
-var text := ""
+## The character who says the text. Empty for the storyteller.
+var speaker := &""
+## The words that are shown. Empty for a step without any.
+var text_key := &""
 ## Who the camera looks at, in the middle between them. Empty to leave it where it is.
 var look_at: Array[StringName] = []
 ## 1 shows as much as in a fight, 2 half as much.

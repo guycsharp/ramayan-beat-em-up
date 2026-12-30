@@ -1,7 +1,4 @@
 {
-  "display_name": "The leap to Lanka",
-  "intro": "A hundred yojanas of open sea lie between Hanuman and Sita.",
-  "outro": "Lanka shines on its hill. Hanuman makes himself small, and slips in by night.",
   "story_hero": "hanuman",
   "hero_flies": 1,
   "opening_scene": "hanuman_remembers",
@@ -22,7 +19,7 @@
     },
     {
       "at_metres": 32,
-      "title": "Mount Mainaka rises to offer rest",
+      "title": "mainaka",
       "spawn": {
         "sea_serpent": 3
       },

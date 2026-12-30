@@ -1,7 +1,4 @@
 {
-  "display_name": "Dandaka Forest",
-  "intro": "Rama enters the forest of exile, where demons hunt the hermits.",
-  "outro": "Beaten, Viradha is freed from an old curse, and shows Rama the way through the forest.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/forest.tscn",
   "lighting": "day",

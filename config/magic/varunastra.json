@@ -1,6 +1,4 @@
 {
-  "display_name": "Varunastra",
-  "meaning": "Varuna's arrow of water",
   "effect": "res://assets/effects/varunastra.tscn",
   "sound": "magic_water",
   "animation": "magic",

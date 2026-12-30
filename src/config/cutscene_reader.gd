@@ -20,7 +20,7 @@ static func read(id: StringName, reader: FieldReader) -> CutsceneDefinition:
 		for prop in reader.text_list("props"):
 			scene.props.append(StringName(prop))
 	for step in reader.sections("steps"):
-		scene.steps.append(_read_step(step))
+		scene.steps.append(_read_step(id, step))
 	reader.report_unknown_fields()
 	return scene
 
@@ -41,13 +41,13 @@ static func _read_member(reader: FieldReader) -> CastMember:
 	return member
 
 
-static func _read_step(reader: FieldReader) -> CutsceneStep:
+static func _read_step(scene: StringName, reader: FieldReader) -> CutsceneStep:
 	var step := CutsceneStep.new()
 	step.seconds = reader.number("seconds", 0.1)
 	if reader.has("speaker"):
-		step.speaker = reader.text("speaker")
-	if reader.has("text"):
-		step.text = reader.text("text")
+		step.speaker = StringName(reader.text("speaker"))
+	if reader.has("line"):
+		step.text_key = StringName("cutscenes.%s.%s" % [scene, reader.text("line")])
 	if reader.has("look_at"):
 		for who in reader.text_list("look_at"):
 			step.look_at.append(StringName(who))

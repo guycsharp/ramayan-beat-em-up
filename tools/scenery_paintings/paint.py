@@ -483,6 +483,12 @@ PICTURES = {
     "burst_feathers": (1024, 1152, MAGIC + "One single tall whirlwind standing upright, narrow at the "
                        "bottom and wide at the top, spiralling ribbons of white and golden wind full of "
                        "many large flying brown and golden eagle feathers."),
+    "go_sign": (1536, 768, STYLE + CUTOUT + "One single long ornate golden arrow from an ancient Indian "
+                "epic, perfectly horizontal, large sharp leaf shaped golden arrowhead at the right "
+                "pointing right, peacock feather fletching at the left. A wide smooth empty saffron "
+                "orange silk pennant with a gold embroidered border and lotus corners hangs flat from "
+                "the arrow shaft, its cloth completely blank and plain in the middle, small golden "
+                "bells along its lower edge."),
 }
 
 

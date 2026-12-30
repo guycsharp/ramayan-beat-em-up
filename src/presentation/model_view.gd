@@ -10,6 +10,10 @@ const APPEAR_SPEED := 4.0
 ## How much further from the camera a rider and their mount are drawn, so that a hero who comes
 ## close is seen in front of the mount and not inside it.
 const MOUNT_BEHIND_METRES := 3.0
+## How far somebody leans into a dodge, and how much of its time it takes to lean and to rise.
+const DODGE_LEAN := deg_to_rad(28.0)
+const DODGE_CROUCH := 0.86
+const DODGE_LEAN_SHARE := 0.3
 
 var _body: ModelBody
 var _height: float
@@ -17,6 +21,8 @@ var _target_angle := SIDE_ANGLE
 var _actor: Actor
 var _visible_share := 1.0
 var _is_mounted := false
+var _lean_angle := 0.0
+var _body_scale := 1.0
 
 
 func _init(definition: ModelDefinition) -> void:
@@ -26,6 +32,7 @@ func _init(definition: ModelDefinition) -> void:
 		print("%s does not exist yet, so %s uses a stand-in" % [definition.file, definition.id])
 		_body = StandInBody.new(definition.stand_in)
 	add_child(_body)
+	_body_scale = _body.scale.y
 	if definition.mount != null:
 		_body.position.y = definition.mount.deck_metres
 		add_child(Mount.new(definition.mount))
@@ -40,6 +47,7 @@ func attach_to(actor: Actor, casts_shadow := true) -> void:
 	stand_on(actor, casts_shadow, actor.definition.body_metres)
 	actor.animation_requested.connect(_body.play)
 	actor.faced.connect(turn)
+	actor.dodged.connect(_lean_into_dodge)
 	actor.resized.connect(func(factor: float) -> void: scale = Vector3.ONE * factor)
 	_target_angle = SIDE_ANGLE * actor.facing
 	rotation.y = _target_angle
@@ -88,6 +96,21 @@ func _process(delta: float) -> void:
 		_visible_share = move_toward(
 			_visible_share, 0.0 if _actor.is_unseen() else 1.0, APPEAR_SPEED * delta)
 		_body.show_share(_visible_share)
+
+
+## The models have no movement of their own for it.
+func _lean_into_dodge(direction: Vector2, seconds: float) -> void:
+	var lean := -direction.x * DODGE_LEAN
+	var tween := create_tween()
+	tween.tween_method(_lean, 0.0, 1.0, seconds * DODGE_LEAN_SHARE)
+	tween.tween_interval(seconds * (1.0 - 2.0 * DODGE_LEAN_SHARE))
+	tween.tween_method(_lean, 1.0, 0.0, seconds * DODGE_LEAN_SHARE)
+	_lean_angle = lean
+
+
+func _lean(share: float) -> void:
+	rotation.z = _lean_angle * share
+	_body.scale.y = _body_scale * lerpf(1.0, DODGE_CROUCH, share)
 
 
 ## Larger by as much as it is further away, so that it looks the same size in the same place.

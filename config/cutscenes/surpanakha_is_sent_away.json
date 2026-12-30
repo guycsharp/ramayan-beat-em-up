@@ -32,7 +32,7 @@
   "steps": [
     {
       "seconds": 3.6,
-      "text": "Surpanakha, the sister of Ravana, comes to the hut by the river.",
+      "line": "line_1",
       "look_at": [
         "hero",
         "surpanakha"
@@ -71,8 +71,8 @@
     },
     {
       "seconds": 3.2,
-      "speaker": "Surpanakha",
-      "text": "Handsome prince, marry me, and leave that little princess!",
+      "speaker": "surpanakha",
+      "line": "line_2",
       "look_at": [
         "surpanakha",
         "hero"
@@ -82,8 +82,8 @@
     },
     {
       "seconds": 2.8,
-      "speaker": "Rama",
-      "text": "I am married, and I love my wife. Please go home.",
+      "speaker": "rama",
+      "line": "line_3",
       "look_at": [
         "hero",
         "sita"
@@ -93,8 +93,8 @@
     },
     {
       "seconds": 2.8,
-      "speaker": "Surpanakha",
-      "text": "Then I will get rid of her myself!",
+      "speaker": "surpanakha",
+      "line": "line_4",
       "look_at": [
         "surpanakha",
         "sita"
@@ -138,8 +138,8 @@
     },
     {
       "seconds": 2.4,
-      "speaker": "Lakshmana",
-      "text": "Stay away from her!",
+      "speaker": "lakshmana",
+      "line": "line_5",
       "look_at": [
         "lakshmana",
         "surpanakha"
@@ -170,8 +170,8 @@
     },
     {
       "seconds": 3.2,
-      "speaker": "Surpanakha",
-      "text": "You will be sorry! My brother Khara will come with all his warriors!",
+      "speaker": "surpanakha",
+      "line": "line_6",
       "look_at": [
         "surpanakha"
       ],

@@ -1,6 +1,4 @@
 {
-  "display_name": "Ayodhya",
-  "intro": "Home at last.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/ayodhya.tscn",
   "lighting": "festival",

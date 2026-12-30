@@ -11,14 +11,16 @@ const INTRO_SECONDS := 3.2
 const MAGIC_NAME_SECONDS := 0.9
 const DUST := Color("#b59c6c")
 const DEFEAT_LINES: Dictionary[StringName, String] = {
-	CharacterDefinition.YIELD: "%s yields",
-	CharacterDefinition.FLEE: "%s flees",
+	CharacterDefinition.YIELD: "fight.yields",
+	CharacterDefinition.FLEE: "fight.flees",
 }
 
 var _catalog: DefinitionCatalog
 var _level: LevelDefinition
 var _hero: StringName
 var _sounds: SoundPlayer
+## How many fights of the level were won in an earlier try.
+var _fights_won: int
 var _scenery: Scenery
 var _followed: Actor
 var _camera := SideCamera.new()
@@ -31,12 +33,14 @@ var _cutscene: CutscenePlayer
 
 
 func _init(
-	catalog: DefinitionCatalog, level: LevelDefinition, hero: StringName, sounds: SoundPlayer
+	catalog: DefinitionCatalog, level: LevelDefinition, hero: StringName, sounds: SoundPlayer,
+	fights_won := 0
 ) -> void:
 	_catalog = catalog
 	_level = level
 	_hero = hero
 	_sounds = sounds
+	_fights_won = fights_won
 	_hit_pause = HitPause.new(catalog.balance.hit_pause_seconds)
 
 
@@ -57,8 +61,11 @@ func _ready() -> void:
 	var factory := ActorFactory.new(battle, ControllerTypes.creators())
 	factory.actor_spawned.connect(_show_actor)
 	_add_run(factory)
+	if _fights_won > 0:
+		return  # The hero has seen the beginning.
 	_play_cutscene(_level.opening_scene, {}, func() -> void:
-		_banner.announce(_level.display_name, _level.intro, INTRO_SECONDS))
+		_banner.announce(_level.display_name, _level.intro, maxf(INTRO_SECONDS,
+			Texts.reading_seconds(_level.intro, _catalog.balance.letters_per_second))))
 
 
 func _process(_delta: float) -> void:
@@ -84,6 +91,11 @@ func _show_layers(is_visible: Callable) -> void:
 		layer.visible = is_visible.call(layer)
 
 
+## How many fights lie behind the hero, for another try from there.
+func fights_won() -> int:
+	return _run.fights_won()
+
+
 func announce(title: String, subtitle: String) -> void:
 	_banner.announce(title, subtitle)
 
@@ -99,8 +111,8 @@ func _add_run(factory: ActorFactory) -> void:
 	add_child(_run)
 	_run.view_changed.connect(_camera.limit)
 	_run.boss_appeared.connect(_introduce_boss)
-	_run.wave_announced.connect(func(title: String) -> void:
-		_banner.announce(title, "", NAME_SECONDS))
+	_run.wave_announced.connect(func(title_key: StringName) -> void:
+		_banner.announce(Texts.of(title_key), "", NAME_SECONDS))
 	_run.fruit_placed.connect(_show_fruit)
 	_run.path_blocked.connect(_banner.hide_go)
 	_run.path_cleared.connect(func() -> void:
@@ -109,11 +121,11 @@ func _add_run(factory: ActorFactory) -> void:
 	_run.boss_changed.connect(_on_boss_changed)
 	_run.boss_beaten.connect(func(beaten: Actor, scene: StringName) -> void:
 		_play_cutscene(scene, {CutsceneDefinition.BEATEN: beaten}, func() -> void: pass))
-	_run.won.connect(func() -> void: _play_cutscene(_level.closing_scene, {}, won.emit))
+	_run.won.connect(func() -> void: _play_cutscene(_level.closing_scene, {}, won.emit, true))
 	_run.lost.connect(lost.emit)
 	_run.hero_spawned.connect(_camera.follow)
 	_run.hero_spawned.connect(func(hero: Actor) -> void: _followed = hero)
-	_run.start(_hero)
+	_run.start(_hero, _fights_won)
 
 
 func _show_actor(actor: Actor) -> void:
@@ -128,6 +140,8 @@ func _show_actor(actor: Actor) -> void:
 	actor.damaged.connect(func(amount: int) -> void:
 		DamageNumber.show_over(actor, amount)
 		_hit_pause.play())
+	actor.dodged.connect(func(direction: Vector2, _seconds: float) -> void:
+		DodgeDust.show_behind(actor, direction))
 	actor.sped_up.connect(func() -> void: RallySparks.show_over(actor))
 	actor.enraged.connect(func() -> void:
 		RallySparks.show_over(actor)
@@ -143,8 +157,8 @@ func _show_actor(actor: Actor) -> void:
 			if not actor.is_boss:
 				return
 			_banner.announce_in_fight(
-				DEFEAT_LINES[actor.definition.on_defeat] % actor.definition.display_name, "",
-				NAME_SECONDS))
+				Texts.of(DEFEAT_LINES[actor.definition.on_defeat],
+					{"name": actor.definition.display_name}), "", NAME_SECONDS))
 
 
 ## The model lets go of it from one picture to the next.
@@ -181,19 +195,23 @@ func _on_boss_changed(beaten: Actor, arriving: Actor, scene: StringName) -> void
 
 ## Lets the fight stand still, plays the scene, and calls what comes next. Goes straight on when
 ## there is no such scene or when it is about another hero.
-func _play_cutscene(id: StringName, actors: Dictionary, next: Callable) -> void:
+func _play_cutscene(
+	id: StringName, actors: Dictionary, next: Callable, ends_level := false
+) -> void:
 	var scene: CutsceneDefinition = _catalog.cutscenes.get(id)
 	if scene == null or scene.needs_hero not in [&"", _hero]:
 		next.call()
 		return
 	_run.process_mode = Node.PROCESS_MODE_DISABLED
 	_cutscene = CutscenePlayer.new(
-		scene, _figures_for(scene, actors), _camera, _sounds, _skip_hint())
+		scene, _figures_for(scene, actors), _camera, _sounds, _skip_hint(),
+		_catalog.balance.letters_per_second, ends_level)
 	_cutscene.finished.connect(func() -> void:
 		_cutscene.queue_free()
 		_cutscene = null
 		_show_layers_of_play()
-		_run.process_mode = Node.PROCESS_MODE_INHERIT
+		if not ends_level:
+			_run.process_mode = Node.PROCESS_MODE_INHERIT
 		next.call())
 	add_child(_cutscene)
 	_show_layers_of_play()
@@ -217,8 +235,8 @@ func _figures_for(scene: CutsceneDefinition, actors: Dictionary) -> Dictionary[S
 
 func _skip_hint() -> String:
 	if TouchControls.are_needed():
-		return "Skip"
-	return "Skip (%s)" % " or ".join(_catalog.controls[&"confirm"])
+		return Texts.of(&"fight.skip")
+	return Texts.of(&"fight.skip_key", {"keys": Texts.any_of(_catalog.controls[&"confirm"])})
 
 
 func _introduce_boss(boss: Actor) -> void:

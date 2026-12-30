@@ -29,7 +29,8 @@ func _init(title: String, width: float, title_size := TITLE_SIZE) -> void:
 	frame.offset_bottom = -EDGE
 	body.alignment = BoxContainer.ALIGNMENT_CENTER
 	body.add_theme_constant_override("separation", 10)
-	body.add_child(MenuStyle.title(title, title_size))
+	var room := width - 2.0 * MenuStyle.PANEL_MARGIN
+	body.add_child(MenuStyle.title(title, MenuStyle.title_size_for(title, title_size, room)))
 	body.add_child(MenuStyle.divider())
 	frame.add_child(body)
 	var area := SafeArea.new()

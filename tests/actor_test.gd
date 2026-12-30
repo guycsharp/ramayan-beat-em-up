@@ -3,6 +3,7 @@ extends TestSuite
 const TICK := 1.0 / 60.0
 const BOUNDS := Rect2(-5.0, -1.0, 10.0, 2.0)
 
+var _catalog: DefinitionCatalog
 var _actor: Actor
 var _animations: Array[StringName] = []
 
@@ -64,10 +65,57 @@ func test_pressing_attack_again_continues_the_combo() -> void:
 	_actor.free()
 
 
+func test_a_dodge_goes_where_the_player_points_and_cannot_be_hit() -> void:
+	_spawn()
+	var rules := _rules()
+	_actor.advance(_dodge(Vector2.LEFT), TICK)
+	check_equal(_actor.state_name, ActorState.DODGE)
+	_run(_intent(Vector2.LEFT), rules.seconds / 2.0)
+	check(not _actor.can_be_hit(), "was hit in the middle of a dodge")
+	_run(_intent(), rules.seconds / 2.0 + TICK)
+	check_near(_actor.position.x, -rules.distance_metres, 0.05)
+	check_equal(_actor.state_name, ActorState.IDLE)
+	check(_actor.can_be_hit(), "stays safe after the dodge")
+	_actor.free()
+
+
+func test_a_dodge_without_a_direction_goes_backwards() -> void:
+	_spawn()
+	_actor.advance(_dodge(), TICK)
+	_run(_intent(), _rules().seconds + TICK)
+	check_near(_actor.position.x, -_rules().distance_metres, 0.05)
+	check_equal(_actor.facing, 1)
+	_actor.free()
+
+
+func test_a_dodge_breaks_off_an_attack_and_then_needs_a_rest() -> void:
+	_spawn()
+	_actor.advance(_intent(Vector2.ZERO, false, true), TICK)
+	_actor.advance(_dodge(), TICK)
+	check_equal(_actor.state_name, ActorState.DODGE)
+	_run(_intent(), _rules().seconds + TICK)
+	_actor.advance(_dodge(), TICK)
+	check_equal(_actor.state_name, ActorState.IDLE)
+	_run(_intent(), _rules().rest_seconds)
+	_actor.advance(_dodge(), TICK)
+	check_equal(_actor.state_name, ActorState.DODGE)
+	_actor.free()
+
+
+func _rules() -> DodgeRules:
+	return _catalog.balance.dodge
+
+
+func _dodge(move := Vector2.ZERO) -> Intent:
+	var intent := _intent(move)
+	intent.dodge = true
+	return intent
+
+
 func _spawn() -> void:
-	var catalog := ConfigRepository.new("res://config", ControllerTypes.settings()).load_all().catalog
+	_catalog = ConfigRepository.new("res://config", ControllerTypes.settings()).load_all().catalog
 	_actor = Actor.new()
-	_actor.setup(catalog.characters[&"rama"], Battle.new(catalog, BOUNDS), Controller.new())
+	_actor.setup(_catalog.characters[&"rama"], Battle.new(_catalog, BOUNDS), Controller.new())
 	_actor.animation_requested.connect(
 		func(animation: StringName, _seconds: float) -> void: _animations.append(animation))
 	_actor.start()

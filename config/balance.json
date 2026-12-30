@@ -18,6 +18,14 @@
     "get_up_seconds": 0.5,
     "dead_seconds": 1.8
   },
+  "dodge": {
+    "distance_metres": 2.4,
+    "seconds": 0.36,
+    "rest_seconds": 0.5
+  },
+  "reading": {
+    "letters_per_second": 18
+  },
   "movement": {
     "gravity": 24.0,
     "depth_speed_factor": 0.7

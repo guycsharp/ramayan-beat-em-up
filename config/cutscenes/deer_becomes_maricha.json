@@ -2,7 +2,7 @@
   "steps": [
     {
       "seconds": 2.8,
-      "text": "The golden deer sinks to the ground, and its gold begins to fade.",
+      "line": "line_1",
       "look_at": ["hero", "beaten"],
       "zoom": 1.55,
       "look_height": 1.0,
@@ -38,8 +38,8 @@
     },
     {
       "seconds": 3.6,
-      "speaker": "Maricha",
-      "text": "There was never a deer, prince. Only Maricha, sent to lead you far away from Sita.",
+      "speaker": "maricha",
+      "line": "line_2",
       "look_at": ["hero", "arriving"],
       "zoom": 1.75,
       "look_height": 1.25,
@@ -49,8 +49,8 @@
     },
     {
       "seconds": 2.6,
-      "speaker": "Rama",
-      "text": "Then this is the last shape you will ever take.",
+      "speaker": "rama",
+      "line": "line_3",
       "look_at": ["hero", "arriving"],
       "zoom": 1.85,
       "look_height": 1.2

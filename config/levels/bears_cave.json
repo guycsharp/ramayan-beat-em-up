@@ -1,7 +1,4 @@
 {
-  "display_name": "The bear’s cave",
-  "intro": "Thirsty and lost on the search for Sita, Jambavan leads the way into Rikshabila.",
-  "outro": "The holy woman Swayamprabha feeds them and shows them the way to the sea.",
   "story_hero": "jambavan",
   "scenery": "res://assets/environments/bears_cave.tscn",
   "lighting": "cave",

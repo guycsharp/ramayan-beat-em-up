@@ -1,4 +1,4 @@
-## Every menu of the game: its text and its choices. What a choice does is up to Main.
+## Every menu of the game: its texts and its choices. What a choice does is up to Main.
 class_name GameMenus
 extends RefCounted
 
@@ -16,9 +16,10 @@ const LEAVE := &"leave"
 const GAME_TITLE_SIZE := 84
 const LEVEL_COLUMNS := 3
 
-const ACTION_NAMES: Dictionary[StringName, String] = {
-	&"jump": "Jump", &"attack": "Attack", &"magic": "Magic", &"confirm": "Go on, skip a scene",
-	&"menu": "Pause, go back",
+## In the order the page with the controls shows them, with the keys of their names.
+const ACTION_NAMES: Dictionary[StringName, StringName] = {
+	&"jump": &"controls.jump", &"attack": &"controls.attack", &"dodge": &"controls.dodge",
+	&"magic": &"controls.magic", &"confirm": &"controls.confirm", &"menu": &"controls.menu",
 }
 
 var _catalog: DefinitionCatalog
@@ -33,32 +34,35 @@ func _init(catalog: DefinitionCatalog, progress: SavedProgress) -> void:
 func start(focus: StringName) -> ChoiceMenu:
 	var choices: Array[MenuChoice] = []
 	if _catalog.campaign.has(_progress.last_level()):
-		choices.append(MenuChoice.new(CONTINUE, "Continue", "%s. %s" % [
-			"Free play" if _progress.was_free_play else "Story", _place(_progress.last_level())]))
+		choices.append(MenuChoice.new(CONTINUE, Texts.of(&"menu.continue"), Texts.of(
+			&"menu.continue_free_play" if _progress.was_free_play else &"menu.continue_story",
+			{"place": _place(_progress.last_level())})))
 	choices.append_array([
-		MenuChoice.new(STORY, "Story mode", "The story chooses the hero for each level"),
-		MenuChoice.new(FREE_PLAY, "Free play", "You choose the warrior, and any level is open"),
-		MenuChoice.new(SETTINGS, "Settings", "Volume, difficulty and controls"),
-		MenuChoice.new(QUIT, "Quit"),
+		MenuChoice.new(STORY, Texts.of(&"menu.story"), Texts.of(&"menu.story_about")),
+		MenuChoice.new(FREE_PLAY, Texts.of(&"menu.free_play"), Texts.of(&"menu.free_play_about")),
+		MenuChoice.new(SETTINGS, Texts.of(&"menu.settings"), Texts.of(&"menu.settings_about")),
+		MenuChoice.new(QUIT, Texts.of(&"menu.quit")),
 	] as Array[MenuChoice])
-	return ChoiceMenu.new("Ramayan", "", choices, focus, 1, GAME_TITLE_SIZE)
+	return ChoiceMenu.new(Texts.of(&"menu.title"), "", choices, focus, 1, GAME_TITLE_SIZE)
 
 
 ## Asked only when a story has been begun.
 func story() -> ChoiceMenu:
-	return ChoiceMenu.new("Story mode", "", [
-		MenuChoice.new(CONTINUE, "Continue", _place(_progress.story_level)),
-		MenuChoice.new(FROM_THE_START, "Begin again", "From level 1. The old place is forgotten"),
-		MenuChoice.new(BACK, "Back"),
+	return ChoiceMenu.new(Texts.of(&"menu.story"), "", [
+		MenuChoice.new(CONTINUE, Texts.of(&"menu.continue"), _place(_progress.story_level)),
+		MenuChoice.new(FROM_THE_START, Texts.of(&"menu.begin_again"),
+			Texts.of(&"menu.begin_again_about")),
+		MenuChoice.new(BACK, Texts.of(&"menu.back")),
 	])
 
 
 ## Asked only when free play has been begun.
 func free_play() -> ChoiceMenu:
-	return ChoiceMenu.new("Free play", "", [
-		MenuChoice.new(CONTINUE, "Continue", _place(_progress.free_level)),
-		MenuChoice.new(CHOOSE_LEVEL, "Choose a level", "Every level is open"),
-		MenuChoice.new(BACK, "Back"),
+	return ChoiceMenu.new(Texts.of(&"menu.free_play"), "", [
+		MenuChoice.new(CONTINUE, Texts.of(&"menu.continue"), _place(_progress.free_level)),
+		MenuChoice.new(CHOOSE_LEVEL, Texts.of(&"menu.choose_level"),
+			Texts.of(&"menu.choose_level_about")),
+		MenuChoice.new(BACK, Texts.of(&"menu.back")),
 	])
 
 
@@ -67,8 +71,10 @@ func levels() -> ChoiceMenu:
 	for index in _catalog.campaign.size():
 		var level := _catalog.levels[_catalog.campaign[index]]
 		choices.append(MenuChoice.new(
-			level.id, "%d. %s" % [index + 1, level.display_name], level.intro))
-	return ChoiceMenu.new("Choose a level", "", choices, _progress.free_level, LEVEL_COLUMNS)
+			level.id, Texts.of(
+				&"menu.level_in_list", {"number": index + 1, "name": level.display_name}), level.intro))
+	return ChoiceMenu.new(
+		Texts.of(&"menu.choose_level"), "", choices, _progress.free_level, LEVEL_COLUMNS)
 
 
 func heroes(level: LevelDefinition) -> HeroMenu:
@@ -82,41 +88,56 @@ func heroes(level: LevelDefinition) -> HeroMenu:
 
 func settings(focus := &"") -> SettingsMenu:
 	return SettingsMenu.new(
+		_catalog.languages[StringName(TranslationServer.get_locale())].name,
 		_progress.music_volume, _progress.effects_volume, _catalog.game.difficulty, focus)
+
+
+## Every language by its own name, for whoever cannot read the one that is spoken now. The line
+## below says in the language of the choice what is to be done.
+func languages() -> ChoiceMenu:
+	var choices: Array[MenuChoice] = []
+	for language: LanguageDefinition in _catalog.languages.values():
+		choices.append(MenuChoice.new(
+			language.id, language.name, language.texts.get(&"menu.choose_language", "")))
+	return ChoiceMenu.new(Texts.of(&"menu.choose_language"), "", choices,
+		StringName(TranslationServer.get_locale()))
 
 
 func controls() -> ControlsPage:
 	var rows: Dictionary[String, String] = {}
 	if TouchControls.are_needed():
 		rows = {
-			"Move": "Left thumb, anywhere on the left", "Attack, jump, magic": "Buttons on the right",
-			"Pause": "Button at the top",
+			Texts.of(&"controls.move"): Texts.of(&"controls.touch_move"),
+			Texts.of(&"controls.touch_fight"): Texts.of(&"controls.touch_fight_how"),
+			Texts.of(&"controls.touch_pause"): Texts.of(&"controls.touch_pause_how"),
 		}
 		return ControlsPage.new(rows)
 	var keys := _catalog.controls
 	var letters := PackedStringArray()
 	for action: StringName in [&"move_away", &"move_left", &"move_closer", &"move_right"]:
 		letters.append(keys[action][0] if not keys[action].is_empty() else "-")
-	rows["Move"] = "%s or arrows" % " ".join(letters)
+	rows[Texts.of(&"controls.move")] = Texts.of(
+		&"controls.move_keys", {"keys": " ".join(letters)})
 	for action in ACTION_NAMES:
-		rows[ACTION_NAMES[action]] = " or ".join(keys[action])
+		rows[Texts.of(ACTION_NAMES[action])] = Texts.any_of(keys[action])
 	return ControlsPage.new(rows)
 
 
 func pause() -> ChoiceMenu:
-	return ChoiceMenu.new("Paused", "", [
-		MenuChoice.new(RESUME, "Go on"),
-		MenuChoice.new(RESTART, "Start the level again"),
-		MenuChoice.new(SETTINGS, "Settings", "Volume, difficulty and controls"),
-		MenuChoice.new(LEAVE, "Leave to the menu"),
+	return ChoiceMenu.new(Texts.of(&"menu.paused"), "", [
+		MenuChoice.new(RESUME, Texts.of(&"menu.resume")),
+		MenuChoice.new(RESTART, Texts.of(&"menu.restart")),
+		MenuChoice.new(SETTINGS, Texts.of(&"menu.settings"), Texts.of(&"menu.settings_about")),
+		MenuChoice.new(LEAVE, Texts.of(&"menu.leave")),
 	])
 
 
 func ending() -> ChoiceMenu:
-	return ChoiceMenu.new(_catalog.game.ending.title, _catalog.game.ending.text, [
-		MenuChoice.new(LEAVE, "Return to the menu"),
+	return ChoiceMenu.new(Texts.of(&"ending.title"), Texts.of(&"ending.text"), [
+		MenuChoice.new(LEAVE, Texts.of(&"menu.return")),
 	])
 
 
 func _place(level: StringName) -> String:
-	return "Level %d: %s" % [_catalog.campaign.find(level) + 1, _catalog.levels[level].display_name]
+	return Texts.of(&"menu.level", {
+		"number": _catalog.campaign.find(level) + 1, "name": _catalog.levels[level].display_name})

@@ -8,30 +8,31 @@ A side-scrolling fighter in 3D, built in Godot 4.8.
 2. In Godot, choose **Import** and pick `project.godot` in this folder.
 3. Press **F5** in the editor to run the game.
 
-Move with W A S D or the arrow keys, jump with Space, attack with J, and use magic with K when the bar under the health is full. Press J repeatedly for a combo.
+Move with W A S D or the arrow keys, jump with Space, attack with J, and use magic with K when the bar under the health is full. Press J repeatedly for a combo. L or Shift dodges: a quick jump the way you point, or backwards, during which nobody can hit you.
 
 ## Change things
 
 | To change | Edit |
 | --- | --- |
+| Every word of the game, and its languages | `config/languages/`, see below |
 | Damage, reach and timing of a move | `config/attacks/` |
-| Magic: names, timing and what it does to a boss | `config/magic/`; how it is earned is in `config/balance.json`, and who has which magic in `config/characters/` |
+| Magic: timing and what it does to a boss | `config/magic/`; how it is earned is in `config/balance.json`, and who has which magic in `config/characters/` |
 | How magic looks | Its scene in `assets/effects/` |
 | Health, speed and jump height | `config/characters/` |
 | Attacks that charge forward, shake the ground or fire several shots | `lunge_metres`, `"delivery": "shockwave"` and `projectile_count` in `config/attacks/` |
 | What a boss does when badly hurt | `fury` in `config/characters/` |
 | Who gives up or flees instead of dying, and who hides until you are near | `on_defeat` and `unseen_beyond_metres` in `config/characters/` |
 | How far a long body can be hit in front and behind | `body_metres` in `config/characters/` |
-| Gravity, combo timing, knockdown time, what fruit gives, what each difficulty does | `config/balance.json` |
+| Gravity, combo timing, knockdown time, how far and how often a hero can dodge, how long texts can be read, what fruit gives, what each difficulty does | `config/balance.json` |
 | Playable heroes, the first difficulty and the ending | `config/game.json` |
 | Who plays a level in story mode | `story_hero` in its file in `config/levels/` |
-| Which enemies appear in a level and where, who helps its boss, its fruit and its opening line | `config/levels/` |
+| Which enemies appear in a level and where, who helps its boss, and its fruit | `config/levels/` |
 | Volume, and the file behind each sound and piece of music | `config/sounds.json`; `music` in `config/levels/` picks the piece |
 | The sounds themselves | Put your own file in `assets/audio/`, or change `tools/sounds/make_sounds.py` |
-| How many enemies fight at the same time, and a title for a wave | `at_once` and `title` of a wave in `config/levels/` |
+| How many enemies fight at the same time, and a title for a wave | `at_once` and `title` of a wave in `config/levels/`; the title's words are in `config/languages/` |
 | How a thrown torch, mace or arrow looks | Its scene in `assets/projectiles/` |
 | Which levels are played, in order | `config/campaign.json`; a level that is not in it is kept but not played |
-| The line shown after a victory, and an effect the hero carries, such as a burning tail | `outro` and `hero_wears` in `config/levels/` |
+| An effect the hero carries, such as a burning tail | `hero_wears` in `config/levels/` |
 | What a character rides on, and who is carried along | `mount` in `config/models/` |
 | Colour and haze of the scenery | `config/lighting.json` |
 | The paintings of a place | Its folder in `assets/environments/`, made by the two scripts in `tools/scenery_paintings/` |
@@ -43,12 +44,23 @@ With the game window in front, F5 reloads the config files without a restart. A 
 
 `docs/model-requirements.md` lists what a model file must contain.
 
+## Languages
+
+Each file in `config/languages/` is one language. The name of the file is the code of the language, such as `hi` for Hindi and `ta` for Tamil. To add one:
+
+1. Copy `en.json` to a file with the new code, such as `bn.json` for Bengali.
+2. Write the language's own name after `name`, and translate the texts. Leave words in braces, such as `{name}`, as they are. A text that is left out is shown in English.
+3. The game's fonts have the letters of English, Hindi and Marathi. For other letters, put a font in `assets/fonts/` and name it after `font`, as in `ta.json`.
+
+The new language is then in the list that the game shows at its first start and under **Settings**. The tests check that no word or letter is missing.
+
 ## Built so far
 
-- **All 24 levels,** in the order of the story, from the war of the gods and demons to Ravana's throne room, each with its own boss fight. The way forward closes during a fight and opens when it is won. Fruit on the path gives back health.
+- **All 25 levels,** in the order of the story, from the war of the gods and demons to Ravana's last battle, each with its own boss fight. The way forward closes during a fight and opens when it is won. Fruit on the path gives back health. Whoever falls goes on after the last fight they won.
 - **Six heroes:** Rama and Lakshmana (swords, magic arrows), Hanuman (mace, giant form), Sita (thrown daggers, vines), Jambavan (paws, grabs and throws, falling rocks) and Jatayu (claws and kicks, feather storm).
 - **Two ways to play:** in story mode each level has its own hero, and the game remembers how far you are. In free play you choose the level and the hero.
-- **Menus:** difficulty and sound are in the start menu. Escape pauses a level.
+- **Three languages:** English, Hindi and Tamil, chosen at the first start.
+- **Menus:** language, difficulty and sound are in the start menu. Escape pauses a level.
 - **Phones:** a stick and buttons are drawn on the screen of a device with touch.
 - **Sound:** effects for every attack, hit and magic, and seven pieces of music. A script makes all of it, so no recording of anyone else is used.
 - **Stand-ins:** enemies without a model of their own borrow another one in a different colour. In `config/models/`, `file`, `scale` and `hue_shift_degrees` say which.
@@ -68,4 +80,4 @@ Progress is kept in `progress.json` in the game's user folder (in Godot: **Proje
 | `src/presentation` | Models, camera, scenery, sound, touch controls and on-screen text |
 | `tests` | Automated tests |
 
-Run the tests with `godot --headless --path . --script res://tests/run_tests.gd`.
+Run the tests with `godot --headless --path . --script res://tests/run_tests.gd`. Names of test files after `--`, such as `-- level_test`, run only those.

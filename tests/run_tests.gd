@@ -1,5 +1,7 @@
 ## Runs every test without graphics:
 ##   godot --headless --path . --script res://tests/run_tests.gd
+## Names of files after -- run only those, so that several can run at the same time:
+##   godot --headless --path . --script res://tests/run_tests.gd -- actor_test level_test
 extends SceneTree
 
 const SUITES: Array[Script] = [
@@ -16,13 +18,17 @@ const SUITES: Array[Script] = [
 	preload("res://tests/boss_moves_test.gd"),
 	preload("res://tests/saved_progress_test.gd"),
 	preload("res://tests/cutscene_test.gd"),
+	preload("res://tests/language_test.gd"),
 ]
 
 
 func _init() -> void:
 	var count := 0
 	var failures: Array[String] = []
+	var wanted := OS.get_cmdline_user_args()
 	for script in SUITES:
+		if not wanted.is_empty() and script.resource_path.get_file().get_basename() not in wanted:
+			continue
 		for method in script.get_script_method_list():
 			var test_name: String = method.name
 			if not test_name.begins_with("test_"):

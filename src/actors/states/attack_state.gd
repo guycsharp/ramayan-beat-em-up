@@ -1,5 +1,5 @@
 ## Plays one attack and strikes during its hit time.
-## Pressing attack again during it continues the combo.
+## Pressing attack again during it continues the combo, and dodging breaks it off.
 class_name AttackState
 extends ActorState
 
@@ -19,6 +19,8 @@ func enter() -> void:
 
 
 func update(intent: Intent, delta: float) -> StringName:
+	if intent.dodge and actor.can_dodge():
+		return DODGE
 	_elapsed_seconds += delta
 	_continue_combo = _continue_combo or intent.attack
 	if _elapsed_seconds >= _attack.hit_from_seconds and _elapsed_seconds <= _attack.hit_to_seconds:

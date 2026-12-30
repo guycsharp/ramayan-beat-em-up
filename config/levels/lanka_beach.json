@@ -1,7 +1,4 @@
 {
-  "display_name": "Beach of Lanka",
-  "intro": "The army has crossed. Virupaksha is the first to come out against Lakshmana.",
-  "outro": "Virupaksha is beaten, and the army makes its camp below the walls.",
   "story_hero": "lakshmana",
   "scenery": "res://assets/environments/lanka_beach.tscn",
   "lighting": "day",

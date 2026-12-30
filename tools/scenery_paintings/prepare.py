@@ -3,6 +3,7 @@
 Needs numpy and pillow. From the game's folder:
 python tools/scenery_paintings/prepare.py assets/environments [PLACE ...]
 python tools/scenery_paintings/prepare.py assets/effects magic
+python tools/scenery_paintings/prepare.py assets/ui signs
 """
 import os
 import sys
@@ -48,7 +49,7 @@ class Place:
 # Parts of raw pictures that are used as if they were pictures of their own: left, top, right and
 # bottom as shares of the whole.
 PARTS = {
-    "sumeru_flying": ("sumeru_lifted_13", (0.0, 0.0, 1.0, 1.0)),
+    "dronagiri_flying": ("dronagiri_lifted_13", (0.0, 0.0, 1.0, 1.0)),
     "sea_near_1": ("sea_high_11", (0.0, 0.35, 1.0, 1.0)),
     "sea_near_2": ("sea_high_12", (0.0, 0.35, 1.0, 1.0)),
     "sea_open": ("sea_2", (0.27, 0.0, 1.0, 1.0)),
@@ -299,7 +300,7 @@ PLACES = {
     "himalaya": Place(
         cutouts={
             "far_peaks_3": ["peaks_1"], "far_peaks_low": ["peaks_2"],
-            "sumeru_12": ["herb_mountain"], "sumeru_flying": ["herb_mountain_lifted"],
+            "dronagiri_12": ["herb_mountain"], "dronagiri_flying": ["herb_mountain_lifted"],
             "snow_trees_3": ["tree_1", None], "snow_trees_4": ["tree_2", None],
             "snow_hut_11": ["hut_1"], "snow_hut_12": ["hut_2"],
             "snow_things_3": ["rock", "crystal", "herb", "berries"],
@@ -342,6 +343,7 @@ PLACES = {
         "burst_roar_1": "burst_roar", "burst_feathers_1": "burst_feathers",
         "-brahmastra_14": "brahmastra", "brahmastra_burst_14": "burst_brahmastra",
     }),
+    "signs": Place(cutouts={"go_sign_1": ["go"]}),
 }
 PALE_LIMITS = (246, 14)
 OVERLAP = 0.16
@@ -533,5 +535,5 @@ def prepare(place, folder):
 
 if __name__ == "__main__":
     output = sys.argv[1]
-    for place_name in sys.argv[2:] or [name for name in PLACES if name != "magic"]:
+    for place_name in sys.argv[2:] or [name for name in PLACES if name not in ("magic", "signs")]:
         prepare(PLACES[place_name], os.path.join(output, place_name))

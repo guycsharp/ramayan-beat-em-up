@@ -18,9 +18,10 @@ const FONT_SIZE := 22
 
 ## Action, label, distance from the lower right corner to the middle, and radius.
 const BUTTONS: Array[Dictionary] = [
-	{"action": &"attack", "label": "Attack", "at": Vector2(140, 135), "radius": 75.0},
-	{"action": &"jump", "label": "Jump", "at": Vector2(300, 95), "radius": 58.0},
-	{"action": &"magic", "label": "Magic", "at": Vector2(265, 245), "radius": 58.0},
+	{"action": &"attack", "label": &"touch.attack", "at": Vector2(140, 135), "radius": 75.0},
+	{"action": &"jump", "label": &"touch.jump", "at": Vector2(300, 95), "radius": 58.0},
+	{"action": &"magic", "label": &"touch.magic", "at": Vector2(265, 245), "radius": 58.0},
+	{"action": &"dodge", "label": &"touch.dodge", "at": Vector2(110, 285), "radius": 58.0},
 ]
 const PAUSE_AT := Vector2(0.5, 46.0)
 const PAUSE_RADIUS := 32.0
@@ -133,7 +134,7 @@ func _draw_controls() -> void:
 	for button in BUTTONS:
 		var at: Vector2 = _canvas.size - button.at
 		_draw_disc(at, button.radius, HELD if button.action in _held.values() else FACE)
-		_draw_label(at, button.label, button.radius)
+		_draw_label(at, Texts.of(button.label), button.radius)
 	_draw_disc(_pause_place(), PAUSE_RADIUS, FACE)
 	for side: float in [-1.0, 1.0]:
 		_canvas.draw_rect(

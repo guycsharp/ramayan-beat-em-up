@@ -3,11 +3,21 @@ class_name LevelDefinition
 extends RefCounted
 
 var id: StringName
-var display_name: String
+var display_name: String:
+	get: return Texts.of(key(&"name"))
 ## One line of the story, shown when the level begins.
-var intro: String
-## One line shown when the level is won. Empty for a plain "complete".
-var outro := ""
+var intro: String:
+	get: return Texts.of(key(&"intro"))
+## One line shown when the level is won.
+var outro: String:
+	get:
+		var own := Texts.if_any(key(&"outro"))
+		return own if own != "" else Texts.of(&"fight.complete", {"level": display_name})
+## The large words over that line.
+var victory: String:
+	get:
+		var own := Texts.if_any(key(&"victory"))
+		return own if own != "" else Texts.of(&"fight.victory")
 ## Cutscenes before the first step and after the last fight. Empty for none.
 var opening_scene := &""
 var closing_scene := &""
@@ -25,3 +35,8 @@ var story_hero: StringName
 var fruit: Array[float] = []
 ## Waves and bosses together, in the order the hero meets them.
 var encounters: Array[EncounterDefinition] = []
+
+
+## Where config/languages has one of the level's texts, such as its name.
+func key(part: StringName) -> StringName:
+	return StringName("levels.%s.%s" % [id, part])

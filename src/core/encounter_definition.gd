@@ -14,5 +14,5 @@ var changes_into := &""
 var change_scene := &""
 ## The cutscene after the boss is beaten for good. Empty for none.
 var defeat_scene := &""
-## Shown when it begins. Empty for an ordinary wave.
-var title := ""
+## The words shown when it begins. Empty for an ordinary wave.
+var title_key := &""

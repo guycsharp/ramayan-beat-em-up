@@ -1,7 +1,4 @@
 {
-  "display_name": "Janasthana war camp",
-  "intro": "Khara himself waits among the war fires.",
-  "outro": "The forest is free. But far away in Lanka, Ravana hears of it, and of Sita.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/war_camp.tscn",
   "lighting": "sunset",

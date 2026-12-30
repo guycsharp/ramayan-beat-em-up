@@ -1,7 +1,4 @@
 {
-  "display_name": "The Setu",
-  "intro": "By day the bridge grows. By night someone in the sea carries it away.",
-  "outro": "Suvannamaccha gives back the stones, and the bridge reaches Lanka.",
   "story_hero": "hanuman",
   "scenery": "res://assets/environments/setu.tscn",
   "lighting": "day",

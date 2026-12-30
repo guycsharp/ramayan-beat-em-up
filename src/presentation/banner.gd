@@ -5,16 +5,17 @@ extends CanvasLayer
 const FADE_SECONDS := 0.4
 const TOP := 170
 const TITLE_SIZE := 72
+## Longer texts go on in a second line.
+const SUBTITLE_WIDTH := 1060.0
 ## Below the feet of the fighters, for text that is shown while the fight goes on.
 const ABOVE_BOTTOM := 150
 const TITLE_SIZE_IN_FIGHT := 46
 
 var _title := Label.new()
 var _subtitle := Label.new()
-var _go := Label.new()
+var _go := GoSign.new()
 var _center := VBoxContainer.new()
 var _center_fade: Tween
-var _go_blink: Tween
 
 
 func _init() -> void:
@@ -24,14 +25,13 @@ func _init() -> void:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_center.add_child(label)
 	ScreenText.style(_subtitle, 28)
+	_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_subtitle.custom_minimum_size.x = SUBTITLE_WIDTH
 	_center.hide()
 	add_child(_center)
-	ScreenText.style(_go, 56)
-	_go.text = "GO  >>"
 	_go.set_anchors_and_offsets_preset(
 		Control.PRESET_CENTER_RIGHT, Control.PRESET_MODE_MINSIZE, 40)
 	_go.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_go.hide()
 	var area := SafeArea.new()
 	area.add_child(_go)
 	add_child(area)
@@ -72,15 +72,8 @@ func _show(title: String, subtitle: String, seconds: float) -> void:
 
 
 func show_go() -> void:
-	hide_go()
-	_go.show()
-	_go_blink = create_tween().set_loops(6)
-	_go_blink.tween_property(_go, "modulate:a", 0.2, 0.3)
-	_go_blink.tween_property(_go, "modulate:a", 1.0, 0.3)
-	_go_blink.finished.connect(_go.hide)
+	_go.appear()
 
 
 func hide_go() -> void:
-	if _go_blink != null:
-		_go_blink.kill()
-	_go.hide()
+	_go.disappear()

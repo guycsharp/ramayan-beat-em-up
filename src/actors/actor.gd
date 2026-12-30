@@ -21,6 +21,8 @@ signal enraged
 ## The attack has shaken the ground this far on both sides.
 signal shook_ground(reach_metres: float)
 signal finished_dying
+## direction is along the level and towards the camera, and seconds how long it takes.
+signal dodged(direction: Vector2, seconds: float)
 
 const MAGIC_PUSH_METRES := 0.8
 ## How long someone beaten stays before running away, and before running with their hands up.
@@ -46,6 +48,7 @@ var _safe_seconds_left := 0.0
 var _is_enraged := false
 var _speed_factor := 1.0
 var _fast_seconds_left := 0.0
+var _dodge_rest_left := 0.0
 
 
 func setup(character: CharacterDefinition, battle: Battle, controller: Controller) -> void:
@@ -68,6 +71,7 @@ func setup(character: CharacterDefinition, battle: Battle, controller: Controlle
 		ActorState.JUMP: JumpState.new(self),
 		ActorState.ATTACK: AttackState.new(self),
 		ActorState.MAGIC: MagicState.new(self, battle),
+		ActorState.DODGE: DodgeState.new(self, balance.dodge),
 		ActorState.HURT: ReactionState.new(
 			self, &"hurt", balance.hurt_seconds, ActorState.IDLE, true),
 		ActorState.KNOCKED_DOWN: ReactionState.new(
@@ -96,6 +100,7 @@ func _physics_process(delta: float) -> void:
 
 func advance(intent: Intent, delta: float) -> void:
 	_safe_seconds_left = maxf(_safe_seconds_left - delta, 0.0)
+	_dodge_rest_left = maxf(_dodge_rest_left - delta, 0.0)
 	var next := _states[state_name].update(intent, delta)
 	if next != &"":
 		_change_state(next)
@@ -103,6 +108,14 @@ func advance(intent: Intent, delta: float) -> void:
 
 func can_be_hit() -> bool:
 	return _safe_seconds_left <= 0.0 and _states[state_name].can_be_hit()
+
+
+func can_dodge() -> bool:
+	return _dodge_rest_left <= 0.0
+
+
+func rest_after_dodge(seconds: float) -> void:
+	_dodge_rest_left = seconds
 
 
 ## from_x is where along the level the hit came from.

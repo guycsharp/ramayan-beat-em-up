@@ -1,6 +1,4 @@
 {
-  "display_name": "Lake Pampa",
-  "intro": "Beside the lotus lake lie the bones of a demon that will not rest.",
   "story_hero": "rama",
   "scenery": "res://assets/environments/lake_pampa.tscn",
   "lighting": "day",

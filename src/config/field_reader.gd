@@ -28,6 +28,11 @@ func has(key: String) -> bool:
 	return _data.has(key)
 
 
+## Whether a field is a group in { }.
+func is_section(key: String) -> bool:
+	return _data.get(key) is Dictionary
+
+
 func text(key: String) -> String:
 	var value: Variant = _required(key)
 	if value == null:

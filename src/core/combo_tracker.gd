@@ -19,6 +19,10 @@ func change_attacks(attacks: Array[AttackDefinition]) -> void:
 	_next_index = 0
 
 
+func start_again() -> void:
+	_next_index = 0
+
+
 func has_attacks() -> bool:
 	return not _attacks.is_empty()
 
