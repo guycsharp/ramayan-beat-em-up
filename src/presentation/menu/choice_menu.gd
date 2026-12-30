@@ -35,7 +35,9 @@ func _init(
 	var is_rolling := is_long and sizes.made_for_touch
 	# A list that rolls reads row by row, or the way from 13 to 14 would be a long one.
 	for choice in choices if is_rolling else _in_columns(choices, columns):
-		grid.add_child(_button(choice, is_long, choice.id == focus) if choice != null else Control.new())
+		grid.add_child(
+			_button(choice, is_long, choice.id == focus, is_rolling) if choice != null
+			else Control.new())
 	if is_rolling:
 		# The buttons are too large to be shown all at once, and a finger needs no explanation
 		# of a level before it has touched one.
@@ -78,7 +80,9 @@ func _in_columns(choices: Array[MenuChoice], columns: int) -> Array[MenuChoice]:
 	return result
 
 
-func _button(choice: MenuChoice, is_small: bool, is_first: bool) -> Button:
+func _button(
+	choice: MenuChoice, is_small: bool, is_first: bool, is_rolling: bool
+) -> Button:
 	var button := MenuStyle.button(
 		choice.label,
 		Vector2(_sizes.list_button_width, _sizes.list_button_height) if is_small
@@ -88,5 +92,5 @@ func _button(choice: MenuChoice, is_small: bool, is_first: bool) -> Button:
 	button.mouse_filter = Control.MOUSE_FILTER_PASS
 	button.pressed.connect(chosen.emit.bind(choice.id))
 	button.focus_entered.connect(func() -> void: _description.text = choice.description)
-	_make_choosable(button, is_first)
+	_make_choosable(button, is_first, is_rolling)
 	return button

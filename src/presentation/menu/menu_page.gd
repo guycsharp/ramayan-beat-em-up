@@ -46,8 +46,10 @@ func _ready() -> void:
 
 
 ## Lets the keys, the pointer and a finger reach it, and tells others when it is reached.
-func _make_choosable(control: Control, is_first := false) -> void:
-	control.mouse_entered.connect(control.grab_focus)
+## In a list that rolls, passing over a button must not choose it: the list would roll back to it.
+func _make_choosable(control: Control, is_first := false, is_rolling := false) -> void:
+	if not is_rolling:
+		control.mouse_entered.connect(control.grab_focus)
 	control.focus_entered.connect(func() -> void:
 		if _has_begun:
 			moved.emit()
