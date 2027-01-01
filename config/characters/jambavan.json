@@ -16,6 +16,8 @@
     "jambavan_throw",
     "jambavan_slam"
   ],
+  "heavy_attack": "jambavan_heavy",
+  "jump_attack": "jambavan_leap",
   "magic": [
     "falling_rocks"
   ],

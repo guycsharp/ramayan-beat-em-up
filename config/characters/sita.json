@@ -15,6 +15,8 @@
     "sita_dagger_left",
     "sita_two_daggers"
   ],
+  "heavy_attack": "sita_heavy",
+  "jump_attack": "sita_leap",
   "magic": [
     "opening_earth"
   ],

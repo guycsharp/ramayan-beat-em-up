@@ -11,6 +11,8 @@
     "resistances": {}
   },
   "combo": ["lakshmana_slash_1", "lakshmana_slash_2", "lakshmana_slash_3"],
+  "heavy_attack": "lakshmana_heavy",
+  "jump_attack": "lakshmana_leap",
   "magic": ["varunastra", "aindrastra"],
   "controller": { "type": "player" }
 }

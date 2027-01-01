@@ -2,7 +2,7 @@
 class_name ProjectileDelivery
 extends AttackDelivery
 
-const START_OFFSET := Vector3(Projectile.START_METRES, 1.05, 0.0)
+const START_OFFSET := Vector3(Projectile.START_METRES, Projectile.FLIGHT_HEIGHT, 0.0)
 ## Room in depth between two that fly at once.
 const SPACING := 0.95
 

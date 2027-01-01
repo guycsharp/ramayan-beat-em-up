@@ -39,6 +39,14 @@ func test_unknown_attack_is_reported() -> void:
 	])
 
 
+func test_every_hero_has_a_heavy_blow_and_an_attack_in_the_air() -> void:
+	var catalog := _repository("res://config").load_all().catalog
+	for id in catalog.game.heroes:
+		var hero := catalog.characters[id]
+		check(catalog.attacks.has(hero.heavy_attack), "%s has no heavy blow" % id)
+		check(catalog.attacks.has(hero.jump_attack), "%s has no attack in the air" % id)
+
+
 func test_unknown_heavy_attack_is_reported() -> void:
 	_copy_with("characters/rama.json", "\"heavy_attack\": \"rama_heavy\"", "\"heavy_attack\": \"rama_hevy\"")
 	_check_errors([

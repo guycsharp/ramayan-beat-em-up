@@ -196,6 +196,56 @@ func test_an_arrow_can_be_jumped_over() -> void:
 	check_equal(_fly_arrow_at_hero(1.0), 100)
 
 
+func test_every_hero_hits_the_enemy_in_front_from_a_jump() -> void:
+	for id in _battle.catalog.game.heroes:
+		for seconds_before: float in [0.05, 0.2, 0.3]:
+			var hero := _spawn(id, 0.0)
+			_enemy.position = Vector3(1.3, 0.0, 0.0)
+			_enemy.health.current = _enemy.health.maximum
+			_enemy.state_name = ActorState.IDLE
+			_enemy._change_state(ActorState.IDLE)
+			var flying: Array[Projectile] = []
+			var keep := func(projectile: Projectile) -> void: flying.append(projectile)
+			_battle.projectile_launched.connect(keep)
+			var holder := Node3D.new()
+			holder.add_child(hero)
+			var jump := Intent.new()
+			jump.jump = true
+			hero.advance(jump, TICK)
+			_run(hero, seconds_before)
+			var attack := Intent.new()
+			attack.attack = true
+			hero.advance(attack, TICK)
+			for tick in 60:
+				hero.advance(Intent.new(), TICK)
+				for projectile in flying:
+					projectile.advance(TICK)
+			check(_enemy.health.is_hurt(), "%s misses after %s seconds" % [id, seconds_before])
+			_battle.projectile_launched.disconnect(keep)
+			_battle.remove(hero)
+			holder.free()
+	_free_actors()
+
+
+func test_what_is_thrown_from_a_jump_comes_down_to_the_enemy() -> void:
+	var sita := _spawn(&"sita", -3.0)
+	sita.position.y = 1.2
+	var thrown: Array[Projectile] = []
+	_battle.projectile_launched.connect(func(projectile: Projectile) -> void: thrown.append(projectile))
+	var holder := Node3D.new()
+	holder.add_child(sita)
+	sita.combat.start_attack(_battle.catalog.attacks[&"sita_leap"])
+	sita.combat.strike()
+	check_equal(thrown.size(), 1)
+	check(thrown[0].position.y > 2.0, "it does not start in the thrower's hand")
+	for tick in 8:
+		thrown[0].advance(TICK)
+	check_near(thrown[0].position.y, Projectile.FLIGHT_HEIGHT, 0.01)
+	_battle.remove(sita)
+	holder.free()
+	_free_actors()
+
+
 ## Returns the hero's health after an arrow has flown through, or into, the hero.
 func _fly_arrow_at_hero(height: float) -> int:
 	_hero.position.y = height

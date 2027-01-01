@@ -21,7 +21,7 @@ func update(intent: Intent, delta: float) -> StringName:
 	return IDLE if actor.movement.fall(delta) else &""
 
 
-## Once in a jump.
+## Once in a jump. It hits until the landing, so that it also reaches those far below.
 func _attack_in_the_air(intent: Intent, delta: float) -> void:
 	var attack := actor.jump_attack
 	if _seconds_in_attack < 0.0:
@@ -31,7 +31,7 @@ func _attack_in_the_air(intent: Intent, delta: float) -> void:
 		actor.combat.start_attack(attack)
 		actor.show_animation(attack.animation, attack.duration_seconds)
 	_seconds_in_attack += delta
-	if _seconds_in_attack < attack.hit_from_seconds or _seconds_in_attack > attack.hit_to_seconds:
+	if _seconds_in_attack < attack.hit_from_seconds:
 		return
 	if not _has_struck_out:
 		_has_struck_out = true
