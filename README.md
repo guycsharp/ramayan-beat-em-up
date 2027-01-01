@@ -65,6 +65,7 @@ The new language is then, in the order of its `english_name`, in the list that t
 - **Two ways to play:** in story mode each level has its own hero, and the game remembers how far you are. In free play you choose the level and the hero, who stays until you choose another, after a fall or in the pause menu.
 - **Comfort:** under **Settings**, the shaking of the screen can be turned off and the text made larger. The health bar pulses when little is left, arrows point to enemies outside the screen, and nothing that was won is lost without a question.
 - **Gamepad:** works beside the keys, and its buttons are in `config/gamepad.json`.
+- **Other keys:** the player can change them under **Settings**, **Controls**. Those changes go before the config files.
 - **Practice:** the first level begins with each move once, for a player who has not done it before.
 - **Stars:** each level gives up to three: for winning, for never falling, and for having half of the health left. The list of levels shows the best result.
 - **Three languages:** English, Hindi and Tamil, chosen at the first start.

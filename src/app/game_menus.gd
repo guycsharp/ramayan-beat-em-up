@@ -111,13 +111,17 @@ func controls() -> ControlsPage:
 			Texts.of(&"controls.touch_fight"): Texts.of(&"controls.touch_fight_how"),
 			Texts.of(&"controls.touch_pause"): Texts.of(&"controls.touch_pause_how"),
 		}
-		return ControlsPage.new(rows)
+		return ControlsPage.new(rows, false)
 	var moving := ControlNames.of_moving(_catalog)
 	rows[Texts.of(&"controls.move")] = moving if ControlNames.has_gamepad() \
 		else Texts.of(&"controls.move_keys", {"keys": moving})
 	for action in ACTION_NAMES:
 		rows[Texts.of(ACTION_NAMES[action])] = ControlNames.of_action(_catalog, action)
-	return ControlsPage.new(rows)
+	return ControlsPage.new(rows, true)
+
+
+func keys() -> KeysMenu:
+	return KeysMenu.new(_catalog)
 
 
 func pause(can_change_hero: bool) -> ChoiceMenu:

@@ -70,3 +70,17 @@ static func apply(
 		for event in InputMap.action_get_events(MENU_ACTIONS[menu_action]):
 			if not InputMap.action_has_event(menu_action, event):
 				InputMap.action_add_event(menu_action, event)
+
+
+static func is_known(name: String) -> bool:
+	return BUTTONS.has(name) or OS.find_keycode_from_string(name) != KEY_NONE
+
+
+## What a key or button is called in the config files. Empty for anything else.
+static func name_of(event: InputEvent) -> String:
+	if event is InputEventKey:
+		return OS.get_keycode_string((event as InputEventKey).physical_keycode)
+	if event is InputEventJoypadButton:
+		var name: Variant = BUTTONS.find_key((event as InputEventJoypadButton).button_index)
+		return name if name != null else ""
+	return ""

@@ -18,6 +18,9 @@ var _back := Callable()
 ## Empty until the player has chosen one in the start menu.
 var _mode: GameMode
 var _level_index := 0
+## Those of the config files, without the changes of the player.
+var _first_keys: Dictionary[StringName, PackedStringArray] = {}
+var _first_buttons: Dictionary[StringName, PackedStringArray] = {}
 ## Whether the hero has fallen since the level was begun.
 var _has_fallen := false
 ## What the confirm key does while a finished level waits for it.
@@ -68,8 +71,11 @@ func _load_config() -> void:
 		_catalog.game.difficulty = _progress.difficulty
 	_sounds.use(_catalog.sounds)
 	_menus = GameMenus.new(_catalog, _progress)
-	InputBindings.apply(_catalog.controls, _catalog.gamepad)
-	_show_hint()
+	_first_keys = _catalog.controls.duplicate()
+	_first_buttons = _catalog.gamepad.duplicate()
+	KeyChanges.restore(_catalog.controls, _progress.keys)
+	KeyChanges.restore(_catalog.gamepad, _progress.buttons)
+	_apply_keys()
 	_level_index = mini(_level_index, _catalog.campaign.size() - 1)
 	if _mode != null:
 		_open_level()
@@ -205,9 +211,43 @@ func _show_languages(show: Callable, back: Callable) -> void:
 
 func _show_controls(show: Callable, back: Callable) -> void:
 	var page := _menus.controls()
-	page.chosen.connect(func(_choice: StringName) -> void: back.call())
+	page.chosen.connect(func(choice: StringName) -> void:
+		if choice == ControlsPage.CHANGE:
+			_show_keys(show, _show_controls.bind(show, back))
+		else:
+			back.call())
 	_back = back
 	show.call(page)
+
+
+func _show_keys(show: Callable, back: Callable) -> void:
+	var menu := _menus.keys()
+	menu.pressed.connect(func(action: StringName, event: InputEvent) -> void:
+		var controls := _catalog.controls if event is InputEventKey else _catalog.gamepad
+		if KeyChanges.change(controls, action, InputBindings.name_of(event)):
+			_keep_keys())
+	menu.chosen.connect(func(choice: StringName) -> void:
+		if choice == KeysMenu.BACK:
+			back.call()
+		elif choice == KeysMenu.RESET:
+			_catalog.controls.assign(_first_keys)
+			_catalog.gamepad.assign(_first_buttons)
+			_keep_keys()
+			menu.show_keys())
+	_back = back
+	show.call(menu)
+
+
+func _keep_keys() -> void:
+	_progress.keys = _catalog.controls.duplicate()
+	_progress.buttons = _catalog.gamepad.duplicate()
+	_progress.save()
+	_apply_keys()
+
+
+func _apply_keys() -> void:
+	InputBindings.apply(_catalog.controls, _catalog.gamepad)
+	_show_hint()
 
 
 func _show_comfort(show: Callable, back: Callable) -> void:

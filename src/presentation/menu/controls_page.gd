@@ -3,11 +3,12 @@ class_name ControlsPage
 extends MenuPage
 
 const BACK := &"back"
+const CHANGE := &"change"
 const WIDTH := 640.0
 
 
 ## rows has what it does and how, in turn.
-func _init(rows: Dictionary[String, String]) -> void:
+func _init(rows: Dictionary[String, String], can_change: bool) -> void:
 	super(Texts.of(&"controls.title"), WIDTH)
 	var grid := GridContainer.new()
 	grid.columns = 2
@@ -24,7 +25,13 @@ func _init(rows: Dictionary[String, String]) -> void:
 	var space := Control.new()
 	space.custom_minimum_size.y = 12
 	body.add_child(space)
-	var button := MenuStyle.button(Texts.of(&"menu.back"), SettingsMenu.BUTTON_SIZE)
-	button.pressed.connect(chosen.emit.bind(BACK))
+	if can_change:
+		_add_button(CHANGE, &"controls.change")
+	_add_button(BACK, &"menu.back")
+
+
+func _add_button(id: StringName, text: StringName) -> void:
+	var button := MenuStyle.button(Texts.of(text), SettingsMenu.BUTTON_SIZE)
+	button.pressed.connect(chosen.emit.bind(id))
 	_make_choosable(button)
 	body.add_child(button)

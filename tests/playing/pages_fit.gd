@@ -3,7 +3,6 @@
 extends "res://tests/playing/playing_test.gd"
 
 const SCREEN := Vector2i(1280, 720)
-const LINES_IN_A_SCENE := 2
 
 
 func play() -> void:
@@ -15,8 +14,10 @@ func play() -> void:
 	main._progress.story_level = &"dandaka_forest"
 	main._progress.free_level = &"dandaka_forest"
 	await _check_pages()
-	await _check_large_texts()
-	await _check_scenes()
+	for is_large: bool in [false, true]:
+		ScreenText.is_large = is_large
+		await _check_large_texts()
+		await _check_scenes()
 
 
 func _check_pages() -> void:
@@ -24,6 +25,7 @@ func _check_pages() -> void:
 	var pages: Dictionary[String, MenuPage] = {
 		"start": menus.start(&""), "story": menus.story(), "free play": menus.free_play(),
 		"levels": menus.levels(), "settings": menus.settings(), "controls": menus.controls(),
+		"comfort": menus.comfort(), "keys": menus.keys(), "question": menus.question(GameMenus.RESTART),
 		"languages": menus.languages(), "pause": menus.pause(true), "ending": menus.ending(),
 		"heroes": menus.heroes(_catalog().levels[&"dandaka_forest"]),
 	}
@@ -67,14 +69,23 @@ func _check_scenes() -> void:
 	ScreenText.style(line, CutscenePlayer.TEXT_SIZE)
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	root.add_child(line)
+	var speaker := Label.new()
+	ScreenText.style(speaker, CutscenePlayer.SPEAKER_SIZE)
+	speaker.text = "Rama"
+	root.add_child(speaker)
 	line.size.x = SCREEN.x * 0.86
 	for scene: CutsceneDefinition in _catalog().cutscenes.values():
 		for step in scene.steps:
 			if step.text_key != &"":
 				line.text = Texts.of(step.text_key)
 				await frames(1)
-				check(line.get_line_count() <= LINES_IN_A_SCENE, "%s is too long" % step.text_key)
+				var height := line.get_combined_minimum_size().y
+				if step.speaker != &"":
+					height += speaker.get_combined_minimum_size().y
+				check(height <= SCREEN.y * CutscenePlayer.lower_bar_share(),
+					"%s is too long" % step.text_key)
 	line.free()
+	speaker.free()
 
 
 func _check_inside(page: Node, what: String) -> void:
