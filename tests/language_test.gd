@@ -85,11 +85,11 @@ func test_the_languages_are_in_one_list_in_alphabetical_order() -> void:
 	var names: Array[String] = []
 	for index in list.item_count:
 		names.append(list.get_item_text(index))
-	check_equal(names, ["বাংলা (Bengali)", "English", "हिन्दी (Hindi)", "தமிழ் (Tamil)"] as Array[String])
+	check_equal(names, ["বাংলা (Bengali)", "English", "Français (French)", "हिन्दी (Hindi)", "தமிழ் (Tamil)"] as Array[String])
 	check_equal(list.get_item_text(list.selected), "हिन्दी (Hindi)")
 	var chosen: Array[StringName] = []
 	page.chosen.connect(func(language: StringName) -> void: chosen.append(language))
-	list.item_selected.emit(3)
+	list.item_selected.emit(4)
 	check_equal(chosen, [&"ta"] as Array[StringName])
 	page.free()
 	_languages.speak(&"en")

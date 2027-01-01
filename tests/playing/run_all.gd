@@ -4,7 +4,7 @@ extends SceneTree
 
 const AT_ONCE := 8
 const LEVELS := 25
-const LANGUAGES: Array[String] = ["en", "hi", "ta"]
+const LANGUAGES: Array[String] = ["en", "fr", "hi", "ta"]
 
 var _waiting: Array[PackedStringArray] = []
 ## Process number to what it runs.

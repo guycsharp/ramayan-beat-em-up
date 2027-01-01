@@ -1,0 +1,607 @@
+{
+  "name": "Français",
+  "english_name": "French",
+  "texts": {
+    "menu": {
+      "title": "Ramayana",
+      "continue": "Continuer",
+      "continue_story": "Histoire. {place}",
+      "continue_free_play": "Jeu libre. {place}",
+      "story": "Mode histoire",
+      "story_about": "L’histoire choisit le héros de chaque niveau",
+      "free_play": "Jeu libre",
+      "free_play_about": "Tu choisis le guerrier, et tous les niveaux sont ouverts",
+      "settings": "Réglages",
+      "settings_about": "Langue, volume, difficulté et commandes",
+      "quit": "Quitter",
+      "begin_again": "Recommencer",
+      "begin_again_about": "Depuis le niveau 1. L’ancienne partie est oubliée",
+      "choose_level": "Choisis un niveau",
+      "choose_level_about": "Tous les niveaux sont ouverts",
+      "back": "Retour",
+      "level": "Niveau {number} : {name}",
+      "level_in_list": "{number}. {name}",
+      "paused": "Pause",
+      "resume": "Reprendre",
+      "restart": "Recommencer le niveau",
+      "leave": "Quitter vers le menu",
+      "return": "Revenir au menu",
+      "choose_warrior": "Choisis ton guerrier",
+      "sure": "C’est bien sûr ?",
+      "sure_about": "Les combats gagnés dans ce niveau seront perdus.",
+      "fight": "Au combat !",
+      "choose_language": "Choisis ta langue"
+    },
+    "hero": {
+      "health": "Santé",
+      "strength": "Force",
+      "speed": "Vitesse",
+      "leap": "Saut",
+      "power": "{name} : {meaning}"
+    },
+    "settings": {
+      "sound": "Son",
+      "music": "Musique",
+      "effects": "Bruitages",
+      "voices": "Voix",
+      "language": "Langue : {language}",
+      "comfort": "Confort",
+      "shaking": "Secousses : {state}",
+      "large_text": "Grand texte : {state}",
+      "on": "oui",
+      "off": "non",
+      "difficulty": "Difficulté : {difficulty}",
+      "difficulty_about": "La force des coups ennemis. Compte dès le prochain combat.",
+      "easy": "facile",
+      "normal": "normale",
+      "hard": "difficile",
+      "percent": "{number} %"
+    },
+    "controls": {
+      "title": "Commandes",
+      "move": "Se déplacer",
+      "jump": "Sauter",
+      "attack": "Attaquer",
+      "magic": "Magie",
+      "dodge": "Esquiver",
+      "confirm": "Continuer, passer une scène",
+      "menu": "Pause, retour",
+      "move_keys": "{keys} ou flèches",
+      "stick": "Stick gauche",
+      "change": "Changer les touches",
+      "press": "Appuie sur la touche",
+      "reset": "Touches d’origine",
+      "left": "Gauche",
+      "right": "Droite",
+      "away": "Fond",
+      "closer": "Avant",
+      "or": "ou",
+      "touch_move": "Pouce gauche, n’importe où à gauche",
+      "touch_fight": "Attaque, saut, esquive, magie",
+      "touch_fight_how": "Boutons à droite",
+      "touch_pause": "Pause",
+      "touch_pause_how": "Bouton en haut",
+      "hint": "Bouger : {move}    Saut : {jump}    Attaque : {attack}    Esquive : {dodge}    Magie : {magic}    Menu : {menu}",
+      "reload": "Recharger la config : {key}"
+    },
+    "touch": {
+      "attack": "Attaque",
+      "jump": "Saut",
+      "magic": "Magie",
+      "dodge": "Esquive"
+    },
+    "fight": {
+      "go": "En avant !",
+      "practice": "Essaie : {how}",
+      "practised": "Bravo !",
+      "magic_ready": "Magie !",
+      "victory": "Victoire !",
+      "complete": "{level} : niveau terminé.",
+      "fallen": "{name} s’effondre",
+      "yields": "{name} se rend",
+      "flees": "{name} s’enfuit",
+      "key_to_go_on": "Appuie sur {keys} pour continuer.",
+      "tap_to_go_on": "Touche l’écran pour continuer.",
+      "key_to_try_again": "Appuie sur {keys} pour réessayer.",
+      "tap_to_try_again": "Touche l’écran pour réessayer.",
+      "from_here": "Les combats gagnés restent gagnés.",
+      "skip": "Passer",
+      "skip_key": "Passer ({keys})"
+    },
+    "ending": {
+      "title": "Rama rentre chez lui",
+      "text": "Après quatorze ans, des lampes brûlent à chaque porte d’Ayodhya."
+    },
+    "problems": {
+      "title": "Corrige ces fichiers de configuration, puis appuie sur {key} :"
+    },
+    "levels": {
+      "war_of_the_gods": {
+        "name": "La guerre des dieux",
+        "intro": "Bien des âges avant Rama, Jambavan combat aux côtés d’Indra, le roi des dieux.",
+        "outro": "Sumali s’enfuit dans le monde souterrain. Reconnaissants, les dieux bénissent Jambavan."
+      },
+      "hermitage_raid": {
+        "name": "L’attaque de l’ermitage",
+        "intro": "Bien avant l’exil, le jeune Rama protège un feu sacré contre les démons de la nuit.",
+        "outro": "Subahu tombe, et son frère Maricha est projeté au loin dans la mer. Le feu sacré brûle toujours."
+      },
+      "dandaka_forest": {
+        "name": "La forêt de Dandaka",
+        "intro": "Rama entre dans la forêt de l’exil, où les démons pourchassent les ermites.",
+        "outro": "Vaincu, Viradha est libéré d’une vieille malédiction et montre à Rama le chemin à travers la forêt."
+      },
+      "panchavati": {
+        "name": "Panchavati",
+        "intro": "Khara envoie quatorze guerriers contre la hutte au bord de la rivière.",
+        "outro": "Les quatorze sont vaincus. Surpanakha court appeler toute l’armée de ses frères.",
+        "waves": {
+          "fourteen": "Les quatorze de Khara"
+        }
+      },
+      "janasthana_road": {
+        "name": "La route de Janasthana",
+        "intro": "Une armée est en marche, et Rama lui fait face tout seul.",
+        "outro": "Dushana est vaincu. Il ne reste que le camp de Khara lui-même."
+      },
+      "janasthana_camp": {
+        "name": "Le camp de Janasthana",
+        "intro": "Khara en personne attend parmi les feux de guerre.",
+        "outro": "La forêt est libre. Mais au loin, à Lanka, Ravana l’apprend, et il entend parler de Sita."
+      },
+      "golden_deer_trail": {
+        "name": "Sur la piste du cerf d’or",
+        "intro": "Un cerf d’or et de joyaux ouvre la voie, trop beau pour être vrai.",
+        "outro": "En mourant, Maricha crie avec la voix de Rama : « Sita ! Lakshmana ! »"
+      },
+      "sky_chase": {
+        "name": "Jatayu contre Ravana",
+        "intro": "Ravana emporte Sita à travers le ciel. Seul le vieux roi des vautours les voit.",
+        "outro": "Ravana coupe l’aile de Jatayu et poursuit son vol. Mais Jatayu peut encore montrer le chemin à Rama."
+      },
+      "ayomukhi_forest": {
+        "name": "La forêt d’Ayomukhi",
+        "intro": "Les frères cherchent Sita dans un bois sombre. Là, quelqu’un veut Lakshmana.",
+        "outro": "Ayomukhi s’enfuit en hurlant dans la nuit."
+      },
+      "kabandha_forest": {
+        "name": "La forêt de Kabandha",
+        "intro": "Ici, aucun oiseau ne chante. Une créature aux bras sans fin a faim.",
+        "outro": "Libéré de sa malédiction, Kabandha dit aux frères de trouver Sugriva, le roi exilé des singes."
+      },
+      "kishkindha_city": {
+        "name": "La porte de Kishkindha",
+        "intro": "En exil, Rama ne peut entrer dans aucune ville. Sugriva appelle donc son frère Vali devant la porte.",
+        "outro": "Sugriva est roi de nouveau, et il envoie son peuple chercher Sita dans toutes les directions."
+      },
+      "bears_cave": {
+        "name": "La grotte de l’ours",
+        "intro": "Assoiffés et perdus en cherchant Sita, ils suivent Jambavan dans la grotte de Rikshabila.",
+        "outro": "La sainte Swayamprabha leur donne à manger et leur montre le chemin de la mer."
+      },
+      "leap_to_lanka": {
+        "name": "Le saut vers Lanka",
+        "intro": "Cent yojanas de pleine mer séparent Hanuman de Sita.",
+        "outro": "Lanka brille sur sa colline. Hanuman se fait tout petit et s’y glisse pendant la nuit.",
+        "waves": {
+          "mainaka": "Le mont Mainaka surgit pour offrir du repos"
+        }
+      },
+      "ashoka_grove": {
+        "name": "Le jardin d’Ashoka",
+        "intro": "Hanuman a trouvé Sita. Mais les gardes de Ravana ont trouvé Hanuman.",
+        "outro": "Hanuman se laisse capturer, pour regarder Ravana en face."
+      },
+      "lanka_burning": {
+        "name": "Hanuman brûle Lanka",
+        "intro": "Ils ont mis le feu à sa queue. Maintenant, le feu est à lui.",
+        "outro": "Hanuman rafraîchit sa queue dans la mer et retourne vers Rama avec des nouvelles de Sita.",
+        "waves": {
+          "palace_guards": "Les gardes du palais"
+        }
+      },
+      "setu_bridge": {
+        "name": "Le pont Setu",
+        "intro": "Le jour, le pont grandit. La nuit, quelqu’un dans la mer l’emporte.",
+        "outro": "Suvannamaccha rend les pierres, et le pont atteint Lanka."
+      },
+      "lanka_beach": {
+        "name": "La plage de Lanka",
+        "intro": "L’armée a traversé. Virupaksha est le premier à sortir contre Lakshmana.",
+        "outro": "Virupaksha est vaincu, et l’armée dresse son camp au pied des murailles."
+      },
+      "lanka_walls": {
+        "name": "Les murailles",
+        "intro": "Dhumraksha sort en riant par la porte de l’ouest. Hanuman l’attend.",
+        "outro": "Dhumraksha est vaincu. Le chemin vers la porte de la ville est libre."
+      },
+      "lanka_gate": {
+        "name": "La porte de la ville",
+        "intro": "Mahanada, commandant aux côtés de Prahasta, défend la porte contre les ours.",
+        "outro": "La porte est ouverte. Effrayé, Ravana fait réveiller son frère endormi."
+      },
+      "lanka_streets": {
+        "name": "Kumbhakarna s’éveille",
+        "intro": "Le géant est réveillé et enjambe les murailles de Lanka. Rama l’affronte dans la plaine.",
+        "outro": "Le géant tombe, et tout Lanka tremble."
+      },
+      "lanka_battlefield": {
+        "name": "Le champ de bataille",
+        "intro": "Ravana envoie son fils Atikaya, grand comme une colline et armé par Brahma lui-même.",
+        "outro": "Mais Lakshmana ne se réveille pas. Hanuman est déjà en route vers le nord.",
+        "victory": "Atikaya est vaincu"
+      },
+      "sanjivani_mountain": {
+        "name": "Le mont Dronagiri",
+        "intro": "Lakshmana est à terre. Seule l’herbe Sanjivani du mont Dronagiri peut le sauver.",
+        "outro": "Hanuman n’arrive pas à distinguer les herbes. Alors il soulève tout le Dronagiri et s’envole."
+      },
+      "nikumbhila_grove": {
+        "name": "Le bois de Nikumbhila",
+        "intro": "Si Indrajit achève son rituel, plus personne ne pourra jamais le vaincre.",
+        "outro": "Le rituel est brisé, et Indrajit est vaincu. Il ne reste que Ravana."
+      },
+      "patala": {
+        "name": "Patala, les Enfers",
+        "intro": "Rama et Lakshmana ont été enlevés dans leur sommeil. Hanuman descend les chercher.",
+        "outro": "Rama et Lakshmana se réveillent sur les épaules de Hanuman, en remontant vers la lumière."
+      },
+      "ravana_throne": {
+        "name": "Le combat final",
+        "intro": "Le roi de Lanka quitte enfin ses murs d’or, et une flèche a été faite pour lui.",
+        "outro": "Ravana tombe, et Sita est libre."
+      },
+      "ayodhya": {
+        "name": "Ayodhya",
+        "intro": "Enfin à la maison."
+      },
+      "lake_pampa": {
+        "name": "Le lac Pampa",
+        "intro": "Au bord du lac aux lotus gisent les os d’un démon qui refuse de dormir."
+      }
+    },
+    "characters": {
+      "ahiravana": {
+        "name": "Ahiravana"
+      },
+      "akshayakumara": {
+        "name": "Akshayakumara"
+      },
+      "armoured_soldier": {
+        "name": "Soldat en armure"
+      },
+      "asura_archer": {
+        "name": "Archer asura"
+      },
+      "asura_warrior": {
+        "name": "Guerrier asura"
+      },
+      "atikaya": {
+        "name": "Atikaya"
+      },
+      "ayomukhi": {
+        "name": "Ayomukhi"
+      },
+      "boulder_thrower": {
+        "name": "Lanceur de rochers"
+      },
+      "buffalo": {
+        "name": "Buffle sauvage"
+      },
+      "cave_demon": {
+        "name": "Démon des grottes"
+      },
+      "cave_guardian": {
+        "name": "Gardien de la grotte"
+      },
+      "chariot_archer": {
+        "name": "Archer sur char"
+      },
+      "dhumraksha": {
+        "name": "Dhumraksha"
+      },
+      "dundubhi": {
+        "name": "Dundubhi"
+      },
+      "dushana": {
+        "name": "Dushana"
+      },
+      "elite_archer": {
+        "name": "Archer d’élite"
+      },
+      "fire_thrower": {
+        "name": "Lanceur de feu"
+      },
+      "garden_guard": {
+        "name": "Garde du jardin"
+      },
+      "giant_bat": {
+        "name": "Chauve-souris géante"
+      },
+      "hanuman": {
+        "name": "Hanuman",
+        "about": "Le fils du vent. Une lourde massue, de grands bonds et une force immense."
+      },
+      "indrajit": {
+        "name": "Indrajit"
+      },
+      "invisible_fighter": {
+        "name": "Guerrier caché"
+      },
+      "jambavan": {
+        "name": "Jambavan",
+        "about": "Le vieux roi des ours. Lent, mais le plus dur à faire tomber."
+      },
+      "jatayu": {
+        "name": "Jatayu",
+        "about": "Le roi des vautours. Il saute le plus haut et frappe avec ses ailes."
+      },
+      "kabandha": {
+        "name": "Kabandha"
+      },
+      "kalanemi": {
+        "name": "Kalanemi"
+      },
+      "khara": {
+        "name": "Khara"
+      },
+      "kumbhakarna": {
+        "name": "Kumbhakarna"
+      },
+      "lakshmana": {
+        "name": "Lakshmana",
+        "about": "Le frère fidèle. L’épée la plus rapide, mais il se fatigue plus vite."
+      },
+      "lanka_soldier": {
+        "name": "Soldat de Lanka"
+      },
+      "mahanada": {
+        "name": "Mahanada"
+      },
+      "mahodara": {
+        "name": "Mahodara"
+      },
+      "makaradhwaja": {
+        "name": "Makaradhwaja"
+      },
+      "maricha": {
+        "name": "Maricha"
+      },
+      "maricha_deer": {
+        "name": "Cerf d’or"
+      },
+      "merfolk": {
+        "name": "Habitant des mers"
+      },
+      "prahasta": {
+        "name": "Prahasta"
+      },
+      "rakshasa_archer": {
+        "name": "Archer rakshasa"
+      },
+      "rakshasa_drummer": {
+        "name": "Tambour de guerre"
+      },
+      "rakshasa_elite": {
+        "name": "Garde de Khara"
+      },
+      "rakshasa_grunt": {
+        "name": "Rakshasa"
+      },
+      "rakshasa_scout": {
+        "name": "Éclaireur de Khara"
+      },
+      "rakshasa_spearman": {
+        "name": "Lancier"
+      },
+      "rakshasa_torch_thrower": {
+        "name": "Lanceur de torches"
+      },
+      "rama": {
+        "name": "Rama",
+        "about": "Le prince d’Ayodhya. Bon en tout, il ne manque jamais sa cible."
+      },
+      "ravana": {
+        "name": "Ravana"
+      },
+      "ravana_in_flight": {
+        "name": "Ravana"
+      },
+      "royal_guard": {
+        "name": "Garde royal de Lanka"
+      },
+      "sea_serpent": {
+        "name": "Serpent de mer"
+      },
+      "shield_bearer": {
+        "name": "Porteur de bouclier"
+      },
+      "shore_guard": {
+        "name": "Garde du rivage"
+      },
+      "simhika": {
+        "name": "Simhika"
+      },
+      "sita": {
+        "name": "Sita",
+        "about": "La fille de la terre. Elle lance ses dagues à bonne distance."
+      },
+      "sorcerer": {
+        "name": "Sorcier"
+      },
+      "subahu": {
+        "name": "Subahu"
+      },
+      "sugriva": {
+        "name": "Sugriva"
+      },
+      "sumali": {
+        "name": "Sumali"
+      },
+      "surasa": {
+        "name": "Surasa"
+      },
+      "surpanakha": {
+        "name": "Surpanakha"
+      },
+      "suvannamaccha": {
+        "name": "Suvannamaccha"
+      },
+      "trishiras": {
+        "name": "Trishiras"
+      },
+      "underworld_guard": {
+        "name": "Garde de Patala"
+      },
+      "vali": {
+        "name": "Vali"
+      },
+      "vanara_guard": {
+        "name": "Garde royal"
+      },
+      "vanara_scout": {
+        "name": "Éclaireur vanara"
+      },
+      "vibhishana": {
+        "name": "Vibhishana"
+      },
+      "viradha": {
+        "name": "Viradha"
+      },
+      "virupaksha": {
+        "name": "Virupaksha"
+      },
+      "war_elephant": {
+        "name": "Éléphant de guerre"
+      },
+      "wild_beast": {
+        "name": "Bête sauvage"
+      }
+    },
+    "magic": {
+      "agneyastra": {
+        "name": "Agneyastra",
+        "meaning": "La flèche de feu d’Agni"
+      },
+      "aindrastra": {
+        "name": "Aindrastra",
+        "meaning": "La pluie de flèches d’Indra"
+      },
+      "falling_rocks": {
+        "name": "Rugissement du roi des ours",
+        "meaning": "La montagne s’écroule"
+      },
+      "feather_storm": {
+        "name": "Tempête de plumes",
+        "meaning": "Le roi des vautours bat des ailes"
+      },
+      "giant_form": {
+        "name": "Forme géante",
+        "meaning": "Hanuman fait trembler la terre"
+      },
+      "opening_earth": {
+        "name": "La terre s’ouvre",
+        "meaning": "La Terre mère répond à sa fille"
+      },
+      "varunastra": {
+        "name": "Varunastra",
+        "meaning": "La flèche d’eau de Varuna"
+      },
+      "vayavyastra": {
+        "name": "Vayavyastra",
+        "meaning": "La flèche de vent de Vayu"
+      }
+    },
+    "cutscenes": {
+      "brahmastra": {
+        "line_1": "Aucun dieu, aucun démon ne peut m’abattre. Brahma lui-même m’a donné sa parole !",
+        "line_2": "Tu ne lui as jamais demandé de te protéger d’un homme.",
+        "line_3": "Le Brahmastra",
+        "line_4": "La flèche atteint son but, et la longue guerre est finie."
+      },
+      "deer_becomes_maricha": {
+        "line_1": "Le cerf d’or s’affaisse sur le sol, et son or commence à pâlir.",
+        "line_2": "Il n’y a jamais eu de cerf, prince. Seulement Maricha, envoyé pour t’attirer loin de Sita.",
+        "line_3": "Alors, c’est la dernière forme que tu prendras."
+      },
+      "hanuman_lifts_the_mountain": {
+        "line_1": "Tant d’herbes, et elles brillent toutes. Laquelle sauvera Lakshmana ?",
+        "line_2": "Pas le temps de chercher. J’emporte tout le Dronagiri !",
+        "line_3": "Et, la montagne entière sur une main, il repart en volant à travers la nuit."
+      },
+      "hanuman_remembers": {
+        "line_1": "Sur le rivage du sud, la recherche s’arrête. Personne ne peut franchir autant d’eau.",
+        "line_2": "Fils du vent, pourquoi es-tu si silencieux ? Tu as seulement oublié combien tu es fort.",
+        "line_3": "Maintenant, je me souviens. Je n’aurai pas de repos avant d’avoir trouvé Sita."
+      },
+      "jatayu_shows_the_way": {
+        "line_1": "Sous les arbres, les frères trouvent Jatayu, trop faible pour voler.",
+        "line_2": "Ravana a enlevé Sita. Il est parti vers le sud, par-dessus la forêt. Je n’ai pas pu le retenir.",
+        "line_3": "Tu as été brave comme un roi, et tu m’es aussi cher que mon propre père. Repose-toi, maintenant.",
+        "line_4": "Et Jatayu monte vers les cieux dans une lumière d’or."
+      },
+      "jatayus_wing": {
+        "line_1": "Libère Sita, Ravana ! Tant que je peux voler, tu ne passeras pas.",
+        "line_2": "Ravana le frappe à l’aile, et Jatayu ne peut plus voler.",
+        "line_3": "Le char s’envole vers Lanka. Mais Jatayu a vu le chemin, et il attendra Rama."
+      },
+      "kumbhakarna_wakes": {
+        "line_1": "Derrière les murs de Lanka dort Kumbhakarna, le frère de Ravana, pendant six mois d’affilée. Mais Ravana a besoin de lui.",
+        "line_2": "Ils battent leurs tambours tout près de ses oreilles. Lui, il ronfle.",
+        "line_3": "Qui fait tout ce bruit ?",
+        "line_4": "J’ai faim ! Apportez-moi une montagne de nourriture. Ensuite, je m’occuperai de ce Rama."
+      },
+      "lakshmana_is_struck": {
+        "line_1": "Tu ne peux pas combattre ce que tu ne vois pas, prince !",
+        "line_2": "Une flèche magique le touche, et Lakshmana tombe dans un profond sommeil.",
+        "line_3": "Lakshmana ! Mon frère, réveille-toi !",
+        "line_4": "Seule l’herbe Sanjivani peut le réveiller. Elle pousse sur le mont Dronagiri, dans l’Himalaya. Vite, Hanuman !",
+        "line_5": "Je serai de retour avant le lever du soleil."
+      },
+      "lakshmana_wakes": {
+        "line_1": "Hanuman revient à temps, et le parfum des herbes de la montagne emplit l’air.",
+        "line_2": "Mon frère ! J’ai dormi si profondément. Où est Indrajit ?",
+        "line_3": "Dans le bois secret, à son rituel. S’il l’achève, personne ne pourra le vaincre. Je vais vous montrer le chemin."
+      },
+      "rama_meets_sugriva": {
+        "line_1": "Hanuman conduit les frères auprès de son roi, qui vit caché sur la colline.",
+        "line_2": "Mon frère Vali m’a pris ma couronne et ma femme, et il m’a chassé. Personne n’ose l’affronter.",
+        "line_3": "Je t’aiderai à retrouver ton foyer. M’aideras-tu à retrouver Sita ?",
+        "line_4": "Tous les singes du monde la chercheront. À partir d’aujourd’hui, nous sommes amis !"
+      },
+      "ravana_takes_sita": {
+        "line_1": "Pendant l’absence de Rama et de Lakshmana, Ravana enlève Sita et s’envole avec elle.",
+        "line_2": "Rama ! Lakshmana ! Est-ce que quelqu’un m’entend ?",
+        "line_3": "C’est Sita ! Je suis vieux, mais mes ailes me portent encore. Arrête, Ravana !"
+      },
+      "ring_for_sita": {
+        "line_1": "Dans le jardin de Ravana, Sita attend, assise sous un arbre. Jamais elle ne lui dira oui.",
+        "line_2": "N’ayez pas peur, mère. Je suis Hanuman, et c’est Rama qui m’envoie. Voici son anneau.",
+        "line_3": "Son anneau ! Alors il est vivant, et il me cherche !",
+        "line_4": "Porte-lui ce bijou de mes cheveux. Et dis-lui de venir vite.",
+        "line_5": "Il viendra. Mais d’abord, je veux voir si les soldats de Ravana sont vraiment forts !"
+      },
+      "surasa_blesses": {
+        "line_1": "Les dieux m’ont donné ce droit : quiconque passe par ici doit traverser ma bouche !",
+        "line_2": "Vif comme la pensée, il se fait petit comme un pouce, entre en volant, et ressort aussitôt.",
+        "line_3": "J’ai été dans votre bouche, mère des serpents. Laissez-moi continuer, maintenant.",
+        "line_4": "Bien joué, petit malin ! Va en paix. Tu réuniras Sita et Rama."
+      },
+      "surpanakha_is_sent_away": {
+        "line_1": "Surpanakha, la sœur de Ravana, arrive à la hutte au bord de la rivière.",
+        "line_2": "Beau prince, épouse-moi, et laisse donc cette petite princesse !",
+        "line_3": "Je suis marié, et j’aime ma femme. Rentrez chez vous, s’il vous plaît.",
+        "line_4": "Alors, je vais me débarrasser d’elle moi-même !",
+        "line_5": "Ne t’approche pas d’elle !",
+        "line_6": "Vous le regretterez ! Mon frère Khara viendra avec tous ses guerriers !"
+      },
+      "vibhishana_joins_rama": {
+        "line_1": "Quelqu’un est venu de Lanka par la mer, seul et sans arme.",
+        "line_2": "Je suis Vibhishana, le frère de Ravana. Je lui ai dit de rendre Sita, et il m’a chassé.",
+        "line_3": "Un frère de Ravana ? C’est peut-être un piège !",
+        "line_4": "Quiconque vient chercher refuge auprès de moi, je ne le renverrai jamais. Bienvenue, mon ami.",
+        "line_5": "Alors, construisons notre pont. Les pierres qui portent le nom de Rama flottent sur l’eau !"
+      }
+    }
+  }
+}
