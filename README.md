@@ -47,7 +47,7 @@ To see the phone's screens on a computer: `godot --path . --resolution 1600x720 
 | The paintings of a place | Its folder in `assets/environments/`, made by the two scripts in `tools/scenery_paintings/` |
 | Where the paintings stand | The place's file in `src/presentation/scenery/`, such as `war_camp_scenery.gd` |
 | Keys, and the buttons of a gamepad | `config/controls.json`, `config/gamepad.json` |
-| Place, size, colour and picture of the buttons on a phone's screen | `config/touch_controls.json` |
+| Place, size, colour and picture of the buttons on a phone's screen, and how long it vibrates | `config/touch_controls.json` |
 | Size of the menus' buttons and text, and of the text in cutscenes, on a computer and on a phone | `config/screen_sizes.json` |
 | How finely the game is drawn on a computer and on a phone; a lower `sharpness` makes a slow phone faster | `config/graphics.json` |
 | The 3D model | Put `rama.glb` in `assets/models/`, or change `file` in `config/models/rama.json` |

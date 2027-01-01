@@ -7,6 +7,8 @@ signal lost
 signal pause_wanted
 ## The player has tried every move, or has skipped that.
 signal practised
+## Something that is felt in the hand.
+signal felt(milliseconds: int)
 
 const NAME_SECONDS := 1.8
 const INTRO_SECONDS := 3.2
@@ -184,6 +186,10 @@ func _add_run(factory: ActorFactory) -> void:
 	_run.won.connect(func() -> void: _play_cutscene(_level.closing_scene, {}, won.emit, true))
 	_run.lost.connect(lost.emit)
 	_run.hero_spawned.connect(_camera.follow)
+	_run.hero_spawned.connect(func(hero: Actor) -> void:
+		hero.damaged.connect(func(_amount: int) -> void:
+			felt.emit(_catalog.touch_layout.hit_milliseconds)))
+	_camera.shaken.connect(func() -> void: felt.emit(_catalog.touch_layout.shake_milliseconds))
 	_run.hero_spawned.connect(func(hero: Actor) -> void: _followed = hero)
 	if _touch != null:
 		_run.hero_spawned.connect(_touch.watch)

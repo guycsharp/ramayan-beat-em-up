@@ -17,3 +17,6 @@ var stick_screen_share: float
 var buttons: Array[TouchButtonDefinition] = []
 var pause_from_top: float
 var pause_radius: float
+## How long the phone vibrates when the hero is hit, and when the ground shakes.
+var hit_milliseconds: int
+var shake_milliseconds: int

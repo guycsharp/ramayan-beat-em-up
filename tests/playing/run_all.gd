@@ -15,6 +15,7 @@ var _failed: Array[String] = []
 func _init() -> void:
 	_waiting.append(PackedStringArray(["menu_flow"]))
 	_waiting.append(PackedStringArray(["gamepad_flow"]))
+	_waiting.append(PackedStringArray(["vibration_flow"]))
 	for language in LANGUAGES:
 		_waiting.append(PackedStringArray(["pages_fit", language]))
 		_waiting.append(PackedStringArray(["pages_fit", language, Device.AS_PHONE]))

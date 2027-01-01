@@ -29,5 +29,6 @@
       "from_right": 92, "from_bottom": 308, "radius": 62
     }
   },
-  "pause": { "from_top": 58, "radius": 42 }
+  "pause": { "from_top": 58, "radius": 42 },
+  "vibration": { "hit_milliseconds": 35, "shake_milliseconds": 90 }
 }

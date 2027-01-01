@@ -11,6 +11,7 @@ var _progress := SavedProgress.new()
 var _overlay := MessageOverlay.new()
 var _sounds := SoundPlayer.new()
 var _languages := Languages.new()
+var _vibration := Vibration.new(Input.vibrate_handheld)
 ## The menu or the level that is on the screen now.
 var _screen: Node
 ## Shown over a paused level. Null while nothing is paused.
@@ -36,6 +37,7 @@ func _ready() -> void:
 	add_child(_sounds)
 	_sounds.set_music_volume(_progress.music_volume)
 	_sounds.set_effects_volume(_progress.effects_volume)
+	_vibration.is_on = _progress.vibrates
 	_load_config()
 	Input.joy_connection_changed.connect(_show_hint.unbind(2))
 
@@ -199,6 +201,9 @@ func _show_settings(show: Callable, back: Callable, focus := &"") -> void:
 		if choice == SettingsMenu.DIFFICULTY:
 			_change_difficulty()
 			menu.show_difficulty(_catalog.game.difficulty)
+		elif choice == SettingsMenu.VIBRATION:
+			_change_vibration()
+			menu.show_vibration(_progress.vibrates)
 		elif choice == SettingsMenu.LANGUAGE:
 			_show_languages(show, _show_settings.bind(show, back, SettingsMenu.LANGUAGE))
 		elif choice == SettingsMenu.CONTROLS:
@@ -207,6 +212,13 @@ func _show_settings(show: Callable, back: Callable, focus := &"") -> void:
 			leave.call())
 	_back = leave
 	show.call(menu)
+
+
+## Shakes once when it is turned on, so that the player feels what it is.
+func _change_vibration() -> void:
+	_progress.vibrates = not _progress.vibrates
+	_vibration.is_on = _progress.vibrates
+	_vibration.play(_catalog.touch_layout.shake_milliseconds)
 
 
 ## The first page of a new player, and later reached from the settings.
@@ -273,6 +285,7 @@ func _start_level(fights_won := 0) -> void:
 		_progress.has_practised = true
 		_progress.save())
 	session.pause_wanted.connect(_pause)
+	session.felt.connect(_vibration.play)
 	session.won.connect(_on_won.bind(session))
 	session.lost.connect(_on_lost.bind(session, hero))
 	_show(session)

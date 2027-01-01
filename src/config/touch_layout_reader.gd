@@ -20,6 +20,10 @@ static func read(reader: FieldReader, actions: Array[StringName]) -> TouchLayout
 	layout.pause_from_top = pause.number("from_top")
 	layout.pause_radius = pause.number("radius", 1.0)
 	pause.report_unknown_fields()
+	var vibration := reader.section("vibration")
+	layout.hit_milliseconds = int(vibration.number("hit_milliseconds"))
+	layout.shake_milliseconds = int(vibration.number("shake_milliseconds"))
+	vibration.report_unknown_fields()
 	reader.report_unknown_fields()
 	return layout
 

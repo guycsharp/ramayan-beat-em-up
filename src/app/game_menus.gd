@@ -94,10 +94,11 @@ func heroes(level: LevelDefinition) -> HeroMenu:
 
 
 func settings(focus := &"") -> SettingsMenu:
-	return SettingsMenu.new(
+	return _with_way_back(SettingsMenu.new(
 		_sizes,
 		_catalog.languages[StringName(TranslationServer.get_locale())].name,
-		_progress.music_volume, _progress.effects_volume, _catalog.game.difficulty, focus)
+		_progress.music_volume, _progress.effects_volume, _catalog.game.difficulty,
+		_progress.vibrates, focus))
 
 
 func languages() -> LanguageMenu:

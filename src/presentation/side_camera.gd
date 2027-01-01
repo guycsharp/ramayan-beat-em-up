@@ -2,6 +2,8 @@
 class_name SideCamera
 extends Camera3D
 
+signal shaken
+
 const OFFSET := Vector3(0.0, 2.5, 9.0)
 const LOOK_HEIGHT := 1.6
 const FOLLOW_SPEED := 4.0
@@ -95,6 +97,7 @@ func look_normally() -> void:
 
 
 func shake() -> void:
+	shaken.emit()
 	_shake_seconds_left = SHAKE_SECONDS
 
 

@@ -23,6 +23,8 @@ var difficulty: StringName
 ## From 0 to 1, of the loudness set in config/sounds.json.
 var music_volume := 1.0
 var effects_volume := 1.0
+## Whether a phone may vibrate.
+var vibrates := true
 
 var _file: String
 
@@ -49,6 +51,7 @@ func load_from_disk() -> void:
 	if best is Dictionary:
 		for level: String in best:
 			keep_stars(StringName(level), clampi(int(str(best[level])), 0, LevelStars.MOST))
+	vibrates = data.get("vibrates", true) == true
 	music_volume = _share(data.get("music_volume"))
 	effects_volume = _share(data.get("effects_volume"))
 
@@ -61,7 +64,7 @@ func save() -> void:
 	file.store_string(JSON.stringify({
 		"story_level": story_level, "free_level": free_level, "free_hero": free_hero,
 		"was_free_play": was_free_play, "has_practised": has_practised, "language": language, "difficulty": difficulty,
-		"stars": stars, "music_volume": music_volume, "effects_volume": effects_volume,
+		"stars": stars, "vibrates": vibrates, "music_volume": music_volume, "effects_volume": effects_volume,
 	}, "  "))
 
 

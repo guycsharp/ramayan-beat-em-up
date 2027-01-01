@@ -138,6 +138,12 @@ func test_touch_button_without_an_action_is_reported() -> void:
 		+ "the choices are: attack, jump, magic, dodge"])
 
 
+func test_the_lengths_of_the_vibration_are_loaded() -> void:
+	var layout := _repository("res://config").load_all().catalog.touch_layout
+	check(layout.hit_milliseconds > 0, "no vibration for a hit")
+	check(layout.shake_milliseconds > layout.hit_milliseconds, "a shake is no stronger than a hit")
+
+
 func test_missing_touch_icon_is_reported() -> void:
 	_copy_with("touch_controls.json", "touch/jump.svg", "touch/leap.svg")
 	_check_errors(["touch_controls.json: the picture res://assets/ui/touch/leap.svg is missing"])

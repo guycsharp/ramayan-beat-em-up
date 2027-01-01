@@ -24,6 +24,7 @@ const SUITES: Array[Script] = [
 	preload("res://tests/stars_test.gd"),
 	preload("res://tests/practice_test.gd"),
 	preload("res://tests/gamepad_test.gd"),
+	preload("res://tests/vibration_test.gd"),
 ]
 
 
