@@ -128,7 +128,7 @@ func pause(can_change_hero: bool) -> ChoiceMenu:
 	var choices: Array[MenuChoice] = [
 		MenuChoice.new(RESUME, Texts.of(&"menu.resume")),
 		MenuChoice.new(RESTART, Texts.of(&"menu.restart")),
-		MenuChoice.new(SETTINGS, Texts.of(&"menu.settings"), Texts.of(&"menu.settings_about")),
+		MenuChoice.new(SETTINGS, Texts.of(&"menu.settings")),
 		MenuChoice.new(LEAVE, Texts.of(&"menu.leave")),
 	]
 	if can_change_hero:
