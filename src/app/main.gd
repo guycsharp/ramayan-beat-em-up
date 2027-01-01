@@ -247,7 +247,11 @@ func _show_hero_menu(back: Callable, fights_won := 0) -> void:
 func _start_level(fights_won := 0) -> void:
 	_has_fallen = _has_fallen and fights_won > 0
 	var hero := _mode.hero_for(_level())
-	var session := LevelSession.new(_catalog, _level(), hero, _sounds, fights_won)
+	var session := LevelSession.new(_catalog, _level(), hero, _sounds, fights_won,
+		_level_index == 0 and not _progress.has_practised)
+	session.practised.connect(func() -> void:
+		_progress.has_practised = true
+		_progress.save())
 	session.pause_wanted.connect(_pause)
 	session.won.connect(_on_won.bind(session))
 	session.lost.connect(_on_lost.bind(session, hero))

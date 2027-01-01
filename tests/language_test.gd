@@ -95,6 +95,18 @@ func test_the_languages_are_in_one_list_in_alphabetical_order() -> void:
 	_languages.speak(&"en")
 
 
+func test_the_titles_of_the_practice_fit_the_screen() -> void:
+	var font := load(Languages.FONTS[0]) as Font
+	for language: StringName in _catalog.languages:
+		_languages.speak(language)
+		for move in Practice.STEPS:
+			var title := LevelSession.practice_title(move)
+			var width := font.get_string_size(
+				title, HORIZONTAL_ALIGNMENT_LEFT, -1, Banner.TITLE_SIZE).x
+			check(width <= Banner.SUBTITLE_WIDTH, "\"%s\" is %d wide" % [title, width])
+	_languages.speak(&"en")
+
+
 func test_the_level_names_fit_their_buttons() -> void:
 	var room := ChoiceMenu.SMALL_BUTTON_SIZE.x - 2.0 * MenuStyle.BUTTON_END * 0.6
 	for id: StringName in _catalog.languages:

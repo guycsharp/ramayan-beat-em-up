@@ -33,6 +33,10 @@ func add_for_hit(has_defeated: bool) -> void:
 	amount = minf(amount + gained, _rules.full_charge)
 
 
+func fill() -> void:
+	amount = _rules.full_charge
+
+
 ## Empties the charge. The arrows take turns.
 func use() -> MagicDefinition:
 	amount = 0.0

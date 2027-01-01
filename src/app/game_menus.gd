@@ -109,11 +109,8 @@ func controls() -> ControlsPage:
 		}
 		return ControlsPage.new(rows)
 	var keys := _catalog.controls
-	var letters := PackedStringArray()
-	for action: StringName in [&"move_away", &"move_left", &"move_closer", &"move_right"]:
-		letters.append(keys[action][0] if not keys[action].is_empty() else "-")
 	rows[Texts.of(&"controls.move")] = Texts.of(
-		&"controls.move_keys", {"keys": " ".join(letters)})
+		&"controls.move_keys", {"keys": ControlNames.of_moving(keys)})
 	for action in ACTION_NAMES:
 		rows[Texts.of(ACTION_NAMES[action])] = Texts.any_of(keys[action])
 	return ControlsPage.new(rows)

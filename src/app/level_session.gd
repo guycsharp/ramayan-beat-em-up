@@ -5,11 +5,21 @@ extends Node3D
 signal won
 signal lost
 signal pause_wanted
+## The player has tried every move, or has skipped that.
+signal practised
 
 const NAME_SECONDS := 1.8
 const INTRO_SECONDS := 3.2
+const PRAISE_SECONDS := 1.5
 const MAGIC_NAME_SECONDS := 0.9
 const DUST := Color("#b59c6c")
+const MOVE_NAMES: Dictionary[StringName, StringName] = {
+	ActorState.WALK: &"controls.move",
+	ActorState.JUMP: &"controls.jump",
+	ActorState.ATTACK: &"controls.attack",
+	ActorState.DODGE: &"controls.dodge",
+	ActorState.MAGIC: &"controls.magic",
+}
 const DEFEAT_LINES: Dictionary[StringName, String] = {
 	CharacterDefinition.YIELD: "fight.yields",
 	CharacterDefinition.FLEE: "fight.flees",
@@ -21,6 +31,8 @@ var _hero: StringName
 var _sounds: SoundPlayer
 ## How many fights of the level were won in an earlier try.
 var _fights_won: int
+## Whether the level begins with a practice of the moves.
+var _has_practice: bool
 var _scenery: Scenery
 var _followed: Actor
 var _camera := SideCamera.new()
@@ -34,13 +46,14 @@ var _cutscene: CutscenePlayer
 
 func _init(
 	catalog: DefinitionCatalog, level: LevelDefinition, hero: StringName, sounds: SoundPlayer,
-	fights_won := 0
+	fights_won := 0, has_practice := false
 ) -> void:
 	_catalog = catalog
 	_level = level
 	_hero = hero
 	_sounds = sounds
 	_fights_won = fights_won
+	_has_practice = has_practice
 	_hit_pause = HitPause.new(catalog.balance.hit_pause_seconds)
 
 
@@ -64,8 +77,37 @@ func _ready() -> void:
 	if _fights_won > 0:
 		return  # The hero has seen the beginning.
 	_play_cutscene(_level.opening_scene, {}, func() -> void:
-		_banner.announce(_level.display_name, _level.intro, maxf(INTRO_SECONDS,
-			Texts.reading_seconds(_level.intro, _catalog.balance.letters_per_second))))
+		var seconds := maxf(INTRO_SECONDS,
+			Texts.reading_seconds(_level.intro, _catalog.balance.letters_per_second))
+		_banner.announce(_level.display_name, _level.intro, seconds)
+		if _has_practice:
+			_begin_practice(seconds))
+
+
+func _begin_practice(seconds_before: float) -> void:
+	var practice := Practice.new(_followed, seconds_before)
+	practice.step_began.connect(func(move: StringName) -> void:
+		_banner.announce(practice_title(move), _how_to_move(move)))
+	practice.finished.connect(func() -> void:
+		practice.queue_free()
+		_run.release()
+		_banner.announce(Texts.of(&"fight.practised"), "", PRAISE_SECONDS)
+		practised.emit())
+	_run.hold()
+	add_child(practice)
+
+
+static func practice_title(move: StringName) -> String:
+	return Texts.of(MOVE_NAMES[move])
+
+
+func _how_to_move(move: StringName) -> String:
+	if TouchControls.are_needed():
+		return Texts.of(&"fight.practice", {"how": Texts.of(
+			&"controls.touch_move" if move == ActorState.WALK else &"controls.touch_fight_how")})
+	var keys := ControlNames.of_moving(_catalog.controls) if move == ActorState.WALK \
+		else ControlNames.of_action(_catalog.controls, move)
+	return "%s\n%s" % [Texts.of(&"fight.practice", {"how": keys}), _skip_hint()]
 
 
 func _process(_delta: float) -> void:

@@ -76,6 +76,8 @@
     },
     "fight": {
       "go": "முன்னேறு!",
+      "practice": "முயன்று பாருங்கள்: {how}",
+      "practised": "அருமை!",
       "magic_ready": "தெய்வ சக்தி!",
       "victory": "வெற்றி!",
       "complete": "{level}: முடிந்தது.",

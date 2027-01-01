@@ -27,10 +27,7 @@ func _init() -> void:
 
 
 func show_controls(controls: Dictionary[StringName, PackedStringArray], development: bool) -> void:
-	var move := PackedStringArray()
-	for action: StringName in [&"move_away", &"move_left", &"move_closer", &"move_right"]:
-		move.append(controls[action][0] if not controls[action].is_empty() else "-")
-	var keys := {"move": " ".join(move)}
+	var keys := {"move": ControlNames.of_moving(controls)}
 	for action: StringName in [&"jump", &"attack", &"dodge", &"magic", &"menu"]:
 		keys[String(action)] = Texts.any_of(controls[action])
 	_hint.text = Texts.of(&"controls.hint", keys)

@@ -46,6 +46,8 @@ var _view_left := HALF_VIEW
 var _fight_center := 0.0
 var _seconds_since_cleared := 0.0
 var _finished := false
+## While the hero practises, no fight begins.
+var _is_held := false
 
 
 static func walkable_area(level: LevelDefinition) -> Rect2:
@@ -81,6 +83,17 @@ func fights_won() -> int:
 	return _next_encounter if _enemies.is_empty() else _next_encounter - 1
 
 
+## Keeps the hero before the first fight until release() is called.
+func hold() -> void:
+	_is_held = true
+	_limit(_hero, _view_left - HALF_VIEW, _level.encounters[_next_encounter].at_metres)
+
+
+func release() -> void:
+	_is_held = false
+	_open_path()
+
+
 func _physics_process(delta: float) -> void:
 	advance(delta)
 
@@ -88,7 +101,7 @@ func _physics_process(delta: float) -> void:
 func advance(delta: float) -> void:
 	if _finished or not _hero.health.is_alive():
 		return
-	if not _enemies.is_empty():
+	if _is_held or not _enemies.is_empty():
 		return
 	if _next_encounter < _level.encounters.size():
 		if _hero.position.x >= _level.encounters[_next_encounter].at_metres:

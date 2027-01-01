@@ -75,6 +75,8 @@
     },
     "fight": {
       "go": "Onward!",
+      "practice": "Try it: {how}",
+      "practised": "Well done!",
       "magic_ready": "Magic!",
       "victory": "Victory!",
       "complete": "{level}: complete.",

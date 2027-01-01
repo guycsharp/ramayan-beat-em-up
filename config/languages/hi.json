@@ -75,6 +75,8 @@
     },
     "fight": {
       "go": "आगे बढ़ो!",
+      "practice": "आज़माएँ: {how}",
+      "practised": "शाबाश!",
       "magic_ready": "दिव्य शक्ति!",
       "victory": "विजय!",
       "complete": "{level}: पूरा हुआ।",
