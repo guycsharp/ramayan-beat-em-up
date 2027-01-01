@@ -28,6 +28,9 @@ var hits_to_stagger: int
 ## Damage type to the share of that damage which is ignored, from 0 to 1.
 var resistances: Dictionary[StringName, float] = {}
 var combo: Array[StringName] = []
+## The attack that follows when the button is held, and the one in the air. Empty for none.
+var heavy_attack := &""
+var jump_attack := &""
 ## The powers this character can call on, used in turn. Empty for no magic.
 var magic: Array[StringName] = []
 ## Null for someone who fights the same way to the end.

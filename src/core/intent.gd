@@ -8,5 +8,7 @@ var move := Vector2.ZERO
 var look := 0.0
 var jump := false
 var attack := false
+## Whether the button is down, also after the moment it was pressed.
+var attack_held := false
 var dodge := false
 var magic := false

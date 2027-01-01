@@ -39,6 +39,12 @@ func test_unknown_attack_is_reported() -> void:
 	])
 
 
+func test_unknown_heavy_attack_is_reported() -> void:
+	_copy_with("characters/rama.json", "\"heavy_attack\": \"rama_heavy\"", "\"heavy_attack\": \"rama_hevy\"")
+	_check_errors([
+		"characters/rama.json: combo names \"rama_hevy\", which is not in config/attacks"])
+
+
 func test_unknown_music_is_reported() -> void:
 	_copy_with("levels/lake_pampa.json", "\"music\": \"river\"", "\"music\": \"rivr\"")
 	_check_errors(["levels/lake_pampa.json: music names \"rivr\", which is not in sounds.json"])

@@ -1,0 +1,29 @@
+{
+  "rama_heavy": {
+    "animation": "attack_3",
+    "delivery": "melee",
+    "damage": 24,
+    "damage_type": "blade",
+    "duration_seconds": 0.95,
+    "hit_from_seconds": 0.4,
+    "hit_to_seconds": 0.58,
+    "reach_metres": 1.9,
+    "depth_metres": 0.8,
+    "knockback_metres": 2.2,
+    "reaction": "knock_down",
+    "lunge_metres": 0.8
+  },
+  "rama_leap": {
+    "animation": "attack_3",
+    "delivery": "melee",
+    "damage": 14,
+    "damage_type": "blade",
+    "duration_seconds": 0.5,
+    "hit_from_seconds": 0.12,
+    "hit_to_seconds": 0.34,
+    "reach_metres": 1.7,
+    "depth_metres": 0.6,
+    "knockback_metres": 1.0,
+    "reaction": "knock_down"
+  }
+}

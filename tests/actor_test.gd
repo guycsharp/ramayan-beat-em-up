@@ -102,6 +102,53 @@ func test_a_dodge_breaks_off_an_attack_and_then_needs_a_rest() -> void:
 	_actor.free()
 
 
+func test_holding_attack_ends_in_a_heavy_blow() -> void:
+	_spawn()
+	_run(_attack(true), 0.01)
+	_run(_held(), _catalog.attacks[&"rama_slash_1"].duration_seconds + 0.05)
+	check_equal(_animations[-1], _catalog.attacks[&"rama_heavy"].animation)
+	check_equal(_animations.size(), 3)
+	_run(_held(), _catalog.attacks[&"rama_heavy"].duration_seconds + 0.05)
+	check(_actor.state_name != ActorState.ATTACK, "the heavy blow was repeated")
+	_actor.free()
+
+
+func test_a_short_press_is_no_heavy_blow() -> void:
+	_spawn()
+	_run(_attack(true), 0.01)
+	_run(_held(), 0.1)
+	_run(Intent.new(), 0.1)
+	_run(_held(), 0.3)
+	check(_catalog.attacks[&"rama_heavy"].animation not in _animations, "a heavy blow after a tap")
+	_actor.free()
+
+
+func test_an_attack_in_the_air_strikes_once_in_a_jump() -> void:
+	_spawn()
+	var blows: Array[StringName] = []
+	_actor.struck_out.connect(func(attack: AttackDefinition) -> void: blows.append(attack.id))
+	_run(_intent(Vector2.ZERO, true), 0.01)
+	for press in 18:
+		_run(_attack(), TICK)
+		_run(Intent.new(), TICK)
+	_run(Intent.new(), 0.3)
+	check_equal(blows, [&"rama_leap"] as Array[StringName])
+	check_equal(_actor.position.y, 0.0)
+	_actor.free()
+
+
+func _attack(is_held := false) -> Intent:
+	var intent := _intent(Vector2.ZERO, false, true)
+	intent.attack_held = is_held
+	return intent
+
+
+func _held() -> Intent:
+	var intent := Intent.new()
+	intent.attack_held = true
+	return intent
+
+
 func _rules() -> DodgeRules:
 	return _catalog.balance.dodge
 

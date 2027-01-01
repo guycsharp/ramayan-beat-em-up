@@ -11,6 +11,8 @@
     "resistances": {}
   },
   "combo": ["rama_slash_1", "rama_slash_2", "rama_slash_3"],
+  "heavy_attack": "rama_heavy",
+  "jump_attack": "rama_leap",
   "magic": ["agneyastra", "vayavyastra"],
   "controller": { "type": "player" }
 }

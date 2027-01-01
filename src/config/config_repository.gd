@@ -286,6 +286,10 @@ func _load_character(file: String, result: ConfigResult) -> void:
 	stats.report_unknown_fields()
 	for attack_id in reader.text_list("combo"):
 		character.combo.append(StringName(attack_id))
+	if reader.has("heavy_attack"):
+		character.heavy_attack = StringName(reader.text("heavy_attack"))
+	if reader.has("jump_attack"):
+		character.jump_attack = StringName(reader.text("jump_attack"))
 	for magic_id in reader.text_list("magic"):
 		character.magic.append(StringName(magic_id))
 	if reader.has("fury"):

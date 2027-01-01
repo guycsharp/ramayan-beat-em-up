@@ -36,6 +36,9 @@ var movement: MovementComponent
 var health: HealthComponent
 var combat: CombatComponent
 var combo: ComboTracker
+## Null for someone without.
+var heavy_attack: AttackDefinition
+var jump_attack: AttackDefinition
 var magic: MagicCharge
 ## Magic fells everyone but a boss.
 var is_boss := false
@@ -66,6 +69,8 @@ func setup(character: CharacterDefinition, battle: Battle, controller: Controlle
 	var is_hero := character.team == CharacterDefinition.HEROES
 	combo = ComboTracker.new(
 		battle.catalog.attacks_named(character.combo), balance.combo_window_seconds if is_hero else INF)
+	heavy_attack = battle.catalog.attacks.get(character.heavy_attack)
+	jump_attack = battle.catalog.attacks.get(character.jump_attack)
 	magic = MagicCharge.new(battle.catalog.magic_for(character), balance.magic)
 	_states = {
 		ActorState.IDLE: IdleState.new(self),
