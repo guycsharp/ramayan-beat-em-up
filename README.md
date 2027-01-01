@@ -56,6 +56,7 @@ Each file in `config/languages/` is one language. The name of the file is the co
 1. Copy `en.json` to a file with the new code, such as `bn.json` for Bengali.
 2. Write the language's own name after `name` and its English name after `english_name`, and translate the texts. Leave words in braces, such as `{name}`, as they are. A text that is left out is shown in English.
 3. The game's fonts have the letters of English, Hindi and Marathi. For other letters, put a font in `assets/fonts/` and name it after `font`, as in `ta.json`.
+4. Put the spoken lines of the scenes in `assets/audio/voices/` in a folder with the same code, one file for each line, named like those in `en`.
 
 The new language is then, in the order of its `english_name`, in the list that the game shows at its first start and under **Settings**. The tests check that no word or letter is missing.
 
