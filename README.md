@@ -88,3 +88,5 @@ Progress is kept in `progress.json` in the game's user folder (in Godot: **Proje
 | `tests` | Automated tests |
 
 Run the tests with `godot --headless --path . --script res://tests/run_tests.gd`. Names of test files after `--`, such as `-- level_test`, run only those.
+
+`godot --headless --path . --script res://tests/playing/run_all.gd` starts the whole game and plays it: the menus, a gamepad, all 25 levels, and every page in every language. One of them alone: `godot --headless --fixed-fps 60 --path . --script res://tests/playing/play_level.gd -- 3`.
