@@ -6,6 +6,8 @@ signal finished
 
 const BAR_SHARE := 0.11
 const LOWER_BAR_SHARE := 0.2
+## How much higher the lower bar is for large text, which needs more lines.
+const HIGHER_FOR_LARGE_TEXT := 1.7
 const BAR_COLOR := Color("#0b0d18")
 const FADE_SECONDS := 0.3
 const TEXT_SIZE := 28
@@ -193,13 +195,17 @@ func _show_burst(figure: StageFigure, cue: CutsceneCue) -> void:
 	sprite.burst(from, from)
 
 
+static func lower_bar_share() -> float:
+	return LOWER_BAR_SHARE * (HIGHER_FOR_LARGE_TEXT if ScreenText.is_large else 1.0)
+
+
 func _add_bars() -> void:
 	for top: bool in [true, false]:
 		var bar := ColorRect.new()
 		bar.color = BAR_COLOR
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bar.anchor_right = 1.0
-		bar.anchor_top = 0.0 if top else 1.0 - LOWER_BAR_SHARE
+		bar.anchor_top = 0.0 if top else 1.0 - lower_bar_share()
 		bar.anchor_bottom = BAR_SHARE if top else 1.0
 		add_child(bar)
 
@@ -208,7 +214,7 @@ func _add_text() -> void:
 	var lines := VBoxContainer.new()
 	lines.anchor_left = 0.07
 	lines.anchor_right = 0.93
-	lines.anchor_top = 1.0 - LOWER_BAR_SHARE
+	lines.anchor_top = 1.0 - lower_bar_share()
 	lines.anchor_bottom = 1.0
 	lines.alignment = BoxContainer.ALIGNMENT_CENTER
 	lines.add_theme_constant_override("separation", 0)

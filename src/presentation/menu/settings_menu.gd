@@ -5,9 +5,10 @@ extends MenuPage
 const LANGUAGE := &"language"
 const DIFFICULTY := &"difficulty"
 const CONTROLS := &"controls"
+const COMFORT := &"comfort"
 const BACK := &"back"
 const WIDTH := 600.0
-const BUTTON_SIZE := Vector2(400, 62)
+const BUTTON_SIZE := Vector2(400, 50)
 
 ## Both from 0 to 1.
 signal music_changed(share: float)
@@ -26,6 +27,7 @@ func _init(
 	_difficulty = _add_button(DIFFICULTY, "", focus)
 	show_difficulty(difficulty)
 	body.add_child(_centred(Texts.of(&"settings.difficulty_about"), 18, MenuStyle.FAINT))
+	_add_button(COMFORT, Texts.of(&"settings.comfort"), focus)
 	_add_button(CONTROLS, Texts.of(&"controls.title"), focus)
 	_add_button(BACK, Texts.of(&"menu.back"), focus)
 
@@ -43,7 +45,7 @@ func _add_volume(title: String, share: float, changed: Signal) -> void:
 	label.custom_minimum_size.x = 150
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var slider := MenuStyle.slider(share)
-	slider.custom_minimum_size.x = 260
+	slider.custom_minimum_size = Vector2(260, 44)
 	var number := MenuStyle.line(_percent(share), 21, MenuStyle.GOLD)
 	number.custom_minimum_size.x = 62
 	number.size_flags_vertical = Control.SIZE_SHRINK_CENTER

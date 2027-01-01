@@ -94,6 +94,10 @@ func settings(focus := &"") -> SettingsMenu:
 		_progress.music_volume, _progress.effects_volume, _catalog.game.difficulty, focus)
 
 
+func comfort() -> ComfortMenu:
+	return ComfortMenu.new(_progress.shakes, _progress.has_large_text)
+
+
 func languages() -> LanguageMenu:
 	return LanguageMenu.new(
 		_catalog.languages.values(), StringName(TranslationServer.get_locale()))
@@ -126,6 +130,14 @@ func pause(can_change_hero: bool) -> ChoiceMenu:
 	if can_change_hero:
 		choices.insert(2, MenuChoice.new(CHANGE_HERO, Texts.of(&"menu.choose_warrior")))
 	return ChoiceMenu.new(Texts.of(&"menu.paused"), "", choices)
+
+
+## Asked before the won fights of a level are lost. choice is the line of the pause menu.
+func question(choice: StringName) -> ChoiceMenu:
+	return ChoiceMenu.new(Texts.of(&"menu.sure"), Texts.of(&"menu.sure_about"), [
+		MenuChoice.new(BACK, Texts.of(&"menu.back")),
+		MenuChoice.new(choice, Texts.of(&"menu.%s" % choice)),
+	])
 
 
 func ending() -> ChoiceMenu:

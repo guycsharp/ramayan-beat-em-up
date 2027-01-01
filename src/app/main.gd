@@ -32,6 +32,7 @@ func _ready() -> void:
 	add_child(_sounds)
 	_sounds.set_music_volume(_progress.music_volume)
 	_sounds.set_effects_volume(_progress.effects_volume)
+	ScreenText.is_large = _progress.has_large_text
 	_load_config()
 	Input.joy_connection_changed.connect(_show_hint.unbind(2))
 
@@ -179,6 +180,8 @@ func _show_settings(show: Callable, back: Callable, focus := &"") -> void:
 			menu.show_difficulty(_catalog.game.difficulty)
 		elif choice == SettingsMenu.LANGUAGE:
 			_show_languages(show, _show_settings.bind(show, back, SettingsMenu.LANGUAGE))
+		elif choice == SettingsMenu.COMFORT:
+			_show_comfort(show, _show_settings.bind(show, back, SettingsMenu.COMFORT))
 		elif choice == SettingsMenu.CONTROLS:
 			_show_controls(show, _show_settings.bind(show, back, SettingsMenu.CONTROLS))
 		else:
@@ -205,6 +208,30 @@ func _show_controls(show: Callable, back: Callable) -> void:
 	page.chosen.connect(func(_choice: StringName) -> void: back.call())
 	_back = back
 	show.call(page)
+
+
+func _show_comfort(show: Callable, back: Callable) -> void:
+	var menu := _menus.comfort()
+	menu.chosen.connect(func(choice: StringName) -> void:
+		if choice == ComfortMenu.BACK:
+			back.call()
+			return
+		if choice == ComfortMenu.SHAKING:
+			_progress.shakes = not _progress.shakes
+		elif choice == ComfortMenu.LARGE_TEXT:
+			_progress.has_large_text = not _progress.has_large_text
+		_progress.save()
+		_apply_comfort()
+		menu.show_choices(_progress.shakes, _progress.has_large_text))
+	_back = back
+	show.call(menu)
+
+
+func _apply_comfort() -> void:
+	ScreenText.is_large = _progress.has_large_text
+	ScreenText.refresh(self)
+	if _screen is LevelSession:
+		(_screen as LevelSession).let_camera_shake(_progress.shakes)
 
 
 func _change_difficulty() -> void:
@@ -250,6 +277,7 @@ func _start_level(fights_won := 0) -> void:
 	session.practised.connect(func() -> void:
 		_progress.has_practised = true
 		_progress.save())
+	session.let_camera_shake(_progress.shakes)
 	session.pause_wanted.connect(_pause)
 	session.won.connect(_on_won.bind(session))
 	session.lost.connect(_on_lost.bind(session, hero))
@@ -330,18 +358,35 @@ func _pause() -> void:
 func _show_pause_menu() -> void:
 	_back = Callable()
 	var menu := _menus.pause(not _mode.is_story())
-	menu.chosen.connect(func(choice: StringName) -> void:
-		if choice == GameMenus.SETTINGS:
-			_show_settings(_show_over_level, _show_pause_menu)
-			return
-		_resume()
-		if choice == GameMenus.RESTART:
-			_start_level()
-		elif choice == GameMenus.CHANGE_HERO:
-			var fights_won := (_screen as LevelSession).fights_won()
-			_show_hero_menu(_start_level.bind(fights_won), fights_won)
-		elif choice == GameMenus.LEAVE:
-			_show_start_menu())
+	menu.chosen.connect(_on_pause_choice)
+	_show_over_level(menu)
+
+
+func _on_pause_choice(choice: StringName, is_sure := false) -> void:
+	var fights_won := (_screen as LevelSession).fights_won()
+	if choice == GameMenus.SETTINGS:
+		_show_settings(_show_over_level, _show_pause_menu)
+		return
+	if choice in [GameMenus.RESTART, GameMenus.LEAVE] and fights_won > 0 and not is_sure:
+		_ask_whether_sure(choice)
+		return
+	_resume()
+	if choice == GameMenus.RESTART:
+		_start_level()
+	elif choice == GameMenus.CHANGE_HERO:
+		_show_hero_menu(_start_level.bind(fights_won), fights_won)
+	elif choice == GameMenus.LEAVE:
+		_show_start_menu()
+
+
+func _ask_whether_sure(choice: StringName) -> void:
+	var menu := _menus.question(choice)
+	menu.chosen.connect(func(answer: StringName) -> void:
+		if answer == choice:
+			_on_pause_choice(choice, true)
+		else:
+			_show_pause_menu())
+	_back = _show_pause_menu
 	_show_over_level(menu)
 
 
