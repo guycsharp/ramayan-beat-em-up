@@ -79,6 +79,7 @@ func _load_balance(result: ConfigResult) -> void:
 	balance.combo_window_seconds = combat.number("combo_window_seconds")
 	balance.hit_pause_seconds = combat.number("hit_pause_seconds")
 	balance.fruit_health = combat.number("fruit_health")
+	balance.fruit_below_health_share = combat.number("fruit_below_health_share", 0.0, 1.0)
 	combat.report_unknown_fields()
 	var magic := reader.section("magic")
 	balance.magic.full_charge = magic.number("full_charge", 1.0)

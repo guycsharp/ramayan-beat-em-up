@@ -27,7 +27,7 @@ The settings are in `export_presets.cfg`: **Project > Export > Windows**, or `go
 | What a boss does when badly hurt | `fury` in `config/characters/` |
 | Who gives up or flees instead of dying, and who hides until you are near | `on_defeat` and `unseen_beyond_metres` in `config/characters/` |
 | How far a long body can be hit in front and behind | `body_metres` in `config/characters/` |
-| Gravity, combo timing, knockdown time, how far and how often a hero can dodge, how long texts can be read, what fruit gives, what each difficulty does | `config/balance.json` |
+| Gravity, combo timing, knockdown time, how far and how often a hero can dodge, how long texts can be read, what fruit gives and when an enemy drops it, what each difficulty does | `config/balance.json` |
 | Playable heroes, the first difficulty and the ending | `config/game.json` |
 | Who plays a level in story mode | `story_hero` in its file in `config/levels/` |
 | Which enemies appear in a level and where, who helps its boss, and its fruit | `config/levels/` |
@@ -60,7 +60,7 @@ The new language is then in the list that the game shows at its first start and 
 
 ## Built so far
 
-- **All 25 levels,** in the order of the story, from the war of the gods and demons to Ravana's last battle, each with its own boss fight. The way forward closes during a fight and opens when it is won. Fruit on the path gives back health. Whoever falls goes on after the last fight they won.
+- **All 25 levels,** in the order of the story, from the war of the gods and demons to Ravana's last battle, each with its own boss fight. The way forward closes during a fight and opens when it is won. Fruit on the path gives back health, and a fallen enemy drops some when the hero is nearly beaten. Whoever falls goes on after the last fight they won.
 - **Six heroes:** Rama and Lakshmana (swords, magic arrows), Hanuman (mace, giant form), Sita (thrown daggers, vines), Jambavan (paws, grabs and throws, falling rocks) and Jatayu (claws and kicks, feather storm).
 - **Two ways to play:** in story mode each level has its own hero, and the game remembers how far you are. In free play you choose the level and the hero, who stays until you choose another, after a fall or in the pause menu.
 - **Three languages:** English, Hindi and Tamil, chosen at the first start.

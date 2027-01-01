@@ -10,6 +10,10 @@ func test_project_config_is_valid() -> void:
 	check_equal(result.catalog.languages[&"en"].texts[&"characters.rama.name"], "Rama")
 
 
+func test_the_share_of_health_for_dropped_fruit_is_loaded() -> void:
+	check_near(_repository("res://config").load_all().catalog.balance.fruit_below_health_share, 0.33, 0.001)
+
+
 func test_changed_damage_is_loaded() -> void:
 	_copy_with("attacks/rama.json", "\"damage\": 8", "\"damage\": 21")
 	check_equal(_load_copy().catalog.attacks[&"rama_slash_1"].damage, 21.0)

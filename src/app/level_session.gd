@@ -107,7 +107,8 @@ func _add_scenery() -> void:
 
 
 func _add_run(factory: ActorFactory) -> void:
-	_run = LevelRun.new(_level, factory, _catalog.balance.fruit_health)
+	_run = LevelRun.new(_level, factory, _catalog.balance.fruit_health,
+		_catalog.balance.fruit_below_health_share)
 	add_child(_run)
 	_run.view_changed.connect(_camera.limit)
 	_run.boss_appeared.connect(_introduce_boss)
