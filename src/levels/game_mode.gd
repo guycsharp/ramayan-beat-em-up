@@ -4,7 +4,7 @@ class_name GameMode
 extends RefCounted
 
 
-## Whether the player picks a hero before each level.
+## Whether the player must pick a hero before the next level.
 @abstract func asks_for_hero() -> bool
 
 

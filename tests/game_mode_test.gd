@@ -15,6 +15,7 @@ func test_the_story_chooses_the_hero() -> void:
 
 func test_the_player_chooses_the_hero_in_free_play() -> void:
 	var mode := FreePlayMode.new()
+	check(mode.asks_for_hero(), "free play asks at first")
 	mode.choose(&"sita")
-	check(mode.asks_for_hero(), "free play asks")
+	check(not mode.asks_for_hero(), "the next level keeps the hero")
 	check_equal(mode.hero_for(_level), &"sita")
