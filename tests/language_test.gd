@@ -73,6 +73,28 @@ func test_a_misspelt_word_is_reported() -> void:
 	check_equal(result.errors.size(), 2)
 
 
+func test_the_languages_are_in_one_list_in_alphabetical_order() -> void:
+	var bengali := LanguageDefinition.new()
+	bengali.id = &"bn"
+	bengali.name = "বাংলা"
+	bengali.english_name = "Bengali"
+	_catalog.languages[bengali.id] = bengali
+	_languages.speak(&"hi")
+	var page := GameMenus.new(_catalog, SavedProgress.new()).languages()
+	var list := page.find_children("*", "OptionButton", true, false)[0] as OptionButton
+	var names: Array[String] = []
+	for index in list.item_count:
+		names.append(list.get_item_text(index))
+	check_equal(names, ["বাংলা (Bengali)", "English", "हिन्दी (Hindi)", "தமிழ் (Tamil)"] as Array[String])
+	check_equal(list.get_item_text(list.selected), "हिन्दी (Hindi)")
+	var chosen: Array[StringName] = []
+	page.chosen.connect(func(language: StringName) -> void: chosen.append(language))
+	list.item_selected.emit(3)
+	check_equal(chosen, [&"ta"] as Array[StringName])
+	page.free()
+	_languages.speak(&"en")
+
+
 func test_the_level_names_fit_their_buttons() -> void:
 	var room := ChoiceMenu.SMALL_BUTTON_SIZE.x - 2.0 * MenuStyle.BUTTON_END * 0.6
 	for id: StringName in _catalog.languages:

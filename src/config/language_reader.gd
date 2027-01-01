@@ -7,6 +7,7 @@ static func read(id: StringName, reader: FieldReader) -> LanguageDefinition:
 	var language := LanguageDefinition.new()
 	language.id = id
 	language.name = reader.text("name")
+	language.english_name = reader.text("english_name")
 	if reader.has("font"):
 		language.font = reader.text("font")
 	_collect(reader.section("texts"), "", language.texts)

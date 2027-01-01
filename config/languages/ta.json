@@ -1,5 +1,6 @@
 {
   "name": "தமிழ்",
+  "english_name": "Tamil",
   "font": "res://assets/fonts/NotoSansTamil-Bold.woff2",
   "texts": {
     "menu": {

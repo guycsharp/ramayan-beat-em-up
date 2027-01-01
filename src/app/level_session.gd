@@ -141,6 +141,9 @@ func _show_actor(actor: Actor) -> void:
 	actor.damaged.connect(func(amount: int) -> void:
 		DamageNumber.show_over(actor, amount)
 		_hit_pause.play())
+	actor.big_attack_began.connect(func(attack: AttackDefinition) -> void:
+		AttackWarning.show_for(actor, attack, _scenery.has_ground,
+			_catalog.models[actor.definition.model].stand_in.height))
 	actor.dodged.connect(func(direction: Vector2, _seconds: float) -> void:
 		DodgeDust.show_behind(actor, direction))
 	actor.sped_up.connect(func() -> void: RallySparks.show_over(actor))

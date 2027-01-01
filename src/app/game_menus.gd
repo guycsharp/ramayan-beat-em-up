@@ -93,15 +93,9 @@ func settings(focus := &"") -> SettingsMenu:
 		_progress.music_volume, _progress.effects_volume, _catalog.game.difficulty, focus)
 
 
-## Every language by its own name, for whoever cannot read the one that is spoken now. The line
-## below says in the language of the choice what is to be done.
-func languages() -> ChoiceMenu:
-	var choices: Array[MenuChoice] = []
-	for language: LanguageDefinition in _catalog.languages.values():
-		choices.append(MenuChoice.new(
-			language.id, language.name, language.texts.get(&"menu.choose_language", "")))
-	return ChoiceMenu.new(Texts.of(&"menu.choose_language"), "", choices,
-		StringName(TranslationServer.get_locale()))
+func languages() -> LanguageMenu:
+	return LanguageMenu.new(
+		_catalog.languages.values(), StringName(TranslationServer.get_locale()))
 
 
 func controls() -> ControlsPage:

@@ -53,10 +53,10 @@ With the game window in front, F5 reloads the config files without a restart. A 
 Each file in `config/languages/` is one language. The name of the file is the code of the language, such as `hi` for Hindi and `ta` for Tamil. To add one:
 
 1. Copy `en.json` to a file with the new code, such as `bn.json` for Bengali.
-2. Write the language's own name after `name`, and translate the texts. Leave words in braces, such as `{name}`, as they are. A text that is left out is shown in English.
+2. Write the language's own name after `name` and its English name after `english_name`, and translate the texts. Leave words in braces, such as `{name}`, as they are. A text that is left out is shown in English.
 3. The game's fonts have the letters of English, Hindi and Marathi. For other letters, put a font in `assets/fonts/` and name it after `font`, as in `ta.json`.
 
-The new language is then in the list that the game shows at its first start and under **Settings**. The tests check that no word or letter is missing.
+The new language is then, in the order of its `english_name`, in the list that the game shows at its first start and under **Settings**. The tests check that no word or letter is missing.
 
 ## Built so far
 

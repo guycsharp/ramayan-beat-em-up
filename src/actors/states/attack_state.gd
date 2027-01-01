@@ -15,6 +15,8 @@ func enter() -> void:
 	_continue_combo = false
 	_has_struck_out = false
 	actor.combat.start_attack(_attack)
+	if actor.is_boss and _attack.reaction == AttackDefinition.KNOCK_DOWN:
+		actor.big_attack_began.emit(_attack)
 	actor.show_animation(_attack.animation, _attack.duration_seconds)
 
 

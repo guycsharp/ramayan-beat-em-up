@@ -10,6 +10,7 @@ const BUTTON_CHOSEN := preload("res://assets/ui/menu/button_chosen.png")
 const DIVIDER := preload("res://assets/ui/menu/divider.png")
 const CARD := preload("res://assets/ui/menu/card.png")
 const CARD_CHOSEN := preload("res://assets/ui/menu/card_chosen.png")
+const OPEN_LIST := preload("res://assets/ui/menu/open_list.svg")
 const KNOB := preload("res://assets/ui/menu/knob.png")
 const KNOB_CHOSEN := preload("res://assets/ui/menu/knob_chosen.png")
 
@@ -72,7 +73,28 @@ static func panel() -> StyleBoxTexture:
 
 
 static func button(text: String, size: Vector2, font_size := BUTTON_FONT_SIZE) -> Button:
-	var result := Button.new()
+	return _dressed(Button.new(), text, size, font_size)
+
+
+## Looks like a button, and opens a list.
+static func drop_down(size: Vector2, font_size := BUTTON_FONT_SIZE) -> OptionButton:
+	var result := _dressed(OptionButton.new(), "", size, font_size) as OptionButton
+	result.fit_to_longest_item = false
+	result.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	result.add_theme_icon_override("arrow", OPEN_LIST)
+	result.add_theme_constant_override("arrow_margin", BUTTON_END)
+	var list := result.get_popup()
+	list.add_theme_font_override("font", TITLE_FONT)
+	list.add_theme_font_size_override("font_size", font_size)
+	list.add_theme_color_override("font_color", PALE)
+	list.add_theme_color_override("font_hover_color", DARK_RED)
+	list.add_theme_constant_override("v_separation", roundi(size.y - font_size * 1.5))
+	list.add_theme_stylebox_override("panel", bar_box(TROUGH))
+	list.add_theme_stylebox_override("hover", bar_box(GOLD))
+	return result
+
+
+static func _dressed(result: Button, text: String, size: Vector2, font_size: int) -> Button:
 	result.text = text
 	result.custom_minimum_size = size
 	result.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

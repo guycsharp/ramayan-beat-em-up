@@ -7,6 +7,8 @@ signal animation_requested(animation: StringName, seconds: float)
 ## direction is 1 for right and -1 for left.
 signal faced(direction: int)
 signal damaged(amount: int)
+## A boss begins an attack that knocks down, so that there is time to get out of its way.
+signal big_attack_began(attack: AttackDefinition)
 ## The moment an attack may land, whether or not it hits anyone.
 signal struck_out(attack: AttackDefinition)
 ## Hit by an attack rather than by magic.
