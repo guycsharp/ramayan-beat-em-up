@@ -58,6 +58,7 @@
       "confirm": "Go on, skip a scene",
       "menu": "Pause, go back",
       "move_keys": "{keys} or arrows",
+      "stick": "Left stick",
       "or": "or",
       "touch_move": "Left thumb, anywhere on the left",
       "touch_fight": "Attack, jump, dodge, magic",

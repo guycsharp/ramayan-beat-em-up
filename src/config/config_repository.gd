@@ -21,7 +21,8 @@ func load_all() -> ConfigResult:
 	var result := ConfigResult.new()
 	_load_game(result)
 	_load_balance(result)
-	_load_controls(result)
+	_load_controls("controls.json", "key", _is_key, result.catalog.controls, result)
+	_load_controls("gamepad.json", "button", _is_button, result.catalog.gamepad, result)
 	_load_sounds(result)
 	for file in _files_in("attacks"):
 		_load_attacks(file, result)
@@ -119,16 +120,28 @@ func _load_balance(result: ConfigResult) -> void:
 	reader.report_unknown_fields()
 
 
-func _load_controls(result: ConfigResult) -> void:
-	var reader := _read("controls.json", result.errors)
+func _is_key(key_name: String) -> bool:
+	return OS.find_keycode_from_string(key_name) != KEY_NONE
+
+
+func _is_button(button_name: String) -> bool:
+	return InputBindings.BUTTONS.has(button_name)
+
+
+## kind is what the names in the file stand for.
+func _load_controls(
+	file: String, kind: String, is_known: Callable,
+	controls: Dictionary[StringName, PackedStringArray], result: ConfigResult
+) -> void:
+	var reader := _read(file, result.errors)
 	if reader == null:
 		return
 	for action in ACTIONS:
-		var key_names := reader.text_list(action)
-		for key_name in key_names:
-			if OS.find_keycode_from_string(key_name) == KEY_NONE:
-				reader.report(action, "names \"%s\", which is not a key" % key_name)
-		result.catalog.controls[action] = key_names
+		var names := reader.text_list(action)
+		for name in names:
+			if not is_known.call(name):
+				reader.report(action, "names \"%s\", which is not a %s" % [name, kind])
+		controls[action] = names
 	reader.report_unknown_fields()
 
 

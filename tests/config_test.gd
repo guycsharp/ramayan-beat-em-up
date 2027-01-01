@@ -132,6 +132,11 @@ func test_unknown_key_is_reported() -> void:
 	_check_errors(["controls.json: jump names \"Spce\", which is not a key"])
 
 
+func test_unknown_gamepad_button_is_reported() -> void:
+	_copy_with("gamepad.json", "\"X\"", "\"Q\"")
+	_check_errors(["gamepad.json: attack names \"Q\", which is not a button"])
+
+
 func test_broken_json_names_the_file_and_line() -> void:
 	_copy_with("balance.json", "\"minimum_damage\": 1,", "\"minimum_damage\": 1")
 	var errors := _load_copy().errors

@@ -33,25 +33,21 @@ func _ready() -> void:
 	_sounds.set_music_volume(_progress.music_volume)
 	_sounds.set_effects_volume(_progress.effects_volume)
 	_load_config()
+	Input.joy_connection_changed.connect(_show_hint.unbind(2))
 
 
 ## A tap counts when the finger lifts, so that it cannot also press a button of the next menu.
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch and not event.is_pressed() and _next_step.is_valid():
 		_next_step.call()
-
-
-func _unhandled_key_input(event: InputEvent) -> void:
-	var key := event as InputEventKey
-	if not key.pressed or key.echo:
-		return
-	if OS.is_debug_build() and key.keycode == KEY_F5:
+	elif OS.is_debug_build() and event is InputEventKey and event.is_pressed() \
+			and (event as InputEventKey).keycode == KEY_F5:
 		_load_config()
 	elif _catalog == null:
 		return
-	elif key.is_action(&"menu"):
+	elif event.is_action_pressed(&"menu"):
 		_go_back()
-	elif _next_step.is_valid() and key.is_action(&"confirm"):
+	elif _next_step.is_valid() and event.is_action_pressed(&"confirm"):
 		_next_step.call()
 
 
@@ -71,7 +67,7 @@ func _load_config() -> void:
 		_catalog.game.difficulty = _progress.difficulty
 	_sounds.use(_catalog.sounds)
 	_menus = GameMenus.new(_catalog, _progress)
-	InputBindings.apply(_catalog.controls)
+	InputBindings.apply(_catalog.controls, _catalog.gamepad)
 	_show_hint()
 	_level_index = mini(_level_index, _catalog.campaign.size() - 1)
 	if _mode != null:
@@ -83,7 +79,9 @@ func _load_config() -> void:
 
 
 func _show_hint() -> void:
-	_overlay.show_controls(_catalog.controls, OS.is_debug_build())
+	if _catalog == null:
+		return
+	_overlay.show_controls(_catalog, OS.is_debug_build())
 
 
 func _show_start_menu(focus := &"") -> void:
@@ -404,4 +402,4 @@ func _level() -> LevelDefinition:
 func _how_to_confirm(by_touch: StringName, by_key: StringName) -> String:
 	if TouchControls.are_needed():
 		return Texts.of(by_touch)
-	return Texts.of(by_key, {"keys": Texts.any_of(_catalog.controls[&"confirm"])})
+	return Texts.of(by_key, {"keys": ControlNames.of_action(_catalog, &"confirm")})

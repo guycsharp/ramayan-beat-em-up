@@ -26,10 +26,10 @@ func _init() -> void:
 	add_child(_panel)
 
 
-func show_controls(controls: Dictionary[StringName, PackedStringArray], development: bool) -> void:
-	var keys := {"move": ControlNames.of_moving(controls)}
+func show_controls(catalog: DefinitionCatalog, development: bool) -> void:
+	var keys := {"move": ControlNames.of_moving(catalog)}
 	for action: StringName in [&"jump", &"attack", &"dodge", &"magic", &"menu"]:
-		keys[String(action)] = Texts.any_of(controls[action])
+		keys[String(action)] = ControlNames.of_action(catalog, action)
 	_hint.text = Texts.of(&"controls.hint", keys)
 	if development:
 		_hint.text += "    " + Texts.of(&"controls.reload", {"key": RELOAD_KEY})

@@ -105,8 +105,8 @@ func _how_to_move(move: StringName) -> String:
 	if TouchControls.are_needed():
 		return Texts.of(&"fight.practice", {"how": Texts.of(
 			&"controls.touch_move" if move == ActorState.WALK else &"controls.touch_fight_how")})
-	var keys := ControlNames.of_moving(_catalog.controls) if move == ActorState.WALK \
-		else ControlNames.of_action(_catalog.controls, move)
+	var keys := ControlNames.of_moving(_catalog) if move == ActorState.WALK \
+		else ControlNames.of_action(_catalog, move)
 	return "%s\n%s" % [Texts.of(&"fight.practice", {"how": keys}), _skip_hint()]
 
 
@@ -291,7 +291,7 @@ func _figures_for(scene: CutsceneDefinition, actors: Dictionary) -> Dictionary[S
 func _skip_hint() -> String:
 	if TouchControls.are_needed():
 		return Texts.of(&"fight.skip")
-	return Texts.of(&"fight.skip_key", {"keys": Texts.any_of(_catalog.controls[&"confirm"])})
+	return Texts.of(&"fight.skip_key", {"keys": ControlNames.of_action(_catalog, &"confirm")})
 
 
 func _introduce_boss(boss: Actor) -> void:

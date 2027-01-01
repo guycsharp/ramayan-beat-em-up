@@ -41,7 +41,7 @@ The settings are in `export_presets.cfg`: **Project > Export > Windows**, or `go
 | Colour and haze of the scenery | `config/lighting.json` |
 | The paintings of a place | Its folder in `assets/environments/`, made by the two scripts in `tools/scenery_paintings/` |
 | Where the paintings stand | The place's file in `src/presentation/scenery/`, such as `war_camp_scenery.gd` |
-| Keys | `config/controls.json` |
+| Keys, and the buttons of a gamepad | `config/controls.json`, `config/gamepad.json` |
 | The 3D model | Put `rama.glb` in `assets/models/`, or change `file` in `config/models/rama.json` |
 
 With the game window in front, F5 reloads the config files without a restart. A mistake in a file is shown on screen with the file and field to fix. A new model file needs a restart.
@@ -63,6 +63,7 @@ The new language is then, in the order of its `english_name`, in the list that t
 - **All 25 levels,** in the order of the story, from the war of the gods and demons to Ravana's last battle, each with its own boss fight. The way forward closes during a fight and opens when it is won. Fruit on the path gives back health, and a fallen enemy drops some when the hero is nearly beaten. Whoever falls goes on after the last fight they won.
 - **Six heroes:** Rama and Lakshmana (swords, magic arrows), Hanuman (mace, giant form), Sita (thrown daggers, vines), Jambavan (paws, grabs and throws, falling rocks) and Jatayu (claws and kicks, feather storm).
 - **Two ways to play:** in story mode each level has its own hero, and the game remembers how far you are. In free play you choose the level and the hero, who stays until you choose another, after a fall or in the pause menu.
+- **Gamepad:** works beside the keys, and its buttons are in `config/gamepad.json`.
 - **Practice:** the first level begins with each move once, for a player who has not done it before.
 - **Stars:** each level gives up to three: for winning, for never falling, and for having half of the health left. The list of levels shows the best result.
 - **Three languages:** English, Hindi and Tamil, chosen at the first start.
