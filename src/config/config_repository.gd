@@ -206,6 +206,8 @@ func _load_sounds(result: ConfigResult) -> void:
 	var sounds := result.catalog.sounds
 	sounds.effects_volume = reader.number("effects_volume", 0.0, 1.0)
 	sounds.music_volume = reader.number("music_volume", 0.0, 1.0)
+	sounds.voice_volume = reader.number("voice_volume", 0.0, 1.0)
+	sounds.voices = reader.text("voices")
 	sounds.menu_music = StringName(reader.text("menu_music"))
 	sounds.boss_music = StringName(reader.text("boss_music"))
 	var music := reader.section("music")

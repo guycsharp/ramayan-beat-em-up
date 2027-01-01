@@ -11,6 +11,8 @@ const BAR_COLOR := Color("#0b0d18")
 const FADE_SECONDS := 0.3
 ## The speaker's name is a little smaller than what is said.
 const SPEAKER_SHARE := 0.9
+## The silence after a spoken line.
+const BREATH_SECONDS := 0.4
 const SPEAKER_COLOR := Color("#ffd166")
 const SKIP_SIZE := 20
 const TOUCH_SKIP_SIZE := Vector2(190, 84)
@@ -23,7 +25,7 @@ var _sounds: SoundPlayer
 var _effects := Node3D.new()
 var _step := -1
 var _elapsed := 0.0
-## How long this step takes: as the scene says, or longer when its text needs it.
+## How long this step takes: as the scene says, or longer when its text or its voice needs it.
 var _seconds := 0.0
 var _letters_per_second: float
 ## Cues of this step that have not begun.
@@ -116,6 +118,8 @@ func _begin_next_step() -> void:
 		Texts.of(CharacterDefinition.name_key_of(step.speaker)) if _speaker.visible else "")
 	_text.text = Texts.of(step.text_key) if step.text_key != &"" else ""
 	_seconds = maxf(step.seconds, Texts.reading_seconds(_text.text, _letters_per_second))
+	if step.text_key != &"":
+		_seconds = maxf(_seconds, _sounds.speak(step.text_key) + BREATH_SECONDS)
 	if not step.look_at.is_empty():
 		var nodes: Array[Node3D] = []
 		for who in step.look_at:
@@ -126,6 +130,7 @@ func _begin_next_step() -> void:
 func _end() -> void:
 	_is_over = true
 	_waiting.clear()
+	_sounds.stop_speaking()
 	_camera.look_normally()
 	for figure: StageFigure in _figures.values():
 		figure.give_back(_ends_level)

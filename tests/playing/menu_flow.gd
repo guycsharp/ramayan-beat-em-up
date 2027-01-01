@@ -9,6 +9,7 @@ func play() -> void:
 	await _story()
 	await _questions()
 	await _comfort()
+	await _sound()
 	await _keys()
 
 
@@ -94,6 +95,19 @@ func _comfort() -> void:
 	await frames(3)
 	check(_page(ChoiceMenu) != null and paused, "the settings do not lead back")
 	main._resume()
+
+
+func _sound() -> void:
+	main._show_start_menu()
+	await frames(3)
+	await _choose(ChoiceMenu, GameMenus.SETTINGS)
+	await _choose(SettingsMenu, SettingsMenu.SOUND)
+	(_page(SoundMenu) as SoundMenu).voices_changed.emit(0.3)
+	await _choose(SoundMenu, SoundMenu.BACK)
+	var saved := SavedProgress.new(_file)
+	saved.load_from_disk()
+	check(is_equal_approx(saved.voice_volume, 0.3), "the volume of the voices is not saved")
+	check(_page(SettingsMenu) != null, "the sound page does not lead back")
 
 
 func _keys() -> void:

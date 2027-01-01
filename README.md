@@ -38,6 +38,7 @@ To see the phone's screens on a computer: `godot --path . --resolution 1600x720 
 | Which enemies appear in a level and where, who helps its boss, and its fruit | `config/levels/` |
 | Volume, and the file behind each sound and piece of music | `config/sounds.json`; `music` in `config/levels/` picks the piece |
 | The sounds themselves | Put your own file in `assets/audio/`, or change `tools/sounds/make_sounds.py` |
+| The spoken lines of the scenes | `assets/audio/voices/` has one file for each line in each language. A line without a file is only shown as text |
 | How many enemies fight at the same time, and a title for a wave | `at_once` and `title` of a wave in `config/levels/`; the title's words are in `config/languages/` |
 | How a thrown torch, mace or arrow looks | Its scene in `assets/projectiles/` |
 | Which levels are played, in order | `config/campaign.json`; a level that is not in it is kept but not played |

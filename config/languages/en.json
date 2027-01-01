@@ -40,8 +40,10 @@
       "power": "{name}: {meaning}"
     },
     "settings": {
+      "sound": "Sound",
       "music": "Music",
       "effects": "Action sounds",
+      "voices": "Voices",
       "language": "Language: {language}",
       "vibration": "Vibration: {state}",
       "comfort": "Comfort",

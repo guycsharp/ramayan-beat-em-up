@@ -41,8 +41,10 @@
       "power": "{name}: {meaning}"
     },
     "settings": {
+      "sound": "ஒலி",
       "music": "இசை",
       "effects": "ஒலிகள்",
+      "voices": "குரல்கள்",
       "language": "மொழி: {language}",
       "vibration": "அதிர்வு: {state}",
       "comfort": "வசதி",

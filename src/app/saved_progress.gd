@@ -23,6 +23,7 @@ var difficulty: StringName
 ## From 0 to 1, of the loudness set in config/sounds.json.
 var music_volume := 1.0
 var effects_volume := 1.0
+var voice_volume := 1.0
 ## Whether a phone may vibrate.
 var vibrates := true
 var shakes := true
@@ -65,6 +66,7 @@ func load_from_disk() -> void:
 	has_large_text = data.get("has_large_text", false) == true
 	music_volume = _share(data.get("music_volume"))
 	effects_volume = _share(data.get("effects_volume"))
+	voice_volume = _share(data.get("voice_volume"))
 
 
 func save() -> void:
@@ -78,6 +80,7 @@ func save() -> void:
 		"stars": stars, "vibrates": vibrates, "touch": touch.to_data(), "keys": keys, "buttons": buttons,
 		 "shakes": shakes, "has_large_text": has_large_text,
 		 "music_volume": music_volume, "effects_volume": effects_volume,
+		"voice_volume": voice_volume,
 	}, "  "))
 
 
