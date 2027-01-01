@@ -10,6 +10,10 @@ A side-scrolling fighter in 3D, built in Godot 4.8.
 
 Move with W A S D or the arrow keys, jump with Space, attack with J, and use magic with K when the bar under the health is full. Press J repeatedly for a combo. L or Shift dodges: a quick jump the way you point, or backwards, during which nobody can hit you.
 
+## Make the Windows game
+
+The settings are in `export_presets.cfg`: **Project > Export > Windows**, or `godot --headless --path . --export-release Windows build/Ramayan/Ramayan.exe`. Godot needs its Windows export templates for this. `Ramayan.exe` and `Ramayan.pck` must stay in the same folder.
+
 ## Change things
 
 | To change | Edit |
