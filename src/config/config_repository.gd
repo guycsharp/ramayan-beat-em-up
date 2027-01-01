@@ -26,7 +26,8 @@ func load_all() -> ConfigResult:
 	var result := ConfigResult.new()
 	_load_game(result)
 	_load_balance(result)
-	_load_controls(result)
+	_load_controls("controls.json", "key", _is_key, result.catalog.controls, result)
+	_load_controls("gamepad.json", "button", _is_button, result.catalog.gamepad, result)
 	_load_touch_layout(result)
 	_load_graphics(result)
 	_load_screen_sizes(result)
@@ -87,6 +88,8 @@ func _load_balance(result: ConfigResult) -> void:
 	balance.combo_window_seconds = combat.number("combo_window_seconds")
 	balance.hit_pause_seconds = combat.number("hit_pause_seconds")
 	balance.fruit_health = combat.number("fruit_health")
+	balance.fruit_below_health_share = combat.number("fruit_below_health_share", 0.0, 1.0)
+	balance.star_health_share = combat.number("star_health_share", 0.0, 1.0)
 	combat.report_unknown_fields()
 	var magic := reader.section("magic")
 	balance.magic.full_charge = magic.number("full_charge", 1.0)
@@ -125,16 +128,28 @@ func _load_balance(result: ConfigResult) -> void:
 	reader.report_unknown_fields()
 
 
-func _load_controls(result: ConfigResult) -> void:
-	var reader := _read("controls.json", result.errors)
+func _is_key(key_name: String) -> bool:
+	return OS.find_keycode_from_string(key_name) != KEY_NONE
+
+
+func _is_button(button_name: String) -> bool:
+	return InputBindings.BUTTONS.has(button_name)
+
+
+## kind is what the names in the file stand for.
+func _load_controls(
+	file: String, kind: String, is_known: Callable,
+	controls: Dictionary[StringName, PackedStringArray], result: ConfigResult
+) -> void:
+	var reader := _read(file, result.errors)
 	if reader == null:
 		return
 	for action in ACTIONS:
-		var key_names := reader.text_list(action)
-		for key_name in key_names:
-			if OS.find_keycode_from_string(key_name) == KEY_NONE:
-				reader.report(action, "names \"%s\", which is not a key" % key_name)
-		result.catalog.controls[action] = key_names
+		var names := reader.text_list(action)
+		for name in names:
+			if not is_known.call(name):
+				reader.report(action, "names \"%s\", which is not a %s" % [name, kind])
+		controls[action] = names
 	reader.report_unknown_fields()
 
 
@@ -339,6 +354,10 @@ func _load_character(file: String, result: ConfigResult) -> void:
 	stats.report_unknown_fields()
 	for attack_id in reader.text_list("combo"):
 		character.combo.append(StringName(attack_id))
+	if reader.has("heavy_attack"):
+		character.heavy_attack = StringName(reader.text("heavy_attack"))
+	if reader.has("jump_attack"):
+		character.jump_attack = StringName(reader.text("jump_attack"))
 	for magic_id in reader.text_list("magic"):
 		character.magic.append(StringName(magic_id))
 	if reader.has("fury"):

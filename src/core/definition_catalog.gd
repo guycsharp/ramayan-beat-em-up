@@ -21,6 +21,8 @@ var languages: Dictionary[StringName, LanguageDefinition] = {}
 var campaign: Array[StringName] = []
 ## Input action to the names of the keys that trigger it.
 var controls: Dictionary[StringName, PackedStringArray] = {}
+## The same for the buttons of a gamepad.
+var gamepad: Dictionary[StringName, PackedStringArray] = {}
 var touch_layout := TouchLayoutDefinition.new()
 ## Kind of device, computer or phone, to how the game is drawn on it.
 var graphics: Dictionary[StringName, GraphicsDefinition] = {}

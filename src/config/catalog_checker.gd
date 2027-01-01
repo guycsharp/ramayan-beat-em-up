@@ -182,6 +182,9 @@ static func _check_character(character: CharacterDefinition, result: ConfigResul
 	var attacks := character.combo.duplicate()
 	if character.fury != null:
 		attacks.append_array(character.fury.combo)
+	for single in [character.heavy_attack, character.jump_attack]:
+		if single != &"":
+			attacks.append(single)
 	for attack_id in attacks:
 		if catalog.attacks.has(attack_id):
 			needed.append(catalog.attacks[attack_id].animation)
@@ -200,7 +203,11 @@ static func _check_character(character: CharacterDefinition, result: ConfigResul
 		result.errors.append("%s: model names \"%s\", which is not in config/models"
 			% [file, character.model])
 		return
+	var checked: Dictionary[StringName, bool] = {}
 	for animation in needed:
+		if checked.has(animation):
+			continue
+		checked[animation] = true
 		if not catalog.models[character.model].animations.has(animation):
 			result.errors.append("models/%s.json: animations has no \"%s\", which %s needs"
 				% [character.model, animation, character.id])

@@ -21,7 +21,7 @@ func _init() -> void:
 
 
 func _new_run() -> LevelRun:
-	var run := LevelRun.new(_level, ActorFactory.new(_battle, ControllerTypes.creators()), 40.0)
+	var run := LevelRun.new(_level, ActorFactory.new(_battle, ControllerTypes.creators()), 40.0, 0.33)
 	run.hero_spawned.connect(func(hero: Actor) -> void: _hero = hero)
 	return run
 
@@ -106,6 +106,33 @@ func test_another_try_begins_where_the_last_fight_was_won() -> void:
 	_run = again
 	_go_to(_level.encounters[1].at_metres)
 	check(not _enemies().is_empty(), "the second fight did not begin")
+	_run.free()
+
+
+func test_a_fallen_enemy_drops_fruit_only_for_a_hero_who_is_nearly_beaten() -> void:
+	var dropped: Array[Fruit] = []
+	_run.fruit_placed.connect(func(fruit: Fruit) -> void: dropped.append(fruit))
+	_go_to(_level.encounters[0].at_metres)
+	_hero.health.current = 34
+	_kill(_enemies()[0])
+	check_equal(dropped.size(), 0)
+	_hero.health.current = 33
+	var last := _enemies()[0]
+	last.position = Vector3(_hero.position.x + 2.0, 0.0, 0.5)
+	_kill(last)
+	check_equal(dropped.size(), 1)
+	if not dropped.is_empty():
+		check_equal(dropped[0].position, last.position)
+	_run.free()
+
+
+func test_only_one_dropped_fruit_lies_there_at_a_time() -> void:
+	var dropped: Array[Fruit] = []
+	_run.fruit_placed.connect(func(fruit: Fruit) -> void: dropped.append(fruit))
+	_go_to(_level.encounters[0].at_metres)
+	_hero.health.current = 10
+	_beat_enemies()
+	check_equal(dropped.size(), 1)
 	_run.free()
 
 

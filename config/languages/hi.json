@@ -1,5 +1,6 @@
 {
   "name": "हिन्दी",
+  "english_name": "Hindi",
   "texts": {
     "menu": {
       "title": "रामायण",
@@ -57,6 +58,7 @@
       "confirm": "आगे बढ़ना, दृश्य छोड़ना",
       "menu": "विराम, वापस",
       "move_keys": "{keys} या तीर",
+      "stick": "बायीं स्टिक",
       "or": "या",
       "touch_move": "बायाँ अँगूठा, बाईं ओर कहीं भी",
       "touch_fight": "वार, कूद, बचाव, शक्ति",
@@ -74,6 +76,8 @@
     },
     "fight": {
       "go": "आगे बढ़ो!",
+      "practice": "आज़माएँ: {how}",
+      "practised": "शाबाश!",
       "magic_ready": "दिव्य शक्ति!",
       "victory": "विजय!",
       "complete": "{level}: पूरा हुआ।",

@@ -31,6 +31,10 @@ const SECONDS_BEFORE_WINNING := 1.5
 var _level: LevelDefinition
 var _factory: ActorFactory
 var _fruit_health: float
+## A fallen enemy drops fruit for a hero with this share of their health or less.
+var _fruit_below_share: float
+## The fruit an enemy dropped last.
+var _dropped: Fruit
 var _hero: Actor
 var _enemies: Array[Actor] = []
 ## Those who come in when others have fallen.
@@ -42,14 +46,19 @@ var _view_left := HALF_VIEW
 var _fight_center := 0.0
 var _seconds_since_cleared := 0.0
 var _finished := false
+## While the hero practises, no fight begins.
+var _is_held := false
 
 
 static func walkable_area(level: LevelDefinition) -> Rect2:
 	return Rect2(0.0, LANE_FAR, level.length_metres, LANE_NEAR - LANE_FAR)
 
 
-func _init(level: LevelDefinition, factory: ActorFactory, fruit_health: float) -> void:
+func _init(
+	level: LevelDefinition, factory: ActorFactory, fruit_health: float, fruit_below_share := 0.0
+) -> void:
 	_fruit_health = fruit_health
+	_fruit_below_share = fruit_below_share
 	_level = level
 	_factory = factory
 
@@ -74,6 +83,17 @@ func fights_won() -> int:
 	return _next_encounter if _enemies.is_empty() else _next_encounter - 1
 
 
+## Keeps the hero before the first fight until release() is called.
+func hold() -> void:
+	_is_held = true
+	_limit(_hero, _view_left - HALF_VIEW, _level.encounters[_next_encounter].at_metres)
+
+
+func release() -> void:
+	_is_held = false
+	_open_path()
+
+
 func _physics_process(delta: float) -> void:
 	advance(delta)
 
@@ -81,7 +101,7 @@ func _physics_process(delta: float) -> void:
 func advance(delta: float) -> void:
 	if _finished or not _hero.health.is_alive():
 		return
-	if not _enemies.is_empty():
+	if _is_held or not _enemies.is_empty():
 		return
 	if _next_encounter < _level.encounters.size():
 		if _hero.position.x >= _level.encounters[_next_encounter].at_metres:
@@ -96,10 +116,25 @@ func _place_fruit() -> void:
 	for place in _level.fruit:
 		if place < _hero.position.x:
 			continue
-		var fruit := Fruit.new(_hero, _fruit_health)
-		fruit.position = Vector3(place, 0.0, 0.0)
-		add_child(fruit)
-		fruit_placed.emit(fruit)
+		_add_fruit(Vector3(place, 0.0, 0.0))
+
+
+func _add_fruit(place: Vector3) -> Fruit:
+	var fruit := Fruit.new(_hero, _fruit_health)
+	fruit.position = place
+	add_child(fruit)
+	fruit_placed.emit(fruit)
+	return fruit
+
+
+## One at a time, so that magic on a crowd does not leave a heap of them.
+func _drop_fruit(enemy: Actor) -> void:
+	var share := _hero.health.current / float(_hero.health.maximum)
+	if not _hero.health.is_alive() or share > _fruit_below_share or is_instance_valid(_dropped):
+		return
+	var bounds := _hero.movement.bounds
+	_dropped = _add_fruit(Vector3(
+		clampf(enemy.position.x, bounds.position.x, bounds.end.x), 0.0, enemy.position.z))
 
 
 func _begin(encounter: EncounterDefinition) -> void:
@@ -165,6 +200,7 @@ func _change_boss(beaten: Actor, encounter: EncounterDefinition) -> void:
 
 
 func _on_enemy_died(enemy: Actor) -> void:
+	_drop_fruit(enemy)
 	_enemies.erase(enemy)
 	if not _waiting.is_empty():
 		_spawn_next(0)

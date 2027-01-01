@@ -57,6 +57,37 @@ func test_a_long_body_can_be_hit_at_its_head() -> void:
 	_free_actors()
 
 
+func test_a_boss_warns_before_a_big_attack_only() -> void:
+	var warned: Array[StringName] = []
+	_boss.big_attack_began.connect(func(attack: AttackDefinition) -> void: warned.append(attack.id))
+	_boss.is_boss = true
+	var strike := Intent.new()
+	strike.attack = true
+	# A small swing, then the stamp, each broken off after its first moment.
+	for attack in 2:
+		_boss.advance(strike, 0.01)
+		_boss.advance(Intent.new(), 5.0)
+	check_equal(warned, [&"kumbhakarna_stamp"] as Array[StringName])
+	_free_actors()
+
+
+func test_the_warning_goes_when_the_attack_lands_or_is_broken_off() -> void:
+	var stamp := _catalog.attacks[&"kumbhakarna_stamp"]
+	var warning := AttackWarning.new(_boss, stamp, true)
+	_boss.state_name = ActorState.ATTACK
+	warning.advance(stamp.hit_from_seconds - 0.1)
+	check(not warning.is_queued_for_deletion(), "the warning went too early")
+	warning.advance(0.2)
+	check(warning.is_queued_for_deletion(), "the warning stayed after the blow")
+	warning.free()
+	var broken_off := AttackWarning.new(_boss, stamp, true)
+	_boss.state_name = ActorState.HURT
+	broken_off.advance(0.1)
+	check(broken_off.is_queued_for_deletion(), "the warning stayed without an attack")
+	broken_off.free()
+	_free_actors()
+
+
 func test_a_boss_grows_furious_once() -> void:
 	var count := [0]
 	_boss.enraged.connect(func() -> void: count[0] += 1)

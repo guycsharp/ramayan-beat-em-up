@@ -32,7 +32,7 @@ To see the phone's screens on a computer: `godot --path . --resolution 1600x720 
 | What a boss does when badly hurt | `fury` in `config/characters/` |
 | Who gives up or flees instead of dying, and who hides until you are near | `on_defeat` and `unseen_beyond_metres` in `config/characters/` |
 | How far a long body can be hit in front and behind | `body_metres` in `config/characters/` |
-| Gravity, combo timing, knockdown time, how far and how often a hero can dodge, how long texts can be read, what fruit gives, what each difficulty does | `config/balance.json` |
+| Gravity, combo timing, knockdown time, how far and how often a hero can dodge, how long texts can be read, what fruit gives and when an enemy drops it, what each difficulty does | `config/balance.json` |
 | Playable heroes, the first difficulty and the ending | `config/game.json` |
 | Who plays a level in story mode | `story_hero` in its file in `config/levels/` |
 | Which enemies appear in a level and where, who helps its boss, and its fruit | `config/levels/` |
@@ -46,7 +46,7 @@ To see the phone's screens on a computer: `godot --path . --resolution 1600x720 
 | Colour and haze of the scenery | `config/lighting.json` |
 | The paintings of a place | Its folder in `assets/environments/`, made by the two scripts in `tools/scenery_paintings/` |
 | Where the paintings stand | The place's file in `src/presentation/scenery/`, such as `war_camp_scenery.gd` |
-| Keys | `config/controls.json` |
+| Keys, and the buttons of a gamepad | `config/controls.json`, `config/gamepad.json` |
 | Place, size, colour and picture of the buttons on a phone's screen | `config/touch_controls.json` |
 | Size of the menus' buttons and text, and of the text in cutscenes, on a computer and on a phone | `config/screen_sizes.json` |
 | How finely the game is drawn on a computer and on a phone; a lower `sharpness` makes a slow phone faster | `config/graphics.json` |
@@ -61,16 +61,19 @@ With the game window in front, F5 reloads the config files without a restart. A 
 Each file in `config/languages/` is one language. The name of the file is the code of the language, such as `hi` for Hindi and `ta` for Tamil. To add one:
 
 1. Copy `en.json` to a file with the new code, such as `bn.json` for Bengali.
-2. Write the language's own name after `name`, and translate the texts. Leave words in braces, such as `{name}`, as they are. A text that is left out is shown in English.
+2. Write the language's own name after `name` and its English name after `english_name`, and translate the texts. Leave words in braces, such as `{name}`, as they are. A text that is left out is shown in English.
 3. The game's fonts have the letters of English, Hindi and Marathi. For other letters, put a font in `assets/fonts/` and name it after `font`, as in `ta.json`.
 
-The new language is then in the list that the game shows at its first start and under **Settings**. The tests check that no word or letter is missing.
+The new language is then, in the order of its `english_name`, in the list that the game shows at its first start and under **Settings**. The tests check that no word or letter is missing.
 
 ## Built so far
 
-- **All 25 levels,** in the order of the story, from the war of the gods and demons to Ravana's last battle, each with its own boss fight. The way forward closes during a fight and opens when it is won. Fruit on the path gives back health. Whoever falls goes on after the last fight they won.
+- **All 25 levels,** in the order of the story, from the war of the gods and demons to Ravana's last battle, each with its own boss fight. The way forward closes during a fight and opens when it is won. Fruit on the path gives back health, and a fallen enemy drops some when the hero is nearly beaten. Whoever falls goes on after the last fight they won.
 - **Six heroes:** Rama and Lakshmana (swords, magic arrows), Hanuman (mace, giant form), Sita (thrown daggers, vines), Jambavan (paws, grabs and throws, falling rocks) and Jatayu (claws and kicks, feather storm).
 - **Two ways to play:** in story mode each level has its own hero, and the game remembers how far you are. In free play you choose the level and the hero, who stays until you choose another, after a fall or in the pause menu.
+- **Gamepad:** works beside the keys, and its buttons are in `config/gamepad.json`.
+- **Practice:** the first level begins with each move once, for a player who has not done it before.
+- **Stars:** each level gives up to three: for winning, for never falling, and for having half of the health left. The list of levels shows the best result.
 - **Three languages:** English, Hindi and Tamil, chosen at the first start.
 - **Menus:** language, difficulty and sound are in the start menu. Escape pauses a level.
 - **Phones:** a stick and buttons are drawn on the screen of a device with touch.
@@ -93,3 +96,5 @@ Progress is kept in `progress.json` in the game's user folder (in Godot: **Proje
 | `tests` | Automated tests |
 
 Run the tests with `godot --headless --path . --script res://tests/run_tests.gd`. Names of test files after `--`, such as `-- level_test`, run only those.
+
+`godot --headless --path . --script res://tests/playing/run_all.gd` starts the whole game and plays it: the menus, a gamepad, all 25 levels, and every page in every language. One of them alone: `godot --headless --fixed-fps 60 --path . --script res://tests/playing/play_level.gd -- 3`.

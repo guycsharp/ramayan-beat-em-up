@@ -20,6 +20,8 @@ var _back := Callable()
 ## Empty until the player has chosen one in the start menu.
 var _mode: GameMode
 var _level_index := 0
+## Whether the hero has fallen since the level was begun.
+var _has_fallen := false
 ## What the confirm key does while a finished level waits for it.
 var _next_step := Callable()
 ## Until this time a tap does not count for the next step.
@@ -35,6 +37,7 @@ func _ready() -> void:
 	_sounds.set_music_volume(_progress.music_volume)
 	_sounds.set_effects_volume(_progress.effects_volume)
 	_load_config()
+	Input.joy_connection_changed.connect(_show_hint.unbind(2))
 
 
 ## What a phone tells the game: its back button, and that the player has gone to another app.
@@ -58,19 +61,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if (event is InputEventScreenTouch and not event.is_pressed() and _next_step.is_valid()
 			and Time.get_ticks_msec() >= _taps_from_msec):
 		_next_step.call()
-
-
-func _unhandled_key_input(event: InputEvent) -> void:
-	var key := event as InputEventKey
-	if not key.pressed or key.echo:
-		return
-	if OS.is_debug_build() and key.keycode == KEY_F5:
+	elif OS.is_debug_build() and event is InputEventKey and event.is_pressed() \
+			and (event as InputEventKey).keycode == KEY_F5:
 		_load_config()
 	elif _catalog == null:
 		return
-	elif key.is_action(&"menu"):
+	elif event.is_action_pressed(&"menu"):
 		_go_back()
-	elif _next_step.is_valid() and key.is_action(&"confirm"):
+	elif _next_step.is_valid() and event.is_action_pressed(&"confirm"):
 		_next_step.call()
 
 
@@ -90,7 +88,7 @@ func _load_config() -> void:
 		_catalog.game.difficulty = _progress.difficulty
 	_sounds.use(_catalog.sounds)
 	_menus = GameMenus.new(_catalog, _progress)
-	InputBindings.apply(_catalog.controls)
+	InputBindings.apply(_catalog.controls, _catalog.gamepad)
 	GraphicsSettings.apply(_catalog.graphics, get_viewport())
 	_show_hint()
 	_level_index = mini(_level_index, _catalog.campaign.size() - 1)
@@ -103,7 +101,9 @@ func _load_config() -> void:
 
 
 func _show_hint() -> void:
-	_overlay.show_controls(_catalog.controls, OS.is_debug_build())
+	if _catalog == null:
+		return
+	_overlay.show_controls(_catalog, OS.is_debug_build())
 
 
 func _show_start_menu(focus := &"") -> void:
@@ -265,8 +265,13 @@ func _show_hero_menu(back: Callable, fights_won := 0) -> void:
 
 ## fights_won is how far the hero came in an earlier try.
 func _start_level(fights_won := 0) -> void:
+	_has_fallen = _has_fallen and fights_won > 0
 	var hero := _mode.hero_for(_level())
-	var session := LevelSession.new(_catalog, _level(), hero, _sounds, fights_won)
+	var session := LevelSession.new(_catalog, _level(), hero, _sounds, fights_won,
+		_level_index == 0 and not _progress.has_practised)
+	session.practised.connect(func() -> void:
+		_progress.has_practised = true
+		_progress.save())
 	session.pause_wanted.connect(_pause)
 	session.won.connect(_on_won.bind(session))
 	session.lost.connect(_on_lost.bind(session, hero))
@@ -276,6 +281,10 @@ func _start_level(fights_won := 0) -> void:
 func _on_won(session: LevelSession) -> void:
 	_let_taps_wait()
 	var finished := _level()
+	var stars := LevelStars.earned(
+		_has_fallen, session.health_share(), _catalog.balance.star_health_share)
+	_progress.keep_stars(finished.id, stars)
+	_progress.save()
 	if _level_index < _catalog.campaign.size() - 1:
 		_level_index += 1
 		_next_step = _open_level
@@ -286,6 +295,7 @@ func _on_won(session: LevelSession) -> void:
 	_sounds.play(SoundDefinition.VICTORY)
 	session.announce(finished.victory, "%s\n%s" % [
 		finished.outro, _how_to_confirm(&"fight.tap_to_go_on", &"fight.key_to_go_on")])
+	session.show_stars(stars)
 
 
 func _let_taps_wait() -> void:
@@ -294,6 +304,7 @@ func _let_taps_wait() -> void:
 
 func _on_lost(session: LevelSession, hero: StringName) -> void:
 	_let_taps_wait()
+	_has_fallen = true
 	var fights_won := session.fights_won()
 	_next_step = _start_level.bind(fights_won)
 	if not _mode.is_story():
@@ -425,4 +436,4 @@ func _level() -> LevelDefinition:
 func _how_to_confirm(by_touch: StringName, by_key: StringName) -> String:
 	if TouchControls.are_needed():
 		return Texts.of(by_touch)
-	return Texts.of(by_key, {"keys": Texts.any_of(_catalog.controls[&"confirm"])})
+	return Texts.of(by_key, {"keys": ControlNames.of_action(_catalog, &"confirm")})

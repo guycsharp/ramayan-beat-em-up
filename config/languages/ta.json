@@ -1,5 +1,6 @@
 {
   "name": "தமிழ்",
+  "english_name": "Tamil",
   "font": "res://assets/fonts/NotoSansTamil-Bold.woff2",
   "texts": {
     "menu": {
@@ -58,6 +59,7 @@
       "confirm": "தொடர், காட்சியைத் தவிர்",
       "menu": "நிறுத்து, பின்செல்",
       "move_keys": "{keys}, அம்புகள்",
+      "stick": "இடது குச்சி",
       "or": "அல்லது",
       "touch_move": "இடது கட்டைவிரல், இடப்பக்கம் எங்கும்",
       "touch_fight": "தாக்கு, குதி, விலகு, சக்தி",
@@ -75,6 +77,8 @@
     },
     "fight": {
       "go": "முன்னேறு!",
+      "practice": "முயன்று பாருங்கள்: {how}",
+      "practised": "அருமை!",
       "magic_ready": "தெய்வ சக்தி!",
       "victory": "வெற்றி!",
       "complete": "{level}: முடிந்தது.",

@@ -78,6 +78,7 @@ func levels() -> ChoiceMenu:
 		choices.append(MenuChoice.new(
 			level.id, Texts.of(
 				&"menu.level_in_list", {"number": index + 1, "name": level.display_name}), level.intro))
+		choices[-1].stars = _progress.stars_of(level.id)
 	return _with_way_back(ChoiceMenu.new(
 		_sizes, Texts.of(&"menu.choose_level"), "", choices, _progress.free_level, true))
 
@@ -99,15 +100,9 @@ func settings(focus := &"") -> SettingsMenu:
 		_progress.music_volume, _progress.effects_volume, _catalog.game.difficulty, focus)
 
 
-## Every language by its own name, for whoever cannot read the one that is spoken now. The line
-## below says in the language of the choice what is to be done.
-func languages() -> ChoiceMenu:
-	var choices: Array[MenuChoice] = []
-	for language: LanguageDefinition in _catalog.languages.values():
-		choices.append(MenuChoice.new(
-			language.id, language.name, language.texts.get(&"menu.choose_language", "")))
-	return ChoiceMenu.new(_sizes, Texts.of(&"menu.choose_language"), "", choices,
-		StringName(TranslationServer.get_locale()))
+func languages() -> LanguageMenu:
+	return LanguageMenu.new(
+		_sizes, _catalog.languages.values(), StringName(TranslationServer.get_locale()))
 
 
 func controls() -> ControlsPage:
@@ -119,14 +114,11 @@ func controls() -> ControlsPage:
 			Texts.of(&"controls.touch_pause"): Texts.of(&"controls.touch_pause_how"),
 		}
 		return ControlsPage.new(_sizes, rows)
-	var keys := _catalog.controls
-	var letters := PackedStringArray()
-	for action: StringName in [&"move_away", &"move_left", &"move_closer", &"move_right"]:
-		letters.append(keys[action][0] if not keys[action].is_empty() else "-")
-	rows[Texts.of(&"controls.move")] = Texts.of(
-		&"controls.move_keys", {"keys": " ".join(letters)})
+	var moving := ControlNames.of_moving(_catalog)
+	rows[Texts.of(&"controls.move")] = moving if ControlNames.has_gamepad() \
+		else Texts.of(&"controls.move_keys", {"keys": moving})
 	for action in ACTION_NAMES:
-		rows[Texts.of(ACTION_NAMES[action])] = Texts.any_of(keys[action])
+		rows[Texts.of(ACTION_NAMES[action])] = ControlNames.of_action(_catalog, action)
 	return ControlsPage.new(_sizes, rows)
 
 

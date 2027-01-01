@@ -1,0 +1,12 @@
+{
+  "move_left": ["D-pad left"],
+  "move_right": ["D-pad right"],
+  "move_away": ["D-pad up"],
+  "move_closer": ["D-pad down"],
+  "jump": ["A"],
+  "attack": ["X"],
+  "dodge": ["B"],
+  "magic": ["Y"],
+  "confirm": ["RB"],
+  "menu": ["Start"]
+}

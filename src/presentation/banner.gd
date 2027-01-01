@@ -5,6 +5,7 @@ extends CanvasLayer
 const FADE_SECONDS := 0.4
 const TOP := 170
 const TITLE_SIZE := 72
+const STAR_SIZE := 64.0
 ## Longer texts go on in a second line.
 const SUBTITLE_WIDTH := 1060.0
 ## Below the feet of the fighters, for text that is shown while the fight goes on.
@@ -43,6 +44,11 @@ func _init() -> void:
 func announce(title: String, subtitle: String, seconds := 0.0) -> void:
 	_place(0.0, TOP, TITLE_SIZE)
 	_show(title, subtitle, seconds)
+
+
+## Under the last words of a won level.
+func show_stars(earned: int) -> void:
+	_center.add_child(StarRow.new(earned, STAR_SIZE))
 
 
 func announce_in_fight(title: String, subtitle: String, seconds: float) -> void:

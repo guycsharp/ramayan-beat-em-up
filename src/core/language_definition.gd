@@ -8,6 +8,8 @@ const FALLBACK := &"en"
 var id: StringName
 ## What the language calls itself.
 var name: String
+## Puts the languages in order, and helps whoever cannot read their letters.
+var english_name: String
 ## Needed only for letters that the game's own fonts do not have.
 var font := ""
 ## The words by their key, such as "menu.back".

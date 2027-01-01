@@ -7,6 +7,8 @@ signal animation_requested(animation: StringName, seconds: float)
 ## direction is 1 for right and -1 for left.
 signal faced(direction: int)
 signal damaged(amount: int)
+## A boss begins an attack that knocks down, so that there is time to get out of its way.
+signal big_attack_began(attack: AttackDefinition)
 ## The moment an attack may land, whether or not it hits anyone.
 signal struck_out(attack: AttackDefinition)
 ## Hit by an attack rather than by magic.
@@ -34,6 +36,9 @@ var movement: MovementComponent
 var health: HealthComponent
 var combat: CombatComponent
 var combo: ComboTracker
+## Null for someone without.
+var heavy_attack: AttackDefinition
+var jump_attack: AttackDefinition
 var magic: MagicCharge
 ## Magic fells everyone but a boss.
 var is_boss := false
@@ -64,6 +69,8 @@ func setup(character: CharacterDefinition, battle: Battle, controller: Controlle
 	var is_hero := character.team == CharacterDefinition.HEROES
 	combo = ComboTracker.new(
 		battle.catalog.attacks_named(character.combo), balance.combo_window_seconds if is_hero else INF)
+	heavy_attack = battle.catalog.attacks.get(character.heavy_attack)
+	jump_attack = battle.catalog.attacks.get(character.jump_attack)
 	magic = MagicCharge.new(battle.catalog.magic_for(character), balance.magic)
 	_states = {
 		ActorState.IDLE: IdleState.new(self),

@@ -10,6 +10,10 @@ const DESCRIPTION_HEIGHT := 60.0
 const LOW_DESCRIPTION_HEIGHT := 36.0
 ## How far the corners of the frame reach into the page.
 const ORNAMENT_HEIGHT := 34.0
+## Of the stars, as a share of the size of the text.
+const STAR_SHARE := 1.1
+## How far the stars hang out of the button, so that they leave its words free.
+const STARS_BELOW := 7.0
 
 var _description := _centred("", 21, MenuStyle.FAINT)
 
@@ -92,5 +96,11 @@ func _button(
 	button.mouse_filter = Control.MOUSE_FILTER_PASS
 	button.pressed.connect(chosen.emit.bind(choice.id))
 	button.focus_entered.connect(func() -> void: _description.text = choice.description)
+	if choice.stars > 0:
+		var stars := StarRow.new(choice.stars, _sizes.list_text * STAR_SHARE)
+		stars.set_anchors_and_offsets_preset(
+			Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE)
+		stars.position.y += STARS_BELOW
+		button.add_child(stars)
 	_make_choosable(button, is_first, is_rolling)
 	return button

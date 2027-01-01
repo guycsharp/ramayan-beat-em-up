@@ -10,6 +10,10 @@ func test_project_config_is_valid() -> void:
 	check_equal(result.catalog.languages[&"en"].texts[&"characters.rama.name"], "Rama")
 
 
+func test_the_share_of_health_for_dropped_fruit_is_loaded() -> void:
+	check_near(_repository("res://config").load_all().catalog.balance.fruit_below_health_share, 0.33, 0.001)
+
+
 func test_changed_damage_is_loaded() -> void:
 	_copy_with("attacks/rama.json", "\"damage\": 8", "\"damage\": 21")
 	check_equal(_load_copy().catalog.attacks[&"rama_slash_1"].damage, 21.0)
@@ -33,6 +37,12 @@ func test_unknown_attack_is_reported() -> void:
 	_check_errors([
 		"characters/rama.json: combo names \"rama_slsh_2\", which is not in config/attacks",
 	])
+
+
+func test_unknown_heavy_attack_is_reported() -> void:
+	_copy_with("characters/rama.json", "\"heavy_attack\": \"rama_heavy\"", "\"heavy_attack\": \"rama_hevy\"")
+	_check_errors([
+		"characters/rama.json: combo names \"rama_hevy\", which is not in config/attacks"])
 
 
 func test_unknown_music_is_reported() -> void:
@@ -142,6 +152,11 @@ func test_impossible_smoothing_is_reported() -> void:
 	_copy_with("graphics.json", "\"smooth_edges\": 2, \"pictures_per_second\": 60",
 		"\"smooth_edges\": 3, \"pictures_per_second\": 60")
 	_check_errors(["graphics.json: phone.smooth_edges must be 0, 2, 4 or 8"])
+
+
+func test_unknown_gamepad_button_is_reported() -> void:
+	_copy_with("gamepad.json", "\"X\"", "\"Q\"")
+	_check_errors(["gamepad.json: attack names \"Q\", which is not a button"])
 
 
 func test_broken_json_names_the_file_and_line() -> void:

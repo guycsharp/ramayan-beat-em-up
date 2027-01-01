@@ -1,4 +1,4 @@
-## Connects the keys named in config/controls.json to the game's input actions.
+## Connects the keys of config/controls.json and the buttons of config/gamepad.json to the game's input actions.
 class_name InputBindings
 extends RefCounted
 
@@ -12,7 +12,38 @@ const MENU_ACTIONS: Dictionary[StringName, StringName] = {
 }
 
 
-static func apply(controls: Dictionary[StringName, PackedStringArray]) -> void:
+## What the buttons are called in config/gamepad.json.
+const BUTTONS: Dictionary[String, JoyButton] = {
+	"A": JOY_BUTTON_A,
+	"B": JOY_BUTTON_B,
+	"X": JOY_BUTTON_X,
+	"Y": JOY_BUTTON_Y,
+	"LB": JOY_BUTTON_LEFT_SHOULDER,
+	"RB": JOY_BUTTON_RIGHT_SHOULDER,
+	"Back": JOY_BUTTON_BACK,
+	"Start": JOY_BUTTON_START,
+	"D-pad left": JOY_BUTTON_DPAD_LEFT,
+	"D-pad right": JOY_BUTTON_DPAD_RIGHT,
+	"D-pad up": JOY_BUTTON_DPAD_UP,
+	"D-pad down": JOY_BUTTON_DPAD_DOWN,
+}
+
+## Chooses in the menus, whatever it does in a fight.
+const CHOOSE := JOY_BUTTON_A
+
+## The left stick always moves.
+const STICK: Dictionary[StringName, Vector2] = {
+	&"move_left": Vector2.LEFT,
+	&"move_right": Vector2.RIGHT,
+	&"move_away": Vector2.UP,
+	&"move_closer": Vector2.DOWN,
+}
+
+
+static func apply(
+	controls: Dictionary[StringName, PackedStringArray],
+	gamepad: Dictionary[StringName, PackedStringArray]
+) -> void:
 	for action in controls:
 		if InputMap.has_action(action):
 			InputMap.action_erase_events(action)
@@ -22,6 +53,19 @@ static func apply(controls: Dictionary[StringName, PackedStringArray]) -> void:
 			var event := InputEventKey.new()
 			event.physical_keycode = OS.find_keycode_from_string(key_name)
 			InputMap.action_add_event(action, event)
+		for button_name in gamepad[action]:
+			var event := InputEventJoypadButton.new()
+			event.button_index = BUTTONS[button_name]
+			InputMap.action_add_event(action, event)
+	for action in STICK:
+		var event := InputEventJoypadMotion.new()
+		event.axis = JOY_AXIS_LEFT_X if STICK[action].x != 0.0 else JOY_AXIS_LEFT_Y
+		event.axis_value = STICK[action].x + STICK[action].y
+		InputMap.action_add_event(action, event)
+	var choose := InputEventJoypadButton.new()
+	choose.button_index = CHOOSE
+	if not InputMap.action_has_event(&"ui_accept", choose):
+		InputMap.action_add_event(&"ui_accept", choose)
 	for menu_action in MENU_ACTIONS:
 		for event in InputMap.action_get_events(MENU_ACTIONS[menu_action]):
 			if not InputMap.action_has_event(menu_action, event):
