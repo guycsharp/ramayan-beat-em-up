@@ -83,18 +83,17 @@ func _input(event: InputEvent) -> void:
 
 
 func _touch(finger: int, at: Vector2) -> void:
-	if at.distance_to(_pause_place()) <= _layout.pause_radius * PAUSE_MARGIN:
+	if at.distance_to(_layout.pause_place(_canvas.size)) <= _layout.pause_radius * PAUSE_MARGIN:
 		_pause_finger = finger
 		return
-	for button in _layout.buttons:
-		if at.distance_to(_canvas.size - button.from_corner) <= button.radius * BUTTON_MARGIN:
-			_held[finger] = button.action
-			Input.action_press(button.action)
-			_canvas.queue_redraw()
-			return
-	if at.x < _canvas.size.x * _layout.stick_screen_share and _stick_finger < 0:
+	var button := _layout.button_at(at, _canvas.size, BUTTON_MARGIN)
+	if button != null:
+		_held[finger] = button.action
+		Input.action_press(button.action)
+		_canvas.queue_redraw()
+	elif _layout.is_for_stick(at, _canvas.size) and _stick_finger < 0:
 		_stick_finger = finger
-		_stick_held_at = stick_middle(at, _canvas.size, _layout.stick_radius)
+		_stick_held_at = stick_middle(at, _canvas.size, _layout.stick_size())
 		_point_stick(at)
 
 
@@ -132,7 +131,7 @@ func _let_go_of_all() -> void:
 
 
 func _point_stick(at: Vector2) -> void:
-	_move_stick(((at - _stick_place()) / _layout.stick_radius).limit_length())
+	_move_stick(((at - _stick_place()) / _layout.stick_size()).limit_length())
 
 
 func _move_stick(to: Vector2) -> void:
@@ -159,49 +158,54 @@ func _on_canvas(at: Vector2) -> Vector2:
 func _stick_place() -> Vector2:
 	if _stick_finger >= 0:
 		return _stick_held_at
-	return Vector2(_layout.stick_from_corner.x, _canvas.size.y - _layout.stick_from_corner.y)
-
-
-func _pause_place() -> Vector2:
-	return Vector2(_canvas.size.x / 2.0, _layout.pause_from_top)
+	return _layout.stick_place(_canvas.size)
 
 
 func _draw_controls() -> void:
-	_draw_disc(_stick_place(), _layout.stick_radius, _layout.button_color)
-	_draw_disc(_stick_place() + _stick * _layout.stick_radius * KNOB_TRAVEL,
-		_layout.knob_radius, _layout.held_color)
+	_draw_disc(_stick_place(), _layout.stick_size(), _layout.button_color)
+	_draw_disc(_stick_place() + _stick * _layout.stick_size() * KNOB_TRAVEL,
+		_layout.knob_radius * _layout.changes.size_share, _layout.held_color)
 	for button in _layout.buttons:
-		if button.action != MAGIC:
-			_draw_button(button, 1.0)
-		elif is_instance_valid(_hero) and _hero.magic.has_magic():
-			_draw_button(button, 1.0 if _hero.magic.is_ready() else WAITING_ALPHA)
-			_draw_charge(button)
-	_draw_disc(_pause_place(), _layout.pause_radius, _layout.button_color)
+		_draw_fight_button(button)
+	var pause := _layout.pause_place(_canvas.size)
+	_draw_disc(pause, _layout.pause_radius, _layout.button_color)
 	for side: float in [-1.0, 1.0]:
-		var bar := Rect2(_pause_place() + Vector2(side * 8.0 - 3.5, -12.0), Vector2(7.0, 24.0))
+		var bar := Rect2(pause + Vector2(side * 8.0 - 3.5, -12.0), Vector2(7.0, 24.0))
 		_canvas.draw_rect(bar, _layout.edge_color)
 
 
+func _is_held(button: TouchButtonDefinition) -> bool:
+	return button.action in _held.values()
+
+
+func _draw_fight_button(button: TouchButtonDefinition) -> void:
+	if button.action != MAGIC:
+		_draw_button(button, 1.0)
+	elif is_instance_valid(_hero) and _hero.magic.has_magic():
+		_draw_button(button, 1.0 if _hero.magic.is_ready() else WAITING_ALPHA)
+		_draw_charge(button)
+
+
 func _draw_button(button: TouchButtonDefinition, alpha: float) -> void:
-	var at := _canvas.size - button.from_corner
-	var is_held := button.action in _held.values()
-	_draw_disc(at, button.radius, _layout.held_color if is_held else _layout.button_color)
-	var side := button.radius * ICON_SHARE
-	var middle := at - Vector2(0.0, button.radius * ICON_UP_SHARE)
+	var at := _layout.place_of(button, _canvas.size)
+	var radius := _layout.radius_of(button)
+	_draw_disc(at, radius, _layout.held_color if _is_held(button) else _layout.button_color)
+	var side := radius * ICON_SHARE
+	var middle := at - Vector2(0.0, radius * ICON_UP_SHARE)
 	_canvas.draw_texture_rect(_icons[button.action],
 		Rect2(middle - Vector2(side, side) / 2.0, Vector2(side, side)), false, Color(Color.WHITE, alpha))
-	_draw_label(at + Vector2(0.0, button.radius * LABEL_DOWN_SHARE), Texts.of(button.text_key), button.radius)
+	_draw_label(at + Vector2(0.0, radius * LABEL_DOWN_SHARE), Texts.of(button.text_key), radius)
 
 
 ## A ring that closes as magic is gathered, and pulses in gold when it can be used.
 func _draw_charge(button: TouchButtonDefinition) -> void:
-	var at := _canvas.size - button.from_corner
+	var at := _layout.place_of(button, _canvas.size)
 	var is_ready := _hero.magic.is_ready()
 	var color := READY_COLOR if is_ready else RING_COLOR
 	var width := RING_WIDTH
 	if is_ready:
 		width += 3.0 + 3.0 * sin(Time.get_ticks_msec() / 1000.0 * 6.0)
-	_canvas.draw_arc(at, button.radius, -PI / 2.0, -PI / 2.0 + TAU * _hero.magic.share(), 48,
+	_canvas.draw_arc(at, _layout.radius_of(button), -PI / 2.0, -PI / 2.0 + TAU * _hero.magic.share(), 48,
 		color, width, true)
 
 

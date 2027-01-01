@@ -113,17 +113,21 @@ func controls() -> ControlsPage:
 	var rows: Dictionary[String, String] = {}
 	if TouchControls.are_needed():
 		rows = {
-			Texts.of(&"controls.move"): Texts.of(&"controls.touch_move"),
-			Texts.of(&"controls.touch_fight"): Texts.of(&"controls.touch_fight_how"),
+			Texts.of(&"controls.move"): Texts.of(_progress.touch.text_for_hand(&"controls.touch_move")),
+			Texts.of(&"controls.touch_fight"): Texts.of(_progress.touch.text_for_hand(&"controls.touch_fight_how")),
 			Texts.of(&"controls.touch_pause"): Texts.of(&"controls.touch_pause_how"),
 		}
-		return ControlsPage.new(_sizes, rows, false)
+		return ControlsPage.new(_sizes, rows, &"touch.title")
 	var moving := ControlNames.of_moving(_catalog)
 	rows[Texts.of(&"controls.move")] = moving if ControlNames.has_gamepad() \
 		else Texts.of(&"controls.move_keys", {"keys": moving})
 	for action in ACTION_NAMES:
 		rows[Texts.of(ACTION_NAMES[action])] = ControlNames.of_action(_catalog, action)
-	return ControlsPage.new(_sizes, rows, true)
+	return ControlsPage.new(_sizes, rows, &"controls.change")
+
+
+func touch() -> MenuPage:
+	return _with_way_back(TouchMenu.new(_sizes, _catalog.touch_layout))
 
 
 func keys() -> KeysMenu:

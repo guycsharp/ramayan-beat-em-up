@@ -9,9 +9,9 @@ const WIDTH := 640.0
 const WIDE := 940.0
 
 
-## rows has what it does and how, in turn.
+## rows has what it does and how, in turn. change is the text of the line that changes them.
 func _init(
-	sizes: ScreenSizesDefinition, rows: Dictionary[String, String], can_change: bool
+	sizes: ScreenSizesDefinition, rows: Dictionary[String, String], change: StringName
 ) -> void:
 	super(Texts.of(&"controls.title"), WIDE if sizes.made_for_touch else WIDTH)
 	var grid := GridContainer.new()
@@ -29,8 +29,7 @@ func _init(
 	var space := Control.new()
 	space.custom_minimum_size.y = 12
 	body.add_child(space)
-	if can_change:
-		_add_button(sizes, CHANGE, &"controls.change")
+	_add_button(sizes, CHANGE, change)
 	_add_button(sizes, BACK, &"menu.back")
 
 

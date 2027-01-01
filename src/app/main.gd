@@ -95,6 +95,7 @@ func _load_config() -> void:
 	_sounds.use(_catalog.sounds)
 	_menus = GameMenus.new(_catalog, _progress)
 	GraphicsSettings.apply(_catalog.graphics, get_viewport())
+	_catalog.touch_layout.changes = _progress.touch
 	_first_keys = _catalog.controls.duplicate()
 	_first_buttons = _catalog.gamepad.duplicate()
 	KeyChanges.restore(_catalog.controls, _progress.keys)
@@ -244,11 +245,19 @@ func _show_controls(show: Callable, back: Callable) -> void:
 	var page := _menus.controls()
 	page.chosen.connect(func(choice: StringName) -> void:
 		if choice == ControlsPage.CHANGE:
-			_show_keys(show, _show_controls.bind(show, back))
+			var change := _show_touch if TouchControls.are_needed() else _show_keys
+			change.call(show, _show_controls.bind(show, back))
 		else:
 			back.call())
 	_back = back
 	show.call(page)
+
+
+func _show_touch(show: Callable, back: Callable) -> void:
+	var menu := _menus.touch()
+	(menu as TouchMenu).changed.connect(_progress.save)
+	_back = back
+	show.call(menu)
 
 
 func _show_keys(show: Callable, back: Callable) -> void:

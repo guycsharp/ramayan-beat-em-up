@@ -111,7 +111,8 @@ static func practice_title(move: StringName) -> String:
 func _how_to_move(move: StringName) -> String:
 	if TouchControls.are_needed():
 		return Texts.of(&"fight.practice", {"how": Texts.of(
-			&"controls.touch_move" if move == ActorState.WALK else &"controls.touch_fight_how")})
+			_catalog.touch_layout.changes.text_for_hand(&"controls.touch_move" \
+				if move == ActorState.WALK else &"controls.touch_fight_how"))})
 	var keys := ControlNames.of_moving(_catalog) if move == ActorState.WALK \
 		else ControlNames.of_action(_catalog, move)
 	return "%s\n%s" % [Texts.of(&"fight.practice", {"how": keys}), _skip_hint()]

@@ -30,6 +30,7 @@ var shakes := true
 var keys: Dictionary[StringName, PackedStringArray] = {}
 var buttons: Dictionary[StringName, PackedStringArray] = {}
 var has_large_text := false
+var touch := TouchChanges.new()
 
 var _file: String
 
@@ -57,6 +58,7 @@ func load_from_disk() -> void:
 		for level: String in best:
 			keep_stars(StringName(level), clampi(int(str(best[level])), 0, LevelStars.MOST))
 	vibrates = data.get("vibrates", true) == true
+	touch.read(data.get("touch"))
 	_read_controls(data.get("keys"), keys)
 	_read_controls(data.get("buttons"), buttons)
 	shakes = data.get("shakes", true) == true
@@ -73,7 +75,7 @@ func save() -> void:
 	file.store_string(JSON.stringify({
 		"story_level": story_level, "free_level": free_level, "free_hero": free_hero,
 		"was_free_play": was_free_play, "has_practised": has_practised, "language": language, "difficulty": difficulty,
-		"stars": stars, "vibrates": vibrates, "keys": keys, "buttons": buttons,
+		"stars": stars, "vibrates": vibrates, "touch": touch.to_data(), "keys": keys, "buttons": buttons,
 		 "shakes": shakes, "has_large_text": has_large_text,
 		 "music_volume": music_volume, "effects_volume": effects_volume,
 	}, "  "))
