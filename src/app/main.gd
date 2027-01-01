@@ -96,7 +96,7 @@ func _on_start_choice(choice: StringName) -> void:
 	match choice:
 		GameMenus.CONTINUE:
 			if _progress.was_free_play:
-				_start_free_play(_progress.free_level)
+				_start_free_play(_progress.free_level, _progress.free_hero)
 			else:
 				_start_story(_progress.story_level)
 		GameMenus.STORY:
@@ -128,7 +128,7 @@ func _on_mode_choice(choice: StringName, mode: StringName) -> void:
 			if mode == GameMenus.STORY:
 				_start_story(_progress.story_level)
 			else:
-				_start_free_play(_progress.free_level)
+				_start_free_play(_progress.free_level, _progress.free_hero)
 		GameMenus.FROM_THE_START:
 			_start_story(_catalog.campaign[0])
 		GameMenus.CHOOSE_LEVEL:
@@ -143,8 +143,12 @@ func _start_story(level: StringName) -> void:
 	_open_level()
 
 
-func _start_free_play(level: StringName) -> void:
-	_mode = FreePlayMode.new()
+## Asks for a hero first, unless one is given.
+func _start_free_play(level: StringName, hero := &"") -> void:
+	var mode := FreePlayMode.new()
+	if _catalog.game.heroes.has(hero):
+		mode.choose(hero)
+	_mode = mode
 	_level_index = _catalog.campaign.find(level)
 	_open_level()
 
@@ -219,19 +223,20 @@ func _open_level() -> void:
 		_progress.free_level = _level().id
 	_progress.save()
 	if _mode.asks_for_hero():
-		_show_hero_menu(_mode as FreePlayMode)
+		_show_hero_menu(_show_level_menu)
 	else:
 		_start_level()
 
 
-func _show_hero_menu(mode: FreePlayMode) -> void:
+## Only in free play. fights_won is how far the level has been played already.
+func _show_hero_menu(back: Callable, fights_won := 0) -> void:
 	var menu := _menus.heroes(_level())
 	menu.chosen.connect(func(hero: StringName) -> void:
-		mode.choose(hero)
+		(_mode as FreePlayMode).choose(hero)
 		_progress.free_hero = hero
 		_progress.save()
-		_start_level())
-	_back = _show_level_menu
+		_start_level(fights_won))
+	_back = back
 	_show_menu(menu)
 	menu.highlighted.connect((_screen as MenuScreen).show_hero)
 
@@ -263,6 +268,8 @@ func _on_won(session: LevelSession) -> void:
 func _on_lost(session: LevelSession, hero: StringName) -> void:
 	var fights_won := session.fights_won()
 	_next_step = _start_level.bind(fights_won)
+	if not _mode.is_story():
+		_next_step = _show_hero_menu.bind(_next_step, fights_won)
 	_sounds.play(SoundDefinition.FALLEN)
 	var how := _how_to_confirm(&"fight.tap_to_try_again", &"fight.key_to_try_again")
 	if fights_won > 0:
@@ -311,7 +318,7 @@ func _pause() -> void:
 
 func _show_pause_menu() -> void:
 	_back = Callable()
-	var menu := _menus.pause()
+	var menu := _menus.pause(not _mode.is_story())
 	menu.chosen.connect(func(choice: StringName) -> void:
 		if choice == GameMenus.SETTINGS:
 			_show_settings(_show_over_level, _show_pause_menu)
@@ -319,6 +326,9 @@ func _show_pause_menu() -> void:
 		_resume()
 		if choice == GameMenus.RESTART:
 			_start_level()
+		elif choice == GameMenus.CHANGE_HERO:
+			var fights_won := (_screen as LevelSession).fights_won()
+			_show_hero_menu(_start_level.bind(fights_won), fights_won)
 		elif choice == GameMenus.LEAVE:
 			_show_start_menu())
 	_show_over_level(menu)

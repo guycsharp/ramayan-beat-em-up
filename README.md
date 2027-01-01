@@ -62,7 +62,7 @@ The new language is then in the list that the game shows at its first start and 
 
 - **All 25 levels,** in the order of the story, from the war of the gods and demons to Ravana's last battle, each with its own boss fight. The way forward closes during a fight and opens when it is won. Fruit on the path gives back health. Whoever falls goes on after the last fight they won.
 - **Six heroes:** Rama and Lakshmana (swords, magic arrows), Hanuman (mace, giant form), Sita (thrown daggers, vines), Jambavan (paws, grabs and throws, falling rocks) and Jatayu (claws and kicks, feather storm).
-- **Two ways to play:** in story mode each level has its own hero, and the game remembers how far you are. In free play you choose the level and the hero.
+- **Two ways to play:** in story mode each level has its own hero, and the game remembers how far you are. In free play you choose the level and the hero, who stays until you choose another, after a fall or in the pause menu.
 - **Three languages:** English, Hindi and Tamil, chosen at the first start.
 - **Menus:** language, difficulty and sound are in the start menu. Escape pauses a level.
 - **Phones:** a stick and buttons are drawn on the screen of a device with touch.

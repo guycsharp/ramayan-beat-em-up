@@ -12,6 +12,7 @@ const CHOOSE_LEVEL := &"choose_level"
 const BACK := &"back"
 const RESUME := &"resume"
 const RESTART := &"restart"
+const CHANGE_HERO := &"change_hero"
 const LEAVE := &"leave"
 const GAME_TITLE_SIZE := 84
 const LEVEL_COLUMNS := 3
@@ -123,13 +124,16 @@ func controls() -> ControlsPage:
 	return ControlsPage.new(rows)
 
 
-func pause() -> ChoiceMenu:
-	return ChoiceMenu.new(Texts.of(&"menu.paused"), "", [
+func pause(can_change_hero: bool) -> ChoiceMenu:
+	var choices: Array[MenuChoice] = [
 		MenuChoice.new(RESUME, Texts.of(&"menu.resume")),
 		MenuChoice.new(RESTART, Texts.of(&"menu.restart")),
 		MenuChoice.new(SETTINGS, Texts.of(&"menu.settings"), Texts.of(&"menu.settings_about")),
 		MenuChoice.new(LEAVE, Texts.of(&"menu.leave")),
-	])
+	]
+	if can_change_hero:
+		choices.insert(2, MenuChoice.new(CHANGE_HERO, Texts.of(&"menu.choose_warrior")))
+	return ChoiceMenu.new(Texts.of(&"menu.paused"), "", choices)
 
 
 func ending() -> ChoiceMenu:
