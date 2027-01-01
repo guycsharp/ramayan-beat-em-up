@@ -5,7 +5,7 @@ extends MenuPage
 const LANGUAGE := &"language"
 const DIFFICULTY := &"difficulty"
 const CONTROLS := &"controls"
-const VIBRATION := &"vibration"
+const COMFORT := &"comfort"
 const BACK := &"back"
 const WIDTH := 600.0
 const BUTTON_WIDTH := 400.0
@@ -18,14 +18,12 @@ signal effects_changed(share: float)
 
 var _sizes: ScreenSizesDefinition
 var _difficulty: Button
-## Only on a phone.
-var _vibration: Button
 var _buttons: Container = body
 
 
 func _init(
 	sizes: ScreenSizesDefinition, language: String, music: float, effects: float,
-	difficulty: StringName, vibrates: bool, focus := &""
+	difficulty: StringName, focus := &""
 ) -> void:
 	_sizes = sizes
 	super(Texts.of(&"menu.settings"), WIDE if sizes.made_for_touch else WIDTH)
@@ -41,9 +39,7 @@ func _init(
 	show_difficulty(difficulty)
 	if not sizes.made_for_touch:
 		body.add_child(about)
-	if sizes.made_for_touch:
-		_vibration = _add_button(VIBRATION, "", focus)
-		show_vibration(vibrates)
+	_add_button(COMFORT, Texts.of(&"settings.comfort"), focus)
 	_add_button(CONTROLS, Texts.of(&"controls.title"), focus)
 	# On a phone the button in the corner leads back.
 	if not sizes.made_for_touch:
@@ -53,11 +49,6 @@ func _init(
 func show_difficulty(difficulty: StringName) -> void:
 	_difficulty.text = Texts.of(
 		&"settings.difficulty", {"difficulty": Texts.of("settings.%s" % difficulty)})
-
-
-func show_vibration(vibrates: bool) -> void:
-	_vibration.text = Texts.of(
-		&"settings.vibration", {"state": Texts.of(&"settings.on" if vibrates else &"settings.off")})
 
 
 func _add_volume(title: String, share: float, changed: Signal) -> void:

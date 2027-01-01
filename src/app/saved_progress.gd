@@ -25,6 +25,11 @@ var music_volume := 1.0
 var effects_volume := 1.0
 ## Whether a phone may vibrate.
 var vibrates := true
+var shakes := true
+## The keys and the buttons of a gamepad that the player has changed, as in the config files.
+var keys: Dictionary[StringName, PackedStringArray] = {}
+var buttons: Dictionary[StringName, PackedStringArray] = {}
+var has_large_text := false
 
 var _file: String
 
@@ -52,6 +57,10 @@ func load_from_disk() -> void:
 		for level: String in best:
 			keep_stars(StringName(level), clampi(int(str(best[level])), 0, LevelStars.MOST))
 	vibrates = data.get("vibrates", true) == true
+	_read_controls(data.get("keys"), keys)
+	_read_controls(data.get("buttons"), buttons)
+	shakes = data.get("shakes", true) == true
+	has_large_text = data.get("has_large_text", false) == true
 	music_volume = _share(data.get("music_volume"))
 	effects_volume = _share(data.get("effects_volume"))
 
@@ -64,7 +73,9 @@ func save() -> void:
 	file.store_string(JSON.stringify({
 		"story_level": story_level, "free_level": free_level, "free_hero": free_hero,
 		"was_free_play": was_free_play, "has_practised": has_practised, "language": language, "difficulty": difficulty,
-		"stars": stars, "vibrates": vibrates, "music_volume": music_volume, "effects_volume": effects_volume,
+		"stars": stars, "vibrates": vibrates, "keys": keys, "buttons": buttons,
+		 "shakes": shakes, "has_large_text": has_large_text,
+		 "music_volume": music_volume, "effects_volume": effects_volume,
 	}, "  "))
 
 
@@ -79,6 +90,16 @@ func stars_of(level: StringName) -> int:
 ## The level to go on with in the way of playing that was used last. Empty for none.
 func last_level() -> StringName:
 	return free_level if was_free_play else story_level
+
+
+func _read_controls(
+	value: Variant, controls: Dictionary[StringName, PackedStringArray]
+) -> void:
+	if value is not Dictionary:
+		return
+	for action: String in value:
+		if value[action] is Array:
+			controls[StringName(action)] = PackedStringArray(value[action])
 
 
 func _share(value: Variant) -> float:

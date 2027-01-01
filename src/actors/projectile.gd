@@ -7,6 +7,8 @@ signal struck(defeated: bool)
 ## How far in front of the thrower it starts. The reach is counted from the thrower.
 const START_METRES := 0.5
 const HIT_RADIUS := 0.35
+## Above the ground. What is thrown from higher up comes down to it on its way.
+const FLIGHT_HEIGHT := 1.05
 ## Someone whose feet are higher than this is above the projectile.
 const JUMP_OVER_HEIGHT := 0.8
 
@@ -40,6 +42,8 @@ func advance(delta: float) -> void:
 		return
 	var step := minf(_attack.projectile_speed * delta, _metres_left)
 	position.x += step * direction
+	if position.y > FLIGHT_HEIGHT:
+		position.y = maxf(position.y - step, FLIGHT_HEIGHT)
 	_metres_left -= step
 	for target in _battle.opponents_of_team(_shooter.team):
 		if target.can_be_hit() and _touches(target):

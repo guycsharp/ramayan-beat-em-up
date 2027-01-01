@@ -97,8 +97,11 @@ func settings(focus := &"") -> SettingsMenu:
 	return _with_way_back(SettingsMenu.new(
 		_sizes,
 		_catalog.languages[StringName(TranslationServer.get_locale())].name,
-		_progress.music_volume, _progress.effects_volume, _catalog.game.difficulty,
-		_progress.vibrates, focus))
+		_progress.music_volume, _progress.effects_volume, _catalog.game.difficulty, focus))
+
+
+func comfort() -> ComfortMenu:
+	return ComfortMenu.new(_sizes, _progress)
 
 
 func languages() -> LanguageMenu:
@@ -114,13 +117,17 @@ func controls() -> ControlsPage:
 			Texts.of(&"controls.touch_fight"): Texts.of(&"controls.touch_fight_how"),
 			Texts.of(&"controls.touch_pause"): Texts.of(&"controls.touch_pause_how"),
 		}
-		return ControlsPage.new(_sizes, rows)
+		return ControlsPage.new(_sizes, rows, false)
 	var moving := ControlNames.of_moving(_catalog)
 	rows[Texts.of(&"controls.move")] = moving if ControlNames.has_gamepad() \
 		else Texts.of(&"controls.move_keys", {"keys": moving})
 	for action in ACTION_NAMES:
 		rows[Texts.of(ACTION_NAMES[action])] = ControlNames.of_action(_catalog, action)
-	return ControlsPage.new(_sizes, rows)
+	return ControlsPage.new(_sizes, rows, true)
+
+
+func keys() -> KeysMenu:
+	return KeysMenu.new(_catalog)
 
 
 func pause(can_change_hero: bool) -> ChoiceMenu:
@@ -133,6 +140,14 @@ func pause(can_change_hero: bool) -> ChoiceMenu:
 	if can_change_hero:
 		choices.insert(2, MenuChoice.new(CHANGE_HERO, Texts.of(&"menu.choose_warrior")))
 	return ChoiceMenu.new(_sizes, Texts.of(&"menu.paused"), "", choices)
+
+
+## Asked before the won fights of a level are lost. choice is the line of the pause menu.
+func question(choice: StringName) -> ChoiceMenu:
+	return ChoiceMenu.new(_sizes, Texts.of(&"menu.sure"), Texts.of(&"menu.sure_about"), [
+		MenuChoice.new(BACK, Texts.of(&"menu.back")),
+		MenuChoice.new(choice, Texts.of(&"menu.%s" % choice)),
+	])
 
 
 func ending() -> ChoiceMenu:

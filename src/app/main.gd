@@ -21,6 +21,9 @@ var _back := Callable()
 ## Empty until the player has chosen one in the start menu.
 var _mode: GameMode
 var _level_index := 0
+## Those of the config files, without the changes of the player.
+var _first_keys: Dictionary[StringName, PackedStringArray] = {}
+var _first_buttons: Dictionary[StringName, PackedStringArray] = {}
 ## Whether the hero has fallen since the level was begun.
 var _has_fallen := false
 ## What the confirm key does while a finished level waits for it.
@@ -38,6 +41,7 @@ func _ready() -> void:
 	_sounds.set_music_volume(_progress.music_volume)
 	_sounds.set_effects_volume(_progress.effects_volume)
 	_vibration.is_on = _progress.vibrates
+	ScreenText.is_large = _progress.has_large_text
 	_load_config()
 	Input.joy_connection_changed.connect(_show_hint.unbind(2))
 
@@ -90,9 +94,12 @@ func _load_config() -> void:
 		_catalog.game.difficulty = _progress.difficulty
 	_sounds.use(_catalog.sounds)
 	_menus = GameMenus.new(_catalog, _progress)
-	InputBindings.apply(_catalog.controls, _catalog.gamepad)
 	GraphicsSettings.apply(_catalog.graphics, get_viewport())
-	_show_hint()
+	_first_keys = _catalog.controls.duplicate()
+	_first_buttons = _catalog.gamepad.duplicate()
+	KeyChanges.restore(_catalog.controls, _progress.keys)
+	KeyChanges.restore(_catalog.gamepad, _progress.buttons)
+	_apply_keys()
 	_level_index = mini(_level_index, _catalog.campaign.size() - 1)
 	if _mode != null:
 		_open_level()
@@ -201,11 +208,10 @@ func _show_settings(show: Callable, back: Callable, focus := &"") -> void:
 		if choice == SettingsMenu.DIFFICULTY:
 			_change_difficulty()
 			menu.show_difficulty(_catalog.game.difficulty)
-		elif choice == SettingsMenu.VIBRATION:
-			_change_vibration()
-			menu.show_vibration(_progress.vibrates)
 		elif choice == SettingsMenu.LANGUAGE:
 			_show_languages(show, _show_settings.bind(show, back, SettingsMenu.LANGUAGE))
+		elif choice == SettingsMenu.COMFORT:
+			_show_comfort(show, _show_settings.bind(show, back, SettingsMenu.COMFORT))
 		elif choice == SettingsMenu.CONTROLS:
 			_show_controls(show, _show_settings.bind(show, back, SettingsMenu.CONTROLS))
 		else:
@@ -236,9 +242,69 @@ func _show_languages(show: Callable, back: Callable) -> void:
 
 func _show_controls(show: Callable, back: Callable) -> void:
 	var page := _menus.controls()
-	page.chosen.connect(func(_choice: StringName) -> void: back.call())
+	page.chosen.connect(func(choice: StringName) -> void:
+		if choice == ControlsPage.CHANGE:
+			_show_keys(show, _show_controls.bind(show, back))
+		else:
+			back.call())
 	_back = back
 	show.call(page)
+
+
+func _show_keys(show: Callable, back: Callable) -> void:
+	var menu := _menus.keys()
+	menu.pressed.connect(func(action: StringName, event: InputEvent) -> void:
+		var controls := _catalog.controls if event is InputEventKey else _catalog.gamepad
+		if KeyChanges.change(controls, action, InputBindings.name_of(event)):
+			_keep_keys())
+	menu.chosen.connect(func(choice: StringName) -> void:
+		if choice == KeysMenu.BACK:
+			back.call()
+		elif choice == KeysMenu.RESET:
+			_catalog.controls.assign(_first_keys)
+			_catalog.gamepad.assign(_first_buttons)
+			_keep_keys()
+			menu.show_keys())
+	_back = back
+	show.call(menu)
+
+
+func _keep_keys() -> void:
+	_progress.keys = _catalog.controls.duplicate()
+	_progress.buttons = _catalog.gamepad.duplicate()
+	_progress.save()
+	_apply_keys()
+
+
+func _apply_keys() -> void:
+	InputBindings.apply(_catalog.controls, _catalog.gamepad)
+	_show_hint()
+
+
+func _show_comfort(show: Callable, back: Callable) -> void:
+	var menu := _menus.comfort()
+	menu.chosen.connect(func(choice: StringName) -> void:
+		if choice == ComfortMenu.BACK:
+			back.call()
+			return
+		if choice == ComfortMenu.SHAKING:
+			_progress.shakes = not _progress.shakes
+		elif choice == ComfortMenu.LARGE_TEXT:
+			_progress.has_large_text = not _progress.has_large_text
+		elif choice == ComfortMenu.VIBRATION:
+			_change_vibration()
+		_progress.save()
+		_apply_comfort()
+		menu.show_choices(_progress))
+	_back = back
+	show.call(menu)
+
+
+func _apply_comfort() -> void:
+	ScreenText.is_large = _progress.has_large_text
+	ScreenText.refresh(self)
+	if _screen is LevelSession:
+		(_screen as LevelSession).let_camera_shake(_progress.shakes)
 
 
 func _change_difficulty() -> void:
@@ -284,6 +350,7 @@ func _start_level(fights_won := 0) -> void:
 	session.practised.connect(func() -> void:
 		_progress.has_practised = true
 		_progress.save())
+	session.let_camera_shake(_progress.shakes)
 	session.pause_wanted.connect(_pause)
 	session.felt.connect(_vibration.play)
 	session.won.connect(_on_won.bind(session))
@@ -376,18 +443,35 @@ func _pause() -> void:
 func _show_pause_menu() -> void:
 	_back = Callable()
 	var menu := _menus.pause(not _mode.is_story())
-	menu.chosen.connect(func(choice: StringName) -> void:
-		if choice == GameMenus.SETTINGS:
-			_show_settings(_show_over_level, _show_pause_menu)
-			return
-		_resume()
-		if choice == GameMenus.RESTART:
-			_start_level()
-		elif choice == GameMenus.CHANGE_HERO:
-			var fights_won := (_screen as LevelSession).fights_won()
-			_show_hero_menu(_start_level.bind(fights_won), fights_won)
-		elif choice == GameMenus.LEAVE:
-			_show_start_menu())
+	menu.chosen.connect(_on_pause_choice)
+	_show_over_level(menu)
+
+
+func _on_pause_choice(choice: StringName, is_sure := false) -> void:
+	var fights_won := (_screen as LevelSession).fights_won()
+	if choice == GameMenus.SETTINGS:
+		_show_settings(_show_over_level, _show_pause_menu)
+		return
+	if choice in [GameMenus.RESTART, GameMenus.LEAVE] and fights_won > 0 and not is_sure:
+		_ask_whether_sure(choice)
+		return
+	_resume()
+	if choice == GameMenus.RESTART:
+		_start_level()
+	elif choice == GameMenus.CHANGE_HERO:
+		_show_hero_menu(_start_level.bind(fights_won), fights_won)
+	elif choice == GameMenus.LEAVE:
+		_show_start_menu()
+
+
+func _ask_whether_sure(choice: StringName) -> void:
+	var menu := _menus.question(choice)
+	menu.chosen.connect(func(answer: StringName) -> void:
+		if answer == choice:
+			_on_pause_choice(choice, true)
+		else:
+			_show_pause_menu())
+	_back = _show_pause_menu
 	_show_over_level(menu)
 
 

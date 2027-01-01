@@ -38,7 +38,7 @@ var _has_practice: bool
 var _scenery: Scenery
 var _followed: Actor
 var _camera := SideCamera.new()
-var _display := FightDisplay.new()
+var _display: FightDisplay
 var _banner := Banner.new()
 var _hit_pause: HitPause
 var _run: LevelRun
@@ -58,6 +58,7 @@ func _init(
 	_sounds = sounds
 	_fights_won = fights_won
 	_has_practice = has_practice
+	_display = FightDisplay.new(catalog.balance.fruit_below_health_share)
 	_hit_pause = HitPause.new(catalog.balance.hit_pause_seconds)
 
 
@@ -137,6 +138,10 @@ func _show_layers_of_play() -> void:
 func _show_layers(is_visible: Callable) -> void:
 	for layer: CanvasLayer in find_children("*", "CanvasLayer", false, false):
 		layer.visible = is_visible.call(layer)
+
+
+func let_camera_shake(shakes: bool) -> void:
+	_camera.shakes = shakes
 
 
 ## How many fights lie behind the hero, for another try from there.

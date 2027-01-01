@@ -5,6 +5,8 @@ extends CanvasLayer
 signal finished
 
 const BAR_SHARE := 0.11
+## How much higher the lower bar is for large text, which needs more lines.
+const HIGHER_FOR_LARGE_TEXT := 1.7
 const BAR_COLOR := Color("#0b0d18")
 const FADE_SECONDS := 0.3
 ## The speaker's name is a little smaller than what is said.
@@ -50,8 +52,8 @@ func _init(
 	for figure: StageFigure in figures.values():
 		figure.take_over()
 	add_child(_effects)
-	_add_bars(sizes.cutscene_bar_share)
-	_add_text(sizes.cutscene_text, sizes.cutscene_bar_share)
+	_add_bars(lower_share(sizes))
+	_add_text(sizes.cutscene_text, lower_share(sizes))
 	_add_skip_button(skip_hint, sizes.made_for_touch)
 
 
@@ -191,6 +193,10 @@ func _show_burst(figure: StageFigure, cue: CutsceneCue) -> void:
 	_effects.add_child(sprite)
 	var from := Vector3(figure.node.position.x, figure.node.position.y - 0.12, figure.node.position.z + 0.9)
 	sprite.burst(from, from)
+
+
+static func lower_share(sizes: ScreenSizesDefinition) -> float:
+	return sizes.cutscene_bar_share * (HIGHER_FOR_LARGE_TEXT if ScreenText.is_large else 1.0)
 
 
 func _add_bars(lower_share: float) -> void:

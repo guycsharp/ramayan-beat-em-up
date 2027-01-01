@@ -7,6 +7,9 @@ const LEVEL := &"dandaka_forest"
 func play() -> void:
 	await _free_play()
 	await _story()
+	await _questions()
+	await _comfort()
+	await _keys()
 
 
 func _free_play() -> void:
@@ -50,6 +53,86 @@ func _story() -> void:
 	check(main._screen is LevelSession, "a fall in the story does not begin again")
 	await _win()
 	check(main._progress.stars_of(LEVEL) > 0, "a won level has no stars")
+
+
+## Nothing that was won is lost by one wrong press.
+func _questions() -> void:
+	main._start_story(LEVEL)
+	await frames(3)
+	main._pause()
+	await _choose(ChoiceMenu, GameMenus.RESTART)
+	check(not paused, "it asks although nothing can be lost")
+	for choice: StringName in [GameMenus.RESTART, GameMenus.LEAVE]:
+		main._start_story(LEVEL)
+		await frames(3)
+		main._screen._run._next_encounter = 2
+		main._pause()
+		await _choose(ChoiceMenu, choice)
+		check(paused and main._screen._run.fights_won() == 2, "%s does not ask" % choice)
+		await _choose(ChoiceMenu, GameMenus.BACK)
+		check(paused and main._screen._run.fights_won() == 2, "going back loses the fights")
+		await _choose(ChoiceMenu, choice)
+		await _choose(ChoiceMenu, choice)
+		check(not paused, "%s does nothing" % choice)
+		check(main._screen is not LevelSession or main._screen._run.fights_won() == 0,
+			"%s keeps the fights" % choice)
+
+
+func _comfort() -> void:
+	main._start_story(LEVEL)
+	await frames(3)
+	main._pause()
+	await _choose(ChoiceMenu, GameMenus.SETTINGS)
+	await _choose(SettingsMenu, SettingsMenu.COMFORT)
+	await _choose(ComfortMenu, ComfortMenu.SHAKING)
+	check(not main._screen._camera.shakes, "the camera of a begun level still shakes")
+	await _choose(ComfortMenu, ComfortMenu.LARGE_TEXT)
+	check(ScreenText.is_large, "the text is not larger")
+	await _choose(ComfortMenu, ComfortMenu.BACK)
+	check(_page(SettingsMenu) != null, "the comfort page does not lead back")
+	main._go_back()
+	await frames(3)
+	check(_page(ChoiceMenu) != null and paused, "the settings do not lead back")
+	main._resume()
+
+
+func _keys() -> void:
+	main._show_start_menu()
+	await frames(3)
+	await _choose(ChoiceMenu, GameMenus.SETTINGS)
+	await _choose(SettingsMenu, SettingsMenu.CONTROLS)
+	await _choose(ControlsPage, ControlsPage.CHANGE)
+	await _choose(KeysMenu, &"attack")
+	await _press_key(KEY_H)
+	check(main._catalog.controls[&"attack"][0] == "H", "the key was not changed")
+	check(_is_attack(KEY_H) and not _is_attack(KEY_J), "the new key does not attack")
+	main._load_config()
+	await frames(3)
+	check(_is_attack(KEY_H), "the new key is forgotten")
+	main._show_keys(main._show_menu, main._show_start_menu)
+	await frames(3)
+	await _choose(KeysMenu, &"attack")
+	await _press_key(KEY_ESCAPE)
+	check(_page(KeysMenu) != null and _is_attack(KEY_H), "Escape does not leave the key as it is")
+	await _choose(KeysMenu, KeysMenu.RESET)
+	check(_is_attack(KEY_J) and not _is_attack(KEY_H), "the first keys do not come back")
+
+
+func _press_key(code: Key) -> void:
+	for is_down: bool in [true, false]:
+		var event := InputEventKey.new()
+		event.physical_keycode = code
+		event.keycode = code
+		event.pressed = is_down
+		Input.parse_input_event(event)
+		await frames(2)
+
+
+func _is_attack(code: Key) -> bool:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.pressed = true
+	return event.is_action_pressed(&"attack")
 
 
 func _change_hero() -> void:

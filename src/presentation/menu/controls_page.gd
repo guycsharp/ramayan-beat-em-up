@@ -3,13 +3,16 @@ class_name ControlsPage
 extends MenuPage
 
 const BACK := &"back"
+const CHANGE := &"change"
 const WIDTH := 640.0
 ## For the larger text of a phone.
 const WIDE := 940.0
 
 
 ## rows has what it does and how, in turn.
-func _init(sizes: ScreenSizesDefinition, rows: Dictionary[String, String]) -> void:
+func _init(
+	sizes: ScreenSizesDefinition, rows: Dictionary[String, String], can_change: bool
+) -> void:
 	super(Texts.of(&"controls.title"), WIDE if sizes.made_for_touch else WIDTH)
 	var grid := GridContainer.new()
 	grid.columns = 2
@@ -26,8 +29,14 @@ func _init(sizes: ScreenSizesDefinition, rows: Dictionary[String, String]) -> vo
 	var space := Control.new()
 	space.custom_minimum_size.y = 12
 	body.add_child(space)
+	if can_change:
+		_add_button(sizes, CHANGE, &"controls.change")
+	_add_button(sizes, BACK, &"menu.back")
+
+
+func _add_button(sizes: ScreenSizesDefinition, id: StringName, text: StringName) -> void:
 	var button := MenuStyle.button(
-		Texts.of(&"menu.back"), Vector2(SettingsMenu.BUTTON_WIDTH, sizes.low_button_height))
-	button.pressed.connect(chosen.emit.bind(BACK))
+		Texts.of(text), Vector2(SettingsMenu.BUTTON_WIDTH, sizes.low_button_height))
+	button.pressed.connect(chosen.emit.bind(id))
 	_make_choosable(button)
 	body.add_child(button)

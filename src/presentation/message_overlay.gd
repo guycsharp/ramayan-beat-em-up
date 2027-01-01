@@ -11,6 +11,8 @@ var _panel := PanelContainer.new()
 
 func _init() -> void:
 	ScreenText.style(_hint, 20)
+	# It fills the whole width in some languages, and cannot be larger.
+	_hint.remove_meta(ScreenText.PLAIN_SIZE)
 	_hint.set_anchors_and_offsets_preset(
 		Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 20)
 	_hint.grow_vertical = Control.GROW_DIRECTION_BEGIN

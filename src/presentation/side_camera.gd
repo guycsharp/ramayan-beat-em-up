@@ -20,6 +20,9 @@ const SHAKE_SECONDS := 0.4
 ## How far it glides past its limits, so that nobody fights under a thumb. 0 without touch.
 var _spare_metres := 0.0
 var _keeps_clear_of_thumbs := false
+## Some players cannot bear it.
+var shakes := true
+
 var _target: Node3D
 var _left := 0.0
 var _right := 0.0
@@ -98,7 +101,8 @@ func look_normally() -> void:
 
 func shake() -> void:
 	shaken.emit()
-	_shake_seconds_left = SHAKE_SECONDS
+	if shakes:
+		_shake_seconds_left = SHAKE_SECONDS
 
 
 func _process(delta: float) -> void:
