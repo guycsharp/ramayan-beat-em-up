@@ -74,6 +74,7 @@ func levels() -> ChoiceMenu:
 		choices.append(MenuChoice.new(
 			level.id, Texts.of(
 				&"menu.level_in_list", {"number": index + 1, "name": level.display_name}), level.intro))
+		choices[-1].stars = _progress.stars_of(level.id)
 	return ChoiceMenu.new(
 		Texts.of(&"menu.choose_level"), "", choices, _progress.free_level, LEVEL_COLUMNS)
 

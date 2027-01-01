@@ -8,6 +8,8 @@ var letters_per_second: float
 var fruit_health: float
 ## A fallen enemy drops fruit for a hero with this share of their health or less.
 var fruit_below_health_share: float
+## Whoever wins with this share of their health left gets a star for it.
+var star_health_share: float
 var minimum_damage: float
 var combo_window_seconds: float
 var hit_pause_seconds: float

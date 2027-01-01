@@ -12,6 +12,8 @@ var free_level: StringName
 var free_hero: StringName
 ## Whether free play was the last thing played.
 var was_free_play := false
+## The most stars won in each level.
+var stars: Dictionary[StringName, int] = {}
 ## Empty until the player has chosen one.
 var language: StringName
 ## Empty until the player has picked one.
@@ -40,6 +42,10 @@ func load_from_disk() -> void:
 	was_free_play = data.get("was_free_play", false) == true
 	language = StringName(str(data.get("language", "")))
 	difficulty = StringName(str(data.get("difficulty", "")))
+	var best: Variant = data.get("stars")
+	if best is Dictionary:
+		for level: String in best:
+			keep_stars(StringName(level), clampi(int(str(best[level])), 0, LevelStars.MOST))
 	music_volume = _share(data.get("music_volume"))
 	effects_volume = _share(data.get("effects_volume"))
 
@@ -52,8 +58,16 @@ func save() -> void:
 	file.store_string(JSON.stringify({
 		"story_level": story_level, "free_level": free_level, "free_hero": free_hero,
 		"was_free_play": was_free_play, "language": language, "difficulty": difficulty,
-		"music_volume": music_volume, "effects_volume": effects_volume,
+		"stars": stars, "music_volume": music_volume, "effects_volume": effects_volume,
 	}, "  "))
+
+
+func keep_stars(level: StringName, earned: int) -> void:
+	stars[level] = maxi(stars_of(level), earned)
+
+
+func stars_of(level: StringName) -> int:
+	return stars.get(level, 0)
 
 
 ## The level to go on with in the way of playing that was used last. Empty for none.

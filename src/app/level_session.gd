@@ -100,6 +100,15 @@ func announce(title: String, subtitle: String) -> void:
 	_banner.announce(title, subtitle)
 
 
+func show_stars(earned: int) -> void:
+	_banner.show_stars(earned)
+
+
+## From 0 to 1.
+func health_share() -> float:
+	return _followed.health.current / float(_followed.health.maximum)
+
+
 func _add_scenery() -> void:
 	_scenery = (load(_level.scenery) as PackedScene).instantiate() as Scenery
 	_scenery.build(_level.length_metres, _catalog.lighting[_level.lighting])

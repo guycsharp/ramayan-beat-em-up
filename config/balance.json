@@ -4,7 +4,8 @@
     "combo_window_seconds": 0.6,
     "hit_pause_seconds": 0.06,
     "fruit_health": 40,
-    "fruit_below_health_share": 0.33
+    "fruit_below_health_share": 0.33,
+    "star_health_share": 0.5
   },
   "magic": {
     "full_charge": 100,

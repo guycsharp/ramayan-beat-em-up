@@ -18,6 +18,8 @@ var _back := Callable()
 ## Empty until the player has chosen one in the start menu.
 var _mode: GameMode
 var _level_index := 0
+## Whether the hero has fallen since the level was begun.
+var _has_fallen := false
 ## What the confirm key does while a finished level waits for it.
 var _next_step := Callable()
 
@@ -243,6 +245,7 @@ func _show_hero_menu(back: Callable, fights_won := 0) -> void:
 
 ## fights_won is how far the hero came in an earlier try.
 func _start_level(fights_won := 0) -> void:
+	_has_fallen = _has_fallen and fights_won > 0
 	var hero := _mode.hero_for(_level())
 	var session := LevelSession.new(_catalog, _level(), hero, _sounds, fights_won)
 	session.pause_wanted.connect(_pause)
@@ -253,6 +256,10 @@ func _start_level(fights_won := 0) -> void:
 
 func _on_won(session: LevelSession) -> void:
 	var finished := _level()
+	var stars := LevelStars.earned(
+		_has_fallen, session.health_share(), _catalog.balance.star_health_share)
+	_progress.keep_stars(finished.id, stars)
+	_progress.save()
 	if _level_index < _catalog.campaign.size() - 1:
 		_level_index += 1
 		_next_step = _open_level
@@ -263,9 +270,11 @@ func _on_won(session: LevelSession) -> void:
 	_sounds.play(SoundDefinition.VICTORY)
 	session.announce(finished.victory, "%s\n%s" % [
 		finished.outro, _how_to_confirm(&"fight.tap_to_go_on", &"fight.key_to_go_on")])
+	session.show_stars(stars)
 
 
 func _on_lost(session: LevelSession, hero: StringName) -> void:
+	_has_fallen = true
 	var fights_won := session.fights_won()
 	_next_step = _start_level.bind(fights_won)
 	if not _mode.is_story():

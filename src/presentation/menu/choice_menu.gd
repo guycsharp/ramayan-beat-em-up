@@ -8,6 +8,9 @@ const BUTTON_SIZE := Vector2(400, 66)
 ## For long lists, which are shown in several columns.
 const SMALL_BUTTON_SIZE := Vector2(296, 42)
 const SMALL_FONT_SIZE := 17
+const STAR_SIZE := 19.0
+## How far the stars hang out of the button, so that they leave its words free.
+const STARS_BELOW := 7.0
 
 var _description := _centred("", 21, MenuStyle.FAINT)
 
@@ -51,5 +54,11 @@ func _button(choice: MenuChoice, is_small: bool, is_first: bool) -> Button:
 		SMALL_FONT_SIZE if is_small else MenuStyle.BUTTON_FONT_SIZE)
 	button.pressed.connect(chosen.emit.bind(choice.id))
 	button.focus_entered.connect(func() -> void: _description.text = choice.description)
+	if choice.stars > 0:
+		var stars := StarRow.new(choice.stars, STAR_SIZE)
+		stars.set_anchors_and_offsets_preset(
+			Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE)
+		stars.position.y += STARS_BELOW
+		button.add_child(stars)
 	_make_choosable(button, is_first)
 	return button
