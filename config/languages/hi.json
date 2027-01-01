@@ -40,8 +40,10 @@
       "power": "{name}: {meaning}"
     },
     "settings": {
+      "sound": "ध्वनि",
       "music": "संगीत",
       "effects": "ध्वनियाँ",
+      "voices": "आवाज़ें",
       "language": "भाषा: {language}",
       "comfort": "सुविधा",
       "shaking": "स्क्रीन का हिलना: {state}",

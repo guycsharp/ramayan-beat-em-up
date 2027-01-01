@@ -1,6 +1,8 @@
 {
   "effects_volume": 0.9,
   "music_volume": 0.5,
+  "voice_volume": 1.0,
+  "voices": "res://assets/audio/voices/{language}/{line}.ogg",
   "menu_music": "menu",
   "boss_music": "boss",
   "music": {

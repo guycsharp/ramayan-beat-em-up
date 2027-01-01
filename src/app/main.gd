@@ -2,6 +2,8 @@
 extends Node3D
 
 const CONFIG_FOLDER := "res://config"
+## Heard while the volume of the voices is changed.
+const VOICE_SAMPLE := &"cutscenes.ring_for_sita.line_1"
 
 var _catalog: DefinitionCatalog
 var _menus: GameMenus
@@ -35,6 +37,7 @@ func _ready() -> void:
 	add_child(_sounds)
 	_sounds.set_music_volume(_progress.music_volume)
 	_sounds.set_effects_volume(_progress.effects_volume)
+	_sounds.set_voice_volume(_progress.voice_volume)
 	ScreenText.is_large = _progress.has_large_text
 	_load_config()
 	Input.joy_connection_changed.connect(_show_hint.unbind(2))
@@ -170,13 +173,6 @@ func _show_level_menu() -> void:
 ## show is how a page gets on the screen, which differs between the start menu and a paused level.
 func _show_settings(show: Callable, back: Callable, focus := &"") -> void:
 	var menu := _menus.settings(focus)
-	menu.music_changed.connect(func(share: float) -> void:
-		_progress.music_volume = share
-		_sounds.set_music_volume(share))
-	menu.effects_changed.connect(func(share: float) -> void:
-		_progress.effects_volume = share
-		_sounds.set_effects_volume(share)
-		_sounds.play(SoundDefinition.hit_with(&"blade")))
 	var leave := func() -> void:
 		_progress.save()
 		back.call()
@@ -186,6 +182,8 @@ func _show_settings(show: Callable, back: Callable, focus := &"") -> void:
 			menu.show_difficulty(_catalog.game.difficulty)
 		elif choice == SettingsMenu.LANGUAGE:
 			_show_languages(show, _show_settings.bind(show, back, SettingsMenu.LANGUAGE))
+		elif choice == SettingsMenu.SOUND:
+			_show_sound(show, _show_settings.bind(show, back, SettingsMenu.SOUND))
 		elif choice == SettingsMenu.COMFORT:
 			_show_comfort(show, _show_settings.bind(show, back, SettingsMenu.COMFORT))
 		elif choice == SettingsMenu.CONTROLS:
@@ -248,6 +246,27 @@ func _keep_keys() -> void:
 func _apply_keys() -> void:
 	InputBindings.apply(_catalog.controls, _catalog.gamepad)
 	_show_hint()
+
+
+func _show_sound(show: Callable, back: Callable) -> void:
+	var menu := _menus.sound()
+	menu.music_changed.connect(func(share: float) -> void:
+		_progress.music_volume = share
+		_sounds.set_music_volume(share))
+	menu.effects_changed.connect(func(share: float) -> void:
+		_progress.effects_volume = share
+		_sounds.set_effects_volume(share)
+		_sounds.play(SoundDefinition.hit_with(&"blade")))
+	menu.voices_changed.connect(func(share: float) -> void:
+		_progress.voice_volume = share
+		_sounds.set_voice_volume(share)
+		_sounds.speak(VOICE_SAMPLE))
+	var leave := func() -> void:
+		_progress.save()
+		back.call()
+	menu.chosen.connect(func(_choice: StringName) -> void: leave.call())
+	_back = leave
+	show.call(menu)
 
 
 func _show_comfort(show: Callable, back: Callable) -> void:

@@ -25,7 +25,7 @@ func _check_pages() -> void:
 	var pages: Dictionary[String, MenuPage] = {
 		"start": menus.start(&""), "story": menus.story(), "free play": menus.free_play(),
 		"levels": menus.levels(), "settings": menus.settings(), "controls": menus.controls(),
-		"comfort": menus.comfort(), "keys": menus.keys(), "question": menus.question(GameMenus.RESTART),
+		"comfort": menus.comfort(), "sound": menus.sound(), "keys": menus.keys(), "question": menus.question(GameMenus.RESTART),
 		"languages": menus.languages(), "pause": menus.pause(true), "ending": menus.ending(),
 		"heroes": menus.heroes(_catalog().levels[&"dandaka_forest"]),
 	}

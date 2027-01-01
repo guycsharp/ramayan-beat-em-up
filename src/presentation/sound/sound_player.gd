@@ -15,7 +15,10 @@ var _sounds: SoundDefinition
 ## The player's own choice, from 0 to 1, of the loudness in the config.
 var _music_share := 1.0
 var _effects_share := 1.0
+var _voice_share := 1.0
 var _music := AudioStreamPlayer.new()
+## Speaks the lines of a scene.
+var _speech := AudioStreamPlayer.new()
 var _playing: StringName
 var _fade: Tween
 var _voices: Array[AudioStreamPlayer] = []
@@ -28,6 +31,9 @@ func _init() -> void:
 	# Music goes on while a level is paused.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_music)
+	# A paused scene is silent.
+	_speech.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(_speech)
 	for index in VOICES:
 		var voice := AudioStreamPlayer.new()
 		_voices.append(voice)
@@ -47,6 +53,28 @@ func set_music_volume(share: float) -> void:
 
 func set_effects_volume(share: float) -> void:
 	_effects_share = share
+
+
+func set_voice_volume(share: float) -> void:
+	_voice_share = share
+	if _sounds != null:
+		_speech.volume_linear = _sounds.voice_volume * share
+
+
+## Returns how many seconds the voice needs: 0 when this line has none or the voices are off.
+func speak(text_key: StringName) -> float:
+	var file := _sounds.voice_file(StringName(TranslationServer.get_locale()), text_key)
+	if _voice_share <= 0.0 or not ResourceLoader.exists(file):
+		return 0.0
+	_speech.stream = load(file) as AudioStream
+	_speech.volume_linear = _sounds.voice_volume * _voice_share
+	if _speech.is_inside_tree():
+		_speech.play()
+	return _speech.stream.get_length()
+
+
+func stop_speaking() -> void:
+	_speech.stop()
 
 
 func play(effect: StringName) -> void:

@@ -86,7 +86,13 @@ func _player(camera: SideCamera) -> CutscenePlayer:
 		CutsceneDefinition.ARRIVING: StageFigure.of_actor(_arriving),
 	}
 	return CutscenePlayer.new(
-		_catalog.cutscenes[&"deer_becomes_maricha"], figures, camera, null, "Skip", 18.0)
+		_catalog.cutscenes[&"deer_becomes_maricha"], figures, camera, _sounds(), "Skip", 18.0)
+
+
+func _sounds() -> SoundPlayer:
+	var sounds := SoundPlayer.new()
+	sounds.use(_catalog.sounds)
+	return sounds
 
 
 func _wait() -> void:
