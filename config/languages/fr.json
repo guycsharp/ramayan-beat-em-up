@@ -52,6 +52,7 @@
       "off": "non",
       "difficulty": "Difficulté : {difficulty}",
       "difficulty_about": "La force des coups ennemis. Compte dès le prochain combat.",
+      "very_easy": "très facile",
       "easy": "facile",
       "normal": "normale",
       "hard": "difficile",

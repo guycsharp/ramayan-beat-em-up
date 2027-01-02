@@ -215,7 +215,8 @@ func _next_intent(delta: float) -> Intent:
 	var way_in := movement.way_in()
 	if way_in == 0:
 		return _controller.next_intent(
-			_battle.surroundings_of(self), delta * movement.speed_factor)
+			_battle.surroundings_of(self),
+			_battle.rules.seconds_towards_attack(delta * movement.speed_factor, definition))
 	var intent := Intent.new()
 	intent.move.x = way_in
 	return intent
