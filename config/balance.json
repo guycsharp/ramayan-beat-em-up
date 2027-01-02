@@ -34,7 +34,7 @@
   },
   "difficulty": {
     "very_easy": { "enemy_damage": 0.2, "enemy_health": 0.5, "enemy_attack_rate": 0.5 },
-    "easy": { "enemy_damage": 0.7, "enemy_health": 0.8, "enemy_attack_rate": 1.0 },
+    "easy": { "enemy_damage": 0.45, "enemy_health": 0.65, "enemy_attack_rate": 0.7 },
     "normal": { "enemy_damage": 1.0, "enemy_health": 1.0, "enemy_attack_rate": 1.0 },
     "hard": { "enemy_damage": 1.4, "enemy_health": 1.3, "enemy_attack_rate": 1.0 }
   }
