@@ -53,6 +53,7 @@
       "off": "off",
       "difficulty": "Difficulty: {difficulty}",
       "difficulty_about": "How hard the enemies hit. It counts from the next fight on.",
+      "very_easy": "very easy",
       "easy": "easy",
       "normal": "normal",
       "hard": "hard",

@@ -113,7 +113,7 @@ func test_the_choices_of_the_menus_fit_their_buttons() -> void:
 		_languages.speak(language.id)
 		var labels := [Texts.of(&"settings.language", {"language": language.name}),
 			Texts.of(&"controls.title")]
-		for difficulty: String in ["easy", "normal", "hard"]:
+		for difficulty: String in ["very_easy", "easy", "normal", "hard"]:
 			labels.append(Texts.of(&"settings.difficulty", {
 				"difficulty": Texts.of("settings.%s" % difficulty)}))
 		for choice: StringName in [&"continue", &"story", &"free_play", &"settings", &"quit",

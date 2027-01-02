@@ -22,6 +22,7 @@ func _init() -> void:
 		_waiting.append(PackedStringArray(["pages_fit", language, Device.AS_PHONE]))
 	for level in LEVELS:
 		_waiting.append(PackedStringArray(["play_level", str(level + 1)]))
+		_waiting.append(PackedStringArray(["play_level", str(level + 1), "beginner"]))
 
 
 func _process(_delta: float) -> bool:

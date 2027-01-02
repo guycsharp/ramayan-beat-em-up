@@ -21,6 +21,13 @@ func damage(
 	return roundi(maxf(amount, _minimum_damage))
 
 
+## How far a moment brings the next strike of a character who chooses its own moments.
+func seconds_towards_attack(seconds: float, character: CharacterDefinition) -> float:
+	if character.team == CharacterDefinition.ENEMIES:
+		return seconds * _difficulty.enemy_attack_rate
+	return seconds
+
+
 func starting_health(character: CharacterDefinition) -> int:
 	if character.team == CharacterDefinition.ENEMIES:
 		return ceili(character.max_health * _difficulty.enemy_health)

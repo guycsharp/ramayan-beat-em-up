@@ -79,7 +79,8 @@ The new language is then, in the order of its `english_name`, in the list that t
 - **Other keys:** the player can change them under **Settings**, **Controls**. Those changes go before the config files.
 - **Practice:** the first level begins with each move once, for a player who has not done it before.
 - **Stars:** each level gives up to three: for winning, for never falling, and for having half of the health left. The list of levels shows the best result.
-- **Three languages:** English, Hindi and Tamil, chosen at the first start.
+- **Four languages:** English, French, Hindi and Tamil, chosen at the first start.
+- **Four difficulties:** very easy, easy, normal and hard. In very easy, a beginner who only walks and strikes wins every level.
 - **Menus:** language, difficulty and sound are in the start menu. Escape pauses a level.
 - **Phones:** a stick and buttons are drawn on the screen of a device with touch.
 - **Sound:** effects for every attack, hit and magic, and seven pieces of music. A script makes all of it, so no recording of anyone else is used.
@@ -102,4 +103,4 @@ Progress is kept in `progress.json` in the game's user folder (in Godot: **Proje
 
 Run the tests with `godot --headless --path . --script res://tests/run_tests.gd`. Names of test files after `--`, such as `-- level_test`, run only those.
 
-`godot --headless --path . --script res://tests/playing/run_all.gd` starts the whole game and plays it: the menus, a gamepad, all 25 levels, and every page in every language. One of them alone: `godot --headless --fixed-fps 60 --path . --script res://tests/playing/play_level.gd -- 3`.
+`godot --headless --path . --script res://tests/playing/run_all.gd` starts the whole game and plays it: the menus, a gamepad, all 25 levels, the same levels as a clumsy beginner in very easy, and every page in every language. One of them alone: `godot --headless --fixed-fps 60 --path . --script res://tests/playing/play_level.gd -- 3`.

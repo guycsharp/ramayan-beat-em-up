@@ -17,6 +17,7 @@ func _init() -> void:
 	_enemy.max_health = 30.0
 	_hard.enemy_damage = 1.5
 	_hard.enemy_health = 1.3
+	_hard.enemy_attack_rate = 2.0
 
 
 func test_resistance_lowers_damage() -> void:
@@ -42,6 +43,11 @@ func test_damage_never_falls_below_the_minimum() -> void:
 func test_difficulty_only_raises_enemy_health() -> void:
 	check_equal(_rules().starting_health(_enemy), 39)
 	check_equal(_rules().starting_health(_hero), 100)
+
+
+func test_difficulty_only_changes_how_often_enemies_strike() -> void:
+	check_equal(_rules().seconds_towards_attack(0.5, _enemy), 1.0)
+	check_equal(_rules().seconds_towards_attack(0.5, _hero), 0.5)
 
 
 func _rules() -> DamageCalculator:

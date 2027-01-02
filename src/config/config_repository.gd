@@ -123,6 +123,7 @@ func _load_balance(result: ConfigResult) -> void:
 		var difficulty := DifficultyDefinition.new()
 		difficulty.enemy_damage = level.number("enemy_damage")
 		difficulty.enemy_health = level.number("enemy_health", 0.01)
+		difficulty.enemy_attack_rate = level.number("enemy_attack_rate", 0.01)
 		level.report_unknown_fields()
 		balance.difficulty[StringName(key)] = difficulty
 	reader.report_unknown_fields()
