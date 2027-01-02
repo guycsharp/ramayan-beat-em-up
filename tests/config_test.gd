@@ -95,6 +95,17 @@ func test_missing_enemy_setting_is_reported() -> void:
 	_check_errors(["characters/rakshasa_grunt.json: controller.attack_every_seconds is missing"])
 
 
+## A player who moves up to the next difficulty must not suddenly lose everything.
+func test_no_step_between_two_difficulties_is_a_big_jump() -> void:
+	var levels := _repository(PROJECT_CONFIG).load_all().catalog.balance.difficulty
+	var names: Array[StringName] = [&"very_easy", &"easy", &"normal", &"hard"]
+	for step in names.size() - 1:
+		var growth := _danger(levels[names[step + 1]]) / _danger(levels[names[step]])
+		check(growth > 1.0, "%s is not harder than %s" % [names[step + 1], names[step]])
+		check(growth < 4.0, "%s is %.1f times as dangerous as %s" % [
+			names[step + 1], growth, names[step]])
+
+
 func test_unknown_difficulty_is_reported() -> void:
 	_copy_with("game.json", "normal", "nightmare")
 	_check_errors(["game.json: difficulty names \"nightmare\", which is not in balance.json"])
@@ -149,6 +160,11 @@ func test_broken_json_names_the_file_and_line() -> void:
 	_copy_with("balance.json", "\"minimum_damage\": 1,", "\"minimum_damage\": 1")
 	var errors := _load_copy().errors
 	check(errors.size() == 1 and errors[0].begins_with("balance.json: line 4:"), str(errors))
+
+
+## How much an enemy takes from the player in the same time.
+func _danger(difficulty: DifficultyDefinition) -> float:
+	return difficulty.enemy_damage * difficulty.enemy_attack_rate
 
 
 func _check_errors(expected: Array[String]) -> void:
