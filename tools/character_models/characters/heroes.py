@@ -193,7 +193,7 @@ def hanuman():
                  head=lambda P, c: (P[:, 1] > .665) | (P[:, 1] > .635) & (np.abs(P[:, 0]) < .16) | (P[:, 1] > .612) & (np.abs(P[:, 0]) < .085) & (P[:, 2] > .02),
                  cloth=lambda P, c: red(P, c) | (P[:, 1] > .27) & (P[:, 1] < .42) | (P[:, 1] > .215) & (P[:, 1] < .3) & (np.abs(P[:, 0]) > .135),
                  sash=lambda P, c: (np.abs(P[:, 0]) < .05) & (P[:, 2] > .05) & (P[:, 1] < .33) & (P[:, 1] > .13), hem=.15)
-    hold(c, "gada", "Right", 1.12, .17, long=True, make=Turned)
+    hold(c, "gada", "Right", 1.12, .085, long=True, make=Turned)  # by its red leather handle
     # tail: out behind, up in a big S, over his own bones
     z = c.part.P[(np.abs(c.part.P[:, 1] - .37) < .02) & (np.abs(c.part.P[:, 0]) < .03)][:, 2].min() + .02
     path = np.array([(0, .365, z), (.01, .325, z - .10), (.03, .36, z - .235), (.045, .48, z - .285), (.04, .60, z - .235), (.03, .70, z - .235), (.02, .765, z - .315), (.015, .745, z - .395)]) * H
@@ -202,8 +202,9 @@ def hanuman():
     c.attach(t, np.eye(3), np.zeros(3), np.ones(3), lambda rig: rig.along(names, t.t))
     c.drops = drops(c)
     c.extra = ("held", 1.), ("trail", 0.)
-    st = clips.STANCE["club"]
-    m = clips.moves("club", lie=.40, jump=clips.jump, attack_1=lambda s: retime(clips.heavy_swing(s), (.30, .30)), attack_2=clips.mace_upswing, attack_3=clips.leap_slam, magic=clips.giant_smash)
+    # the mace is raised beside him, clear of his face whichever way he looks; in a blow with both hands the left one goes above the right
+    st = dict(clips.STANCE["club"], rh=(.50, -.42, .40), rw=(.50, .80, -.35), re=(.8, -.6, -.3), off=(.17,))
+    m = clips.moves(st, lie=.40, jump=clips.jump, attack_1=lambda s: retime(clips.heavy_swing(s), (.30, .30)), attack_2=clips.mace_upswing, attack_3=clips.leap_slam, magic=clips.giant_smash)
     return c, dict(m, fly=scenes.fly(c, st), lift=scenes.lift(st), carry=scenes.carry(c, st), peace=scenes.peace(st, .05, held=.01)), w
 
 
